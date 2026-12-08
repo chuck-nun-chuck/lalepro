@@ -31,3 +31,7 @@ python engine.py apply session.json --out progress_candidate.json
 ```bash
 python -m unittest -v test_agent_bridge
 ```
+
+## Direct Voice 0.3.1
+
+[Протокол прямого озвучивания](agent_voice_v031.md). `agent_voice.js` — локальный синтез речи для интерфейса агента без новых сообщений; `node test_agent_voice.js` — тесты с имитацией API. Воспроизведение в экспериментальной карточке подтверждено пользователем на iPhone; полный цикл многокарточного занятия и Dot требуют проверки.
