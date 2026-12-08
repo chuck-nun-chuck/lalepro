@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "language": "es",
+  "translation_language": "ru",
+  "region": "ES",
+  "timezone": "Europe/Madrid",
+  "level": "A1",
+  "topic_ids": [
+    "cafe_restaurant"
+  ],
+  "cards_per_session": 20,
+  "new_cards_percent": 30,
+  "direction": "mixed",
+  "show_examples": true,
+  "adaptive_load": true,
+  "ratings": [
+    "unknown",
+    "hard",
+    "known"
+  ],
+  "interval_days": [
+    1,
+    3,
+    7,
+    14,
+    30,
+    60,
+    120
+  ],
+  "remedial_reserve_percent": 20,
+  "max_remedial_per_card": 1,
+  "enabled_modules": [
+    "flashcards"
+  ],
+  "schedule_enabled": false,
+  "revision": 0
+}

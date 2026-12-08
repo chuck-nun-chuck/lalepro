@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-CAFE-A1",
+  "title": "Кафе и рестораны",
+  "level_note": "A1 ориентировочно, отдельные формулы общения могут быть выше",
+  "topics": [
+    {
+      "id": "cafe_restaurant",
+      "title": "Кафе и рестораны",
+      "parent": "food_drink"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-CAFE-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el camarero",
+      "meaning": "Официант",
+      "examples": [
+        {
+          "text": "El camarero trae el menú.",
+          "translation": "Официант приносит меню."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la mesa",
+      "meaning": "Столик",
+      "examples": [
+        {
+          "text": "Esta mesa está libre.",
+          "translation": "Этот столик свободен."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-003",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la carta",
+      "meaning": "Меню (список блюд)",
+      "examples": [
+        {
+          "text": "Aquí tiene la carta.",
+          "translation": "Вот ваше меню."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-004",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el menú",
+      "meaning": "Комплексное меню",
+      "examples": [
+        {
+          "text": "El menú cuesta quince euros.",
+          "translation": "Комплексное меню стоит пятнадцать евро."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-005",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el plato",
+      "meaning": "Блюдо",
+      "examples": [
+        {
+          "text": "Este plato está muy rico.",
+          "translation": "Это блюдо очень вкусное."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-006",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el vaso",
+      "meaning": "Стакан",
+      "examples": [
+        {
+          "text": "Quiero un vaso de agua.",
+          "translation": "Я хочу стакан воды."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la taza",
+      "meaning": "Чашка",
+      "examples": [
+        {
+          "text": "Una taza de té, por favor.",
+          "translation": "Чашку чая, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la cuchara",
+      "meaning": "Ложка",
+      "examples": [
+        {
+          "text": "Necesito una cuchara.",
+          "translation": "Мне нужна ложка."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-009",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el tenedor",
+      "meaning": "Вилка",
+      "examples": [
+        {
+          "text": "Aquí tiene un tenedor.",
+          "translation": "Вот ваша вилка."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-010",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el cuchillo",
+      "meaning": "Нож",
+      "examples": [
+        {
+          "text": "Necesito un cuchillo.",
+          "translation": "Мне нужен нож."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la servilleta",
+      "meaning": "Салфетка",
+      "examples": [
+        {
+          "text": "¿Tiene una servilleta?",
+          "translation": "У вас есть салфетка?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el desayuno",
+      "meaning": "Завтрак",
+      "examples": [
+        {
+          "text": "El desayuno está incluido.",
+          "translation": "Завтрак включён."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-013",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la comida",
+      "meaning": "Обед (в Испании)",
+      "examples": [
+        {
+          "text": "La comida es a las dos.",
+          "translation": "Обед в два часа."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-014",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la cena",
+      "meaning": "Ужин",
+      "examples": [
+        {
+          "text": "La cena está lista.",
+          "translation": "Ужин готов."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-015",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el pan",
+      "meaning": "Хлеб",
+      "examples": [
+        {
+          "text": "Quiero un poco de pan.",
+          "translation": "Я хочу немного хлеба."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-016",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el agua",
+      "meaning": "Вода",
+      "examples": [
+        {
+          "text": "El agua está fría.",
+          "translation": "Вода холодная."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "la cerveza",
+      "meaning": "Пиво",
+      "examples": [
+        {
+          "text": "Una cerveza, por favor.",
+          "translation": "Пиво, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "el postre",
+      "meaning": "Десерт",
+      "examples": [
+        {
+          "text": "¿Qué hay de postre?",
+          "translation": "Что есть на десерт?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-019",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "pedir",
+      "meaning": "Заказывать, просить",
+      "examples": [
+        {
+          "text": "Quiero pedir una pizza.",
+          "translation": "Я хочу заказать пиццу."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-020",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "reservar",
+      "meaning": "Бронировать",
+      "examples": [
+        {
+          "text": "Quiero reservar una mesa.",
+          "translation": "Я хочу забронировать столик."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-021",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "café con leche",
+      "meaning": "Кофе с молоком",
+      "examples": [
+        {
+          "text": "Un café con leche, por favor.",
+          "translation": "Кофе с молоком, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-022",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "café solo",
+      "meaning": "Чёрный кофе, эспрессо",
+      "examples": [
+        {
+          "text": "Me pone un café solo, por favor.",
+          "translation": "Мне эспрессо, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "café cortado",
+      "meaning": "Эспрессо с небольшим количеством молока",
+      "examples": [
+        {
+          "text": "Quiero un cortado.",
+          "translation": "Я хочу кортадо."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-024",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "agua sin gas",
+      "meaning": "Вода без газа",
+      "examples": [
+        {
+          "text": "Una botella de agua sin gas.",
+          "translation": "Бутылку воды без газа."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "agua con gas",
+      "meaning": "Газированная вода",
+      "examples": [
+        {
+          "text": "Prefiero agua con gas.",
+          "translation": "Я предпочитаю воду с газом."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-026",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "una caña",
+      "meaning": "Небольшой бокал разливного пива",
+      "examples": [
+        {
+          "text": "Ponme una caña, por favor.",
+          "translation": "Налей мне небольшое пиво, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-027",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "una ración de patatas",
+      "meaning": "Порция картофеля",
+      "examples": [
+        {
+          "text": "Pedimos una ración de patatas.",
+          "translation": "Мы заказываем порцию картофеля."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-028",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "menú del día",
+      "meaning": "Комплексное меню дня",
+      "examples": [
+        {
+          "text": "¿Hay menú del día?",
+          "translation": "Есть комплексное меню дня?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "plato principal",
+      "meaning": "Основное блюдо",
+      "examples": [
+        {
+          "text": "El pescado es el plato principal.",
+          "translation": "Рыба — основное блюдо."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-030",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "de primero",
+      "meaning": "На первое",
+      "examples": [
+        {
+          "text": "De primero, una sopa.",
+          "translation": "На первое — суп."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-031",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "de segundo",
+      "meaning": "На второе",
+      "examples": [
+        {
+          "text": "De segundo, pollo.",
+          "translation": "На второе — курица."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-032",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "una mesa para dos",
+      "meaning": "Столик на двоих",
+      "examples": [
+        {
+          "text": "Necesitamos una mesa para dos.",
+          "translation": "Нам нужен столик на двоих."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "sin hielo",
+      "meaning": "Без льда",
+      "examples": [
+        {
+          "text": "Un zumo sin hielo, por favor.",
+          "translation": "Сок без льда, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-034",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "sin sal",
+      "meaning": "Без соли",
+      "examples": [
+        {
+          "text": "Las patatas sin sal, por favor.",
+          "translation": "Картофель без соли, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "para compartir",
+      "meaning": "Чтобы разделить на всех",
+      "examples": [
+        {
+          "text": "Una ensalada para compartir.",
+          "translation": "Один салат на всех."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Hay una mesa libre?",
+      "meaning": "Есть свободный столик?",
+      "examples": [
+        {
+          "text": "Buenas tardes. ¿Hay una mesa libre?",
+          "translation": "Добрый день. Есть свободный столик?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-037",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "Tenemos una reserva.",
+      "meaning": "У нас забронирован столик.",
+      "examples": [
+        {
+          "text": "Buenas noches. Tenemos una reserva.",
+          "translation": "Добрый вечер. У нас забронирован столик."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-038",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Nos trae la carta?",
+      "meaning": "Принесёте нам меню?",
+      "examples": [
+        {
+          "text": "¿Nos trae la carta, por favor?",
+          "translation": "Принесите нам меню, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-039",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Qué lleva este plato?",
+      "meaning": "Что входит в это блюдо?",
+      "examples": [
+        {
+          "text": "Perdone, ¿qué lleva este plato?",
+          "translation": "Извините, что входит в это блюдо?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "Quiero pedir.",
+      "meaning": "Я хочу сделать заказ.",
+      "examples": [
+        {
+          "text": "Disculpe, quiero pedir.",
+          "translation": "Извините, я хочу сделать заказ."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-041",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "Para mí, una tortilla.",
+      "meaning": "Мне испанский омлет.",
+      "examples": [
+        {
+          "text": "Para mí, una tortilla y una cerveza.",
+          "translation": "Мне испанский омлет и пиво."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-042",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Tiene leche sin lactosa?",
+      "meaning": "У вас есть безлактозное молоко?",
+      "examples": [
+        {
+          "text": "¿Tiene leche sin lactosa para el café?",
+          "translation": "У вас есть безлактозное молоко для кофе?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-043",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Me pone un zumo de naranja?",
+      "meaning": "Можно мне апельсиновый сок?",
+      "examples": [
+        {
+          "text": "¿Me pone un zumo de naranja, por favor?",
+          "translation": "Можно мне апельсиновый сок, пожалуйста?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Puede traer más pan?",
+      "meaning": "Можете принести ещё хлеба?",
+      "examples": [
+        {
+          "text": "¿Puede traer más pan, por favor?",
+          "translation": "Можете принести ещё хлеба, пожалуйста?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-045",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Está incluido el pan?",
+      "meaning": "Хлеб включён в стоимость?",
+      "examples": [
+        {
+          "text": "¿Está incluido el pan en el menú?",
+          "translation": "Хлеб включён в стоимость меню?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "Está muy rico.",
+      "meaning": "Очень вкусно.",
+      "examples": [
+        {
+          "text": "El pollo está muy rico.",
+          "translation": "Курица очень вкусная."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-047",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "No quiero nada más.",
+      "meaning": "Я больше ничего не хочу.",
+      "examples": [
+        {
+          "text": "No quiero nada más, gracias.",
+          "translation": "Я больше ничего не хочу, спасибо."
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-048",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Dónde está el baño?",
+      "meaning": "Где туалет?",
+      "examples": [
+        {
+          "text": "Perdone, ¿dónde está el baño?",
+          "translation": "Извините, где туалет?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-049",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Podemos pagar juntos?",
+      "meaning": "Можем заплатить вместе?",
+      "examples": [
+        {
+          "text": "Somos cuatro. ¿Podemos pagar juntos?",
+          "translation": "Нас четверо. Можем заплатить вместе?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    },
+    {
+      "id": "ES-CAFE-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "cafe_restaurant"
+      ],
+      "text": "¿Se puede pagar aquí?",
+      "meaning": "Можно заплатить здесь?",
+      "examples": [
+        {
+          "text": "Perdone, ¿se puede pagar aquí?",
+          "translation": "Извините, можно заплатить здесь?"
+        }
+      ],
+      "content_version": 1,
+      "source": "approved_chat_prototype_ai"
+    }
+  ]
+}

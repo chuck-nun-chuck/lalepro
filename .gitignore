@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+progress.json
+progress_candidate*.json
+progress_backup*.json
+session*.json
+_backups/
+_tests/
