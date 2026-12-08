@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const {createAgentVoice} = require('./agent_voice.js');
+let calls=[], messages=[];
+const es={lang:'es_ES',name:'Spain'}, mx={lang:'es-MX',name:'Mexico'};
+const host={SpeechSynthesisUtterance:class {constructor(text){this.text=text;}},speechSynthesis:{cancel(){calls.push('cancel')},getVoices(){return [mx,es]},speak(u){calls.push(u)}}};
+const v=createAgentVoice(host,m=>messages.push(m));
+assert(v.supported); assert(v.speak('el camarero')); const a=calls.at(-1);
+assert.equal(a.voice,es); assert.equal(a.lang,'es-ES'); assert.equal(a.rate,.85);
+assert(v.speak('la mesa','es-ES',2)); const b=calls.at(-1); assert.equal(b.rate,1.5); assert.equal(calls.at(-2),'cancel');
+const n=messages.length; a.onend(); assert.equal(messages.length,n); b.onend(); assert.equal(messages.at(-1),'Синтез завершён.');
+v.stop(); assert.equal(calls.at(-1),'cancel'); assert(!v.speak(''));
+assert(!createAgentVoice({}).speak('hola'));
+host.speechSynthesis.getVoices=()=>[]; assert(v.speak('hola','es-ES',NaN)); assert.equal(calls.at(-1).lang,'es-ES'); assert.equal(calls.at(-1).voice,undefined);
+host.speechSynthesis.speak=()=>{throw Error('blocked')}; assert(!v.speak('hola')); assert(messages.at(-1).includes('blocked'));
+console.log('PASS: locale, rate, cancellation, stale callbacks, empty input, missing API, fallback and error');
