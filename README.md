@@ -35,3 +35,9 @@ python -m unittest -v test_agent_bridge
 ## Direct Voice 0.3.1
 
 [Протокол прямого озвучивания](agent_voice_v031.md). `agent_voice.js` — локальный синтез речи для интерфейса агента без новых сообщений; `node test_agent_voice.js` — тесты с имитацией API. Воспроизведение в экспериментальной карточке подтверждено пользователем на iPhone; полный цикл многокарточного занятия и Dot требуют проверки.
+
+## Shared Storage — DEV 0.4.4a
+
+[Database v0.4.1](supabase/README-v041.md) · [Web Sync v0.4.2](supabase/README-v042.md) · [Consolidation and v0.4.3 acceptance](supabase/README-v044a.md) · [Secure Agent Access proposal](supabase/SECURE-AGENT-v044b.md).
+
+The two-way browser / ChatGPT DEV test passed (3 sessions, 17 synthetic ratings, revision 3; Direct Voice confirmed by the user). `agent_supabase.py` is a DEV-only administrative simulation, not production user authentication. Real progress has not been migrated. Run `python -m unittest discover -s supabase -p test_v043_agent.py -v` to reproduce the adapter regression without network access.
