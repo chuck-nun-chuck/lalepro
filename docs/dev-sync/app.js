@@ -56,7 +56,7 @@ function checkOfflineShell(){
  timer=setTimeout(()=>finish("офлайн-оболочка не подтверждена: нет ответа worker"),3000);
  ch.port1.onmessage=e=>{
   const d=e.data;
-  if(d?.version!=="0.4.4c.1"||d.total!==6||!Number.isInteger(d.cached)||d.cached<0||d.cached>6){finish("офлайн-оболочка не подтверждена: другая версия worker");return}
+  if(d?.version!=="0.4.4e.2"||d.total!==6||!Number.isInteger(d.cached)||d.cached<0||d.cached>6){finish("офлайн-оболочка не подтверждена: другая версия worker");return}
   finish(d.ready===true&&d.cached===6?"офлайн-оболочка готова · кеш 6/6":"офлайн-кеш неполный · "+d.cached+"/6");
  };
  try{c.postMessage("DEV_OFFLINE_STATUS",[ch.port2])}catch(_){finish("офлайн-оболочка не подтверждена: ошибка worker")}
@@ -67,7 +67,7 @@ function render(){
  if(!auth||!rec)return;
  const d=rec.draft,p=rec.pending; $("state").textContent="Облачная ревизия (последняя подтверждённая): "+rec.snapshot.revision+" · карточек "+rec.snapshot.cards.cards.length;
  $("detail").textContent=(d?"Черновик: "+d.events.length+" оценок":p?"Очередь: 1 занятие · локальная ревизия "+p.candidate.revision:"Нет незавершённых занятий")+" · архив "+(rec.archive?.length||0);
- $("idle").hidden=!!d; $("start").disabled=busy||!!p;$("refresh").disabled=busy||!online()||!!d||!!p;$("sync").disabled=busy||!online()||!p||!!p.conflict;$("logout").disabled=busy;$("simulate").disabled=busy;$("dropAck").disabled=busy;$("reloadLocal").disabled=busy;$("testRpc").disabled=busy||!online()||!rec.last||!!d||!!p;$("export").disabled=busy;
+ $("idle").hidden=!!d; $("start").disabled=busy||!!p;$("refresh").disabled=busy||!online()||!!d||!!p;$("sync").disabled=busy||!online()||!p||!!p.conflict;$("logout").disabled=busy;$("simulate").disabled=busy;$("dropAck").disabled=busy;$("reloadLocal").disabled=busy;$("testRpc").disabled=busy||!online()||!rec.last||!!d||!!p;$("export").disabled=busy;$("exportV2").disabled=busy||!online();
  $("card").hidden=!d;$("pending").hidden=!p;
  if(p){$("pendingText").textContent=p.request.p_session.session_id+" · "+p.request.p_session.events.length+" оценок"+(p.conflict?" · "+p.conflict.message:" · ожидает отправки");$("archive").hidden=!p.conflict;$("archive").disabled=busy||!online()}
  if(d){const t=d.queue[0];$("counter").textContent="Оценок "+d.events.length+" / максимум "+d.cap+" · осталось "+d.queue.length;$("finish").disabled=busy||!d.events.length;$("reveal").hidden=!t||revealed;$("reveal").disabled=busy;$("answer").hidden=!t||!revealed;
@@ -99,7 +99,19 @@ $("dropAck").onchange=()=>{dropNext=$("dropAck").checked;};
 $("simulate").onchange=()=>{sim=$("simulate").checked;render();if(online())guarded(syncPending)};
 window.addEventListener("online",()=>{render();if(auth&&rec)guarded(syncPending)});window.addEventListener("offline",render);
 $("archive").onclick=()=>guarded(async()=>{if(!rec.pending?.conflict||!confirm("Сохранить конфликтное занятие в локальном архиве, не отправляя его повторно?"))return;const snapshot=await cloudSnapshot();await persist({snapshot,archive:[...(rec.archive||[]),rec.pending],pending:null});log("Конфликт сохранён в архиве. Автоматического слияния нет.")});
-$("export").onclick=()=>guarded(async()=>{const out={schema_version:1,collection:rec.snapshot.cards,settings:rec.snapshot.settings,progress:rec.snapshot.progress,draft:rec.draft,pending:rec.pending,last:rec.last,archive:rec.archive};const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="lalepro-dev-sync-export.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+function downloadExport(out,name){const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$("export").onclick=()=>guarded(async()=>{downloadExport({schema_version:1,collection:rec.snapshot.cards,settings:rec.snapshot.settings,progress:rec.snapshot.progress,draft:rec.draft,pending:rec.pending,last:rec.last,archive:rec.archive},"lalepro-dev-sync-export.json")});
+$("exportV2").onclick=()=>guarded(async()=>{
+ if(!auth||!rec||!online())throw Error("Для квитанций требуется онлайн-вход; локальный JSON доступен офлайн.");
+ if(!confirm("Скачать незашифрованный синтетический DEV JSON с квитанциями? Храните локально и зашифруйте инструментом Backup v2."))return;
+ const uid=auth.uid,rev=rec.snapshot.revision;
+ assert(contractInt(rev,0,512),"DEV backup history exceeds limit");
+ const rows=await request("/rest/v1/lp_sessions?collection_id=eq.DEV-041&revision=lte."+encodeURIComponent(rev)+"&select=owner_id,revision,request,summary,committed_at&order=revision.asc&limit=513");
+ const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("lalepro-dev/profile/v2:"+uid));
+ const profile=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+ const out=backupSource(rec,rows,uid,profile);
+ downloadExport(out,"lalepro-dev-backup-source-v2.json");log("PASS DEV source export · "+rev+" · "+rows.length+" receipts; JSON is not encrypted");
+});
 $("testRpc").onclick=()=>guarded(async()=>{if(!rec.last||rec.pending||rec.draft)return;const before=await cloudSnapshot(),r=rec.last.request;if(before.revision<=r.p_session.base_revision)throw Error("Не выполнено условие устаревшей ревизии");
  const response=await request("/rest/v1/rpc/lp_commit_session",{method:"POST",body:r});verifyReceipt({request:r,candidate:rec.last.candidate},response,rec.snapshot);
  if(response.status!=="already_applied")throw Error("Повтор не распознан");log("PASS exact retry (already_applied)");
