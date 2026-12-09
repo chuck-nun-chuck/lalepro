@@ -7,7 +7,7 @@
 Требуется Python 3.9+ (стандартная библиотека; доступная база часовых поясов IANA).
 
 ```bash
-cp progress.example.json progress.json
+python -c "import engine; engine.write_new('progress.json', engine.read('progress.example.json'), ['progress.example.json'])"
 python engine.py plan
 python -m unittest -v test_engine
 ```
@@ -18,7 +18,7 @@ python -m unittest -v test_engine
 python engine.py apply session.json --out progress_candidate.json
 ```
 
-Проверьте кандидат и ревизию, сделайте резервную копию текущего журнала перед заменой. Движок не перезаписывает исходные файлы. Подробные правила — в `methodology.md`, инструкции преподавателя — в `dot_instructions.md`.
+Проверьте кандидат и ревизию, сделайте резервную копию текущего журнала перед заменой. Движок создаёт только новый файл-кандидат; существующие файлы и ссылки отклоняются. Команда инициализации предназначена только для нового пустого локального профиля. Подробные правила — в `methodology.md`, инструкции преподавателя — в `dot_instructions.md`.
 
 ## Хранение
 
