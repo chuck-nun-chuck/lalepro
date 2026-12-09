@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {readFile,mkdir} from 'node:fs/promises';
 const email='qa-sync@lalepro.example',password=process.env.QA_PASSWORD;
 assert(password,'Missing dedicated QA secret');
 const dir=await mkdtemp(join(tmpdir(),'lalepro-qa-'));
@@ -37,10 +38,30 @@ try{
   assert.equal(file.suggestedFilename(),'lalepro-stage-backup-source-v2.json');
   const path=join(dir,name);await file.saveAs(path);await chmod(path,0o600);return path;
  }
- const source=await exportTo('source.json');
- const current=await exportTo('current.json');
- const result=execFileSync('python',['qa/e46-browser-backup.py',source,current,expected,dir],{encoding:'utf8'});
- console.log(result.trim());
+ async function roundtrip(label,kind){
+  const source=await exportTo(label+'-source.json');
+  const current=await exportTo(label+'-current.json');
+  const data=JSON.parse(await readFile(source,'utf8'));
+  if(kind==='draft')assert.equal(data.local.draft?.events?.length,1,'Missing populated draft');
+  if(kind==='pending')assert.equal(data.local.pending?.request?.p_session?.events?.length,1,'Missing populated pending');
+  const root=join(dir,label);await mkdir(root,{mode:0o700});
+  console.log(execFileSync('python',['qa/e46-browser-backup.py',source,current,expected,root],{encoding:'utf8'}).trim());
+  console.log('PASS '+label+' roundtrip');
+ }
+ await roundtrip('idle','idle');
+ const capacity=await page.evaluate(()=>plan(rec.snapshot.cards,rec.snapshot.settings,rec.snapshot.progress,dayIn(rec.snapshot.settings.timezone),'qa-backup-preflight').first_pass.length);
+ assert(capacity>=2,'QA_FIXTURE_EXHAUSTED: backup needs two planned cards');
+ await page.locator('#start').click();
+ await page.locator('#reveal').click();
+ await page.locator('[data-rating="known"]').click();
+ await page.waitForFunction(()=>document.querySelector('#detail')?.textContent.includes('Черновик: 1 оценок'));
+ await roundtrip('draft','draft');
+ // Block only the real commit route in this ephemeral browser, not history reads.
+ const rpc='https://mbciqpgsyxgamdxxlwtw.supabase.co/rest/v1/rpc/lp_stage_commit_session';
+ await page.evaluate(rpc=>{const f=window.fetch;window.fetch=function(input,init){if((typeof input==='string'?input:input.url)===rpc)throw new TypeError('QA blocked commit');return f.call(this,input,init)}},rpc);
+ await page.locator('#finish').click();
+ await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('Очередь сохранена:'));
+ await roundtrip('pending','pending');
  assert.equal(await page.evaluate(()=>rec.snapshot.revision),before,'Export changed local revision');
  const cloud=await page.evaluate(async()=>{const x=await cloudSnapshot();return x.revision});
  assert.equal(cloud,before,'Export changed cloud revision');

@@ -1,5 +1,8 @@
 """Offline roundtrip of actual synthetic browser exports; no network or persistent artifacts."""
 import os
+import copy
+import base64
+import hashlib
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'supabase'))
@@ -23,6 +26,17 @@ def main():
             pass
         else:
             raise AssertionError('Wrong key/profile accepted')
+    damaged=copy.deepcopy(envelope)
+    raw=bytearray(base64.b64decode(damaged['ciphertext']))
+    raw[-1]^=1
+    damaged['ciphertext']=base64.b64encode(raw).decode('ascii')
+    damaged['sha256']=hashlib.sha256(raw).hexdigest()
+    try:
+        b.decrypt(damaged,key,profile)
+    except InvalidTag:
+        pass
+    else:
+        raise AssertionError('Authenticated ciphertext tampering accepted')
     print('PASS actual export AES-GCM roundtrip, receipt/settings/local parity, wrong key/profile rejection')
 if __name__=='__main__':
     main()
