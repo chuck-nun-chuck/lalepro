@@ -44,9 +44,9 @@ def queue_replay(c,s,p,t,cap=None):
             queue.append(dict(card,**{'pass':2}))
     return queue,plan['attempt_cap']
 
-def validate(source,expected):
+def validate(source,expected,expected_build=BUILD):
     fields(source,'schema_version environment project_id origin build capture_kind captured_at collection_id owner_id profile catalogs settings snapshot receipts cloud_events local')
-    require(same(source['schema_version'],2) and source['environment']==ENV and source['project_id']==PROJECT and source['origin']==ORIGIN and source['build']==BUILD and source['collection_id']==COLLECTION,'Wrong personal boundary')
+    require(same(source['schema_version'],2) and source['environment']==ENV and source['project_id']==PROJECT and source['origin']==ORIGIN and source['build']==expected_build and source['collection_id']==COLLECTION,'Wrong personal boundary')
     kind=source['capture_kind']; require(kind in ('browser','rehearsal'),'Unknown capture kind')
     captured=common.timestamp(source['captured_at'])
     uid=source['owner_id']
@@ -139,7 +139,7 @@ def encrypt(source,key,expected):
     ct=AESGCM(key).encrypt(nonce,payload,canon(header))
     return dict(header=header,ciphertext=base64.b64encode(ct).decode('ascii'),sha256=hashlib.sha256(ct).hexdigest())
 
-def decrypt(backup,key,expected):
+def decrypt(backup,key,expected,expected_build=BUILD):
     require(type(key) is bytes and len(key)==32,'Invalid key')
     fields(backup,'header ciphertext sha256');h=backup['header'];fields(h,'format version algorithm project_id origin backup_id created_at nonce')
     require(h['format']==FORMAT and same(h['version'],2) and h['algorithm']=='AES-256-GCM' and h['project_id']==PROJECT and h['origin']==ORIGIN,'Wrong backup environment')
@@ -151,7 +151,7 @@ def decrypt(backup,key,expected):
     raw=AESGCM(key).decrypt(bytes.fromhex(h['nonce']),ct,canon(h))
     obj=json.loads(raw.decode('utf-8'),object_pairs_hook=engine.unique,parse_constant=lambda _:require(False,'Invalid JSON'))
     fields(obj,'source sha256');require(type(obj['sha256']) is str and hmac.compare_digest(sha(obj['source']),obj['sha256']),'Payload hash mismatch')
-    return validate(obj['source'],expected)
+    return validate(obj['source'],expected,expected_build)
 
 def assess(saved,current,expected):
     validate(saved,expected);validate(current,expected)
@@ -168,12 +168,12 @@ def assess(saved,current,expected):
     exact=all(same(saved[k],current[k]) for k in saved if k!='captured_at')
     return dict(relation=rel,local_equal=local_equal,exact=exact,saved_pending=pending_status(saved),current_pending=pending_status(current),decision='identical' if exact else 'manual_review_only',live_write=False)
 
-def restore(backup,key,expected,directory):
-    source=decrypt(backup,key,expected)
+def restore(backup,key,expected,directory,expected_build=BUILD):
+    source=decrypt(backup,key,expected,expected_build)
     out=Path(directory);out.mkdir(mode=0o700,parents=False,exist_ok=False)
     require(out.stat().st_mode & 0o077==0,'Private restore directory required')
     common.write_private(out/'restored-source.json',canon(source)+b'\n')
-    require(same(validate(common.read_json(out/'restored-source.json'),expected),source),'Restore readback mismatch')
+    require(same(validate(common.read_json(out/'restored-source.json'),expected,expected_build),source),'Restore readback mismatch')
     return source
 
 def summary(source):
