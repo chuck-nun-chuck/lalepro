@@ -38,3 +38,26 @@ function verifyReceipt(pending,response,snapshot){
  if(p.revision===pending.candidate.revision&&!same(p,pending.candidate))throw Error("Расхождение серверного и локального алгоритмов");
  return p;
 }
+
+/* Read-only receipt export. Missing historical documents must never be guessed.
+   The current DEV schema has fixed catalog/settings; future version registry is separate. */
+function backupSource(rec,rows,uid,profile){
+ const snap=checkSnapshot(rec.snapshot), rev=snap.revision, cv=snap.catalog_version, sv=snap.settings.revision;
+ assert(rec.uid===uid&&typeof uid==="string"&&/^[0-9a-f]{64}$/.test(profile),"Wrong export owner");
+ assert(contractInt(rev,0,512)&&contractInt(cv,1,2147483647)&&contractInt(sv,0,2147483647)&&Array.isArray(rows)&&rows.length===rev,"Incomplete receipt history");
+ const receipts=rows.map((row,i)=>{
+  contractFields(row,"owner_id revision request summary committed_at");
+  assert(row.owner_id===uid&&row.revision===i+1,"Receipt owner/order mismatch");
+  const q=row.request;contractFields(q,"session catalog_version settings_revision temporary_attempt_cap");
+  contractFields(q.session,"session_id date base_revision events");
+  assert(q.catalog_version===cv&&q.settings_revision===sv,"Historical version missing; keep legacy export");
+  assert(q.temporary_attempt_cap===null||contractInt(q.temporary_attempt_cap,5,100),"Invalid historical cap");
+  const a=snap.progress.sessions[i];
+  assert(q.session.base_revision===i&&a.session_id===q.session.session_id&&a.date===q.session.date&&same(a.events,q.session.events)&&same(a,row.summary),"Receipt/snapshot mismatch");
+  assert(typeof row.committed_at==="string"&&/(?:Z|\+00:00)$/.test(row.committed_at)&&Number.isFinite(Date.parse(row.committed_at)),"Invalid commit timestamp");
+  return {revision:row.revision,request:q,summary:row.summary,committed_at:row.committed_at};
+ });
+ if(rec.draft)assert(rec.draft.catalog_version===cv&&rec.draft.settings_revision===sv,"Missing draft version");
+ for(const packet of [rec.pending,rec.last,...rec.archive])if(packet)assert(packet.request.p_catalog_version===cv&&packet.request.p_settings_revision===sv,"Missing local packet version");
+ return JSON.parse(JSON.stringify({schema_version:2,environment:"lalepro-dev",collection_id:"DEV-041",profile,catalogs:[{version:cv,document:snap.cards}],settings:[{revision:sv,document:snap.settings}],snapshot:{catalog_version:cv,settings_revision:sv,progress:snap.progress},receipts,local:{draft:rec.draft,pending:rec.pending,last:rec.last,archive:rec.archive}}));
+}
