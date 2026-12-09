@@ -62,6 +62,7 @@ begin
  or jsonb_typeof(s->'revision') is distinct from 'number' or not coalesce(s->>'revision'~'^[0-9]{1,9}$',false)
  then raise exception 'INVALID_SETTINGS_VERSION'; end if;
  v:=(s->>'revision')::int;
+ if v>127 then raise exception 'SETTINGS_HISTORY_LIMIT'; end if;
  if tg_op='INSERT' then
   if new.revision<>0 or md5(new.progress::text)<>'c107365746ed8f49520c8afbf64e1012' or v<>0 or md5(s::text)<>'5821c9f9c33de2eefbf783d6027cb5ce'
   then raise exception 'NEW_PROFILE_MUST_BE_SYNTHETIC_EMPTY'; end if;
