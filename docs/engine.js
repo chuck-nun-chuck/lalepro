@@ -9,7 +9,7 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
 function validDay(d){return typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d}
 
 function contractObject(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
-function contractFields(x,keys){assert(contractObject(x)&&Object.keys(x).sort().join(" ")===keys.split(" ").sort().join(" "),"Unexpected fields")}
+function contractFields(x,keys){const expected=keys.split(" ");assert(contractObject(x)&&Object.keys(x).length===expected.length&&expected.every(k=>Object.hasOwn(x,k)),"Unexpected fields")}
 function contractInt(x,lo,hi){return Number.isSafeInteger(x)&&x>=lo&&x<=hi}
 function contractText(x){return typeof x==="string"&&x.trim().length>0}
 function contractId(x){assert(contractText(x)&&Array.from(x).length<=128&&!x.includes(":"),"Invalid ID")}
