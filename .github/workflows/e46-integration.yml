@@ -62,3 +62,34 @@ jobs:
         env:
           QA_EMAIL: qa-sync@lalepro.example
           QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}
+  webkit-network-cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps webkit
+      - run: node qa/e46-webkit-network-cut.mjs
+  browser-backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: lalepro-qa
+    needs: smoke
+    if: ${{ !cancelled() }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r supabase/requirements-v044e2.txt
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: node qa/e46-browser-backup.mjs
+        env:
+          QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}
