@@ -8,17 +8,18 @@ const read=n=>readFileSync(dir+"/"+n,"utf8");
 const {cards,base,advance,voiceTest}=runInNewContext(["catalog.js","engine.js","features.js","core.js"].map(read).join("\n")+`\n({cards:ACCEPTED_CATALOG,base:BASE_SETTINGS,advance:apply,voiceTest:()=>{let spoken,cancelled=false;class U{constructor(text){this.text=text}}const es={lang:"es-ES"};const api={getVoices:()=>[es],cancel:()=>{cancelled=true},speak:u=>{spoken=u}};assert(learningSpeak("el camarero",api,U)&&spoken.lang==="es-ES"&&spoken.voice===es&&spoken.text==="el camarero"&&cancelled);assert(!learningSpeak("x",null,null))}})`,{assert});
 voiceTest();
 assert.equal(cards.cards.length,600);assert.equal(cards.topics.length,12);
-assert.equal(m.qa_only,true);
+const personal=process.argv[4]==="--personal";assert.equal(m.qa_only,!personal);
 for(const [n,h] of Object.entries(m.assets_sha256))assert.equal(createHash("sha256").update(read(n)).digest("hex"),h,n);
 mkdirSync(out,{mode:0o700});
-const uid="00000000-0000-4000-8000-000000000001",collection="ES-CAFE-A1",email="pilot-qa-a@lalepro.example";
+const uid="00000000-0000-4000-8000-000000000001",collection="ES-CAFE-A1",email=personal?"mock-owner@example.invalid":"pilot-qa-a@lalepro.example";
 let failures=[];
 for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
  let browser,stage="launch";
  try{
   browser=await driver.launch();const ctx=await browser.newContext({acceptDownloads:true,serviceWorkers:"block"}),page=await ctx.newPage();page.on("dialog",d=>d.accept());
   const paths=[],bad=[],errors=[];page.on("pageerror",e=>errors.push(String(e)));
-  let settings=structuredClone(base),progress={schema_version:1,revision:0,collection_id:collection,states:{},review_log:[],sessions:[],note:"Synthetic learning QA only"},hist=[{owner_id:uid,collection_id:collection,settings_revision:0,document:structuredClone(settings)}],receipts=[],events=[],lose=false,revoked=false,requests=[];
+  let wrongProfile=false;
+  let settings=structuredClone(base),progress={schema_version:1,revision:0,collection_id:collection,states:{},review_log:[],sessions:[],note:personal?"Personal learning":"Synthetic learning QA only"},hist=[{owner_id:uid,collection_id:collection,settings_revision:0,document:structuredClone(settings)}],receipts=[],events=[],lose=false,revoked=false,requests=[];
   await ctx.route("**/*",async r=>{
    const u=new URL(r.request().url()),method=r.request().method();paths.push([u.pathname,u.search,method]);
    if(u.origin===origin&&method==="GET"){
@@ -34,7 +35,7 @@ for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
    else if(u.pathname==="/auth/v1/logout"&&method==="POST"){if(u.search==="?scope=global")revoked=true;obj={}}
    else if(!revoked&&r.request().headers().authorization==="Bearer synthetic-local-token"){
     if(method==="GET"){
-     if(u.pathname==="/rest/v1/lp_learning")obj=[{owner_id:uid,collection_id:collection,catalog_version:2,settings,progress,revision:progress.revision}];
+     if(u.pathname==="/rest/v1/lp_learning")obj=[{owner_id:uid,collection_id:collection,catalog_version:2,settings,progress:wrongProfile?{...progress,note:"Synthetic learning QA only"}:progress,revision:progress.revision}];
      else if(u.pathname==="/rest/v1/lp_collections")obj=[{collection_id:collection,version:2,document:cards}];
      else if(u.pathname==="/rest/v1/lp_settings_history")obj=hist;
      else if(u.pathname==="/rest/v1/lp_sessions")obj=receipts;
@@ -58,7 +59,12 @@ for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
   });
   const login=async()=>{await page.locator("#email").fill(email);await page.locator("#password").fill("mock-only");await page.locator("#loginButton").click();await page.waitForFunction(()=>!document.querySelector("#workspace").hidden&&!document.querySelector("#logout").disabled)};
   const text=async(selector,needle)=>page.waitForFunction(([selector,needle])=>document.querySelector(selector)?.textContent.includes(needle),[selector,needle]);
-  stage="login";await page.goto(origin+"/");await login();await text("#state","карточек 600");
+  stage="login";await page.goto(origin+"/");
+  if(personal){
+   stage="reject QA email";const n=paths.length;await page.locator("#email").fill("pilot-qa-a@lalepro.example");await page.locator("#password").fill("mock-only");await page.locator("#loginButton").click();await text("#report","PERSONAL_PROFILE_REQUIRED");assert.equal(paths.length,n);
+   stage="reject wrong server profile";wrongProfile=true;await page.locator("#email").fill(email);await page.locator("#password").fill("mock-only");await page.locator("#loginButton").click();await text("#report","PERSONAL_PROFILE_REQUIRED");assert(await page.locator("#workspace").isHidden());assert(revoked);wrongProfile=false;
+  }
+  stage="login";await login();await text("#state","карточек 600");
   assert((await page.locator("#stats").innerText()).includes("Занятий: 0"));
   stage="first session";await page.locator("#start").click();await page.locator("#reveal").click();await page.locator('[data-rating="known"]').click();await text("#detail","Черновик: 1 оценка");await page.locator("#finish").click();await text("#state","ревизия (последняя подтверждённая): 1");
   stage="settings";await page.locator("summary").click();await page.locator("#level").selectOption("A2");await page.locator("#topics input:checked").uncheck();await page.locator('#topics input[value="work_communication"]').check();await page.locator("#cards_per_session").fill("5");await page.locator("#new_cards_percent").fill("100");await page.locator("#direction").selectOption("reverse");await page.locator("#show_examples").uncheck();await page.locator("#saveSettings").click();await text("#report","PASS Настройки · ревизия 1");
@@ -68,14 +74,14 @@ for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
   stage="lost response";lose=true;await page.locator("#finish").click();await text("#report","Очередь сохранена");assert.equal(progress.revision,2);await text("#detail","Очередь: 1 занятие");
   stage="pending reload";await page.reload();await login();await text("#state","ревизия (последняя подтверждённая): 2");await text("#report","PASS RPC already_applied");assert.equal(requests.length,3);assert.deepEqual(requests[1],requests[2]);assert.equal(receipts.length,2);assert.equal(events.length,2);await text("#stats","Занятий: 2");
   stage="backup";const event=page.waitForEvent("download");await page.locator("#backupExport").click();const dl=await event;await dl.saveAs(out+"/"+name+".json");await text("#report","PASS JSON экспорт подготовлен");
-  const a=JSON.parse(readFileSync(out+"/"+name+".json","utf8"));assert.equal(a.payload.source.progress.revision,2);assert.equal(a.payload.source.settings_history.length,2);assert.equal(a.payload.source.owner_id,uid);
+  const a=JSON.parse(readFileSync(out+"/"+name+".json","utf8"));assert.equal(a.payload.source.progress.revision,2);assert.equal(a.payload.source.settings_history.length,2);assert.equal(a.payload.source.owner_id,uid);assert.equal(a.payload.source.progress.note,personal?"Personal learning":"Synthetic learning QA only");
   stage="local restore";const beforeRequests=paths.length;
   await page.locator("#backupFile").setInputFiles(out+"/"+name+".json");await page.locator("#backupVerify").click();await text("#report","PASS резервная копия проверена");
   await page.locator("#backupFile").setInputFiles(out+"/"+name+".json");const localEvent=page.waitForEvent("download");await page.locator("#backupRestore").click();await (await localEvent).saveAs(out+"/"+name+"-browser-restore.json");await text("#report","PASS отдельный файл восстановления подготовлен");
   assert.deepEqual(JSON.parse(readFileSync(out+"/"+name+"-browser-restore.json","utf8")),a.payload.source);
   assert.equal(paths.length,beforeRequests);assert.equal(progress.revision,2);
   stage="logout";await page.locator("#logout").click();await page.locator("#login").waitFor({state:"visible"});assert(revoked);assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
-  console.log("PASS "+name+" mock QA: 600 cards, settings, forward/reverse, actual IndexedDB draft reload, lost response/exact retry, JSON download, statistics");
+  console.log("PASS "+name+" mock "+(personal?"personal":"QA")+": 600 cards, settings, forward/reverse, actual IndexedDB draft reload, lost response/exact retry, JSON download, statistics");
  }catch(e){failures.push(name+" "+stage);console.log("FAIL "+name+" "+stage+" "+String(e.message).slice(0,400))}
  finally{if(browser)await browser.close()}
 }

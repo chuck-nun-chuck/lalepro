@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent offline verifier/restore of the v0.5 QA browser JSON export.
+"""Independent offline verifier/restore of the v0.5 browser JSON export.
 No network, no live import. Only restore to a new private file.
 """
 import argparse
@@ -26,7 +26,7 @@ def check_settings(cards,base,s,i):
     engine.require(type(topics) is list and bool(topics) and all(type(t) is str for t in topics) and len(topics)==len(set(topics)) and set(topics)<={t["id"] for t in cards["topics"]},"Invalid topics")
     engine.require(any(c["level"]==s["level"] and set(c["topics"])&set(topics) for c in cards["cards"]),"Empty selection")
 
-def verify(archive,owner):
+def verify(archive,owner,personal=False):
     engine.require(str(uuid.UUID(owner))==owner,"Expected owner UUID")
     engine.require(hashlib.sha256(CATALOG.read_bytes()).hexdigest()=="07f377279698bba18342b2fe029924c72110cafd836ab16965bcac59a00697bd","Unaccepted catalog")
     cards,base=engine.read(CATALOG),engine.read(ROOT/"settings.json")
@@ -45,7 +45,7 @@ def verify(archive,owner):
         engine.require(i!=0 or engine.same(doc,base),"Wrong initial settings")
         histories.append(doc)
     engine.require(engine.same(histories[-1],s["current_settings"]),"Wrong current settings")
-    p=dict(schema_version=1,revision=0,collection_id=s["collection_id"],states={},review_log=[],sessions=[],note="Synthetic learning QA only")
+    p=dict(schema_version=1,revision=0,collection_id=s["collection_id"],states={},review_log=[],sessions=[],note="Personal learning" if personal else "Synthetic learning QA only")
     ledger=[];prior=0
     for i,r in enumerate(s["receipts"]):
         engine.fields(r,"owner_id collection_id session_id revision request summary committed_at")
@@ -69,10 +69,11 @@ def verify(archive,owner):
 def main(argv=None):
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("command",choices=["verify","restore"]);a.add_argument("--input",required=True);a.add_argument("--owner",required=True);a.add_argument("--output")
+    a.add_argument("--personal",action="store_true",help="Require personal-mode progress; default is synthetic QA")
     args=a.parse_args(argv)
     if (args.command=="restore")!=bool(args.output):a.error("restore requires a new --output; verify forbids it")
     try:
-        source=verify(io.read(args.input),args.owner)
+        source=verify(io.read(args.input),args.owner,args.personal)
         if args.output:io.write_exclusive(args.output,source)
         print("PASS learning history "+args.command+"; revision "+str(source["progress"]["revision"]))
         return 0
