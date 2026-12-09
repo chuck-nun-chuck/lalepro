@@ -1,0 +1,29 @@
+name: F6 Physical iPhone Server Closure
+on:
+  push:
+    branches: [v044f-personal-pilot]
+    paths:
+      - 'qa/f6-iphone-cleanup.mjs'
+      - '.github/workflows/f6-iphone-closure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-personal-qa
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: lalepro-personal-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check qa/f6-iphone-cleanup.mjs
+      - run: node qa/f6-iphone-cleanup.mjs
+        env:
+          PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
+          PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}
