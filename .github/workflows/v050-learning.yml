@@ -1,0 +1,26 @@
+name: v0.5 offline learning
+on:
+  push:
+    branches: [v050-personal-learning]
+    paths:
+      - learning_backup.py
+      - test_learning_backup.py
+      - engine.py
+      - cards.json
+      - settings.json
+      - progress.example.json
+      - content/accepted/f4-v2/**
+      - .github/workflows/v050-learning.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_learning_backup test_engine test_agent_bridge
+      - run: python qa/f7-catalog-admission.py "$RUNNER_TEMP/catalog-v050"
