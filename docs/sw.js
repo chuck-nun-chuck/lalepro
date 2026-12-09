@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="lalepro-shell-v0.2.0";
+const CACHE="lalepro-shell-v0.2-e2";
 const FILES=["./","index.html","style.css","engine.js","app.js","voice.js","pwa.js","cards.json","settings.json","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png"];
 const urls=FILES.map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:"reload"}))))));
