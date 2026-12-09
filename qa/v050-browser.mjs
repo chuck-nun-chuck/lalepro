@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import {chromium,webkit} from "playwright";
+import {readFileSync,mkdirSync} from "node:fs";
+import {runInNewContext} from "node:vm";
+import {createHash,webcrypto} from "node:crypto";
+const dir=process.argv[2],out=process.argv[3],m=JSON.parse(readFileSync(dir+"/release.json","utf8")),origin=m.origin,api=m.api;
+const read=n=>readFileSync(dir+"/"+n,"utf8");
+const {cards,base,advance,voiceTest}=runInNewContext(["catalog.js","engine.js","features.js","core.js"].map(read).join("\n")+`\n({cards:ACCEPTED_CATALOG,base:BASE_SETTINGS,advance:apply,voiceTest:()=>{let spoken,cancelled=false;class U{constructor(text){this.text=text}}const es={lang:"es-ES"};const api={getVoices:()=>[es],cancel:()=>{cancelled=true},speak:u=>{spoken=u}};assert(learningSpeak("el camarero",api,U)&&spoken.lang==="es-ES"&&spoken.voice===es&&spoken.text==="el camarero"&&cancelled);assert(!learningSpeak("x",null,null))}})`,{assert});
+voiceTest();
+assert.equal(cards.cards.length,600);assert.equal(cards.topics.length,12);
+assert.equal(m.qa_only,true);
+for(const [n,h] of Object.entries(m.assets_sha256))assert.equal(createHash("sha256").update(read(n)).digest("hex"),h,n);
+mkdirSync(out,{mode:0o700});
+const uid="00000000-0000-4000-8000-000000000001",collection="ES-CAFE-A1",email="pilot-qa-a@lalepro.example";
+let failures=[];
+for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
+ let browser,stage="launch";
+ try{
+  browser=await driver.launch();const ctx=await browser.newContext({acceptDownloads:true,serviceWorkers:"block"}),page=await ctx.newPage();page.on("dialog",d=>d.accept());
+  const paths=[],bad=[],errors=[];page.on("pageerror",e=>errors.push(String(e)));
+  let settings=structuredClone(base),progress={schema_version:1,revision:0,collection_id:collection,states:{},review_log:[],sessions:[],note:"Synthetic learning QA only"},hist=[{owner_id:uid,collection_id:collection,settings_revision:0,document:structuredClone(settings)}],receipts=[],events=[],lose=false,revoked=false,requests=[];
+  await ctx.route("**/*",async r=>{
+   const u=new URL(r.request().url()),method=r.request().method();paths.push([u.pathname,u.search,method]);
+   if(u.origin===origin&&method==="GET"){
+    const n=u.pathname==="/"?"index.html":u.pathname.slice(1);
+    if(Object.hasOwn(m.assets_sha256,n)){await r.fulfill({status:200,body:read(n),contentType:n.endsWith(".js")?"application/javascript":n.endsWith(".css")?"text/css":"text/html"});return}
+    await r.fulfill({status:404});return;
+   }
+   if(u.origin!==api){bad.push("foreign");await r.abort();return}
+   const cors={"access-control-allow-origin":origin,"access-control-allow-headers":"apikey,authorization,content-type,accept","access-control-allow-methods":"GET,POST,OPTIONS"};
+   if(method==="OPTIONS"){await r.fulfill({status:204,headers:cors});return}
+   let obj;
+   if(u.pathname==="/auth/v1/token"&&method==="POST"){revoked=false;obj={access_token:"synthetic-local-token",user:{id:uid,email,is_anonymous:false,email_confirmed_at:"2026-12-09T00:00:00Z"}}}
+   else if(u.pathname==="/auth/v1/logout"&&method==="POST"){if(u.search==="?scope=global")revoked=true;obj={}}
+   else if(!revoked&&r.request().headers().authorization==="Bearer synthetic-local-token"){
+    if(method==="GET"){
+     if(u.pathname==="/rest/v1/lp_learning")obj=[{owner_id:uid,collection_id:collection,catalog_version:2,settings,progress,revision:progress.revision}];
+     else if(u.pathname==="/rest/v1/lp_collections")obj=[{collection_id:collection,version:2,document:cards}];
+     else if(u.pathname==="/rest/v1/lp_settings_history")obj=hist;
+     else if(u.pathname==="/rest/v1/lp_sessions")obj=receipts;
+     else if(u.pathname==="/rest/v1/lp_review_events")obj=events;
+    }else if(u.pathname==="/rest/v1/rpc/lp_change_learning_settings"){
+     const q=r.request().postDataJSON();assert.equal(q.p_base_revision,progress.revision);assert.equal(q.p_settings_revision,settings.revision);
+     settings={...settings,...q.p_patch,revision:settings.revision+1};hist.push({owner_id:uid,collection_id:collection,settings_revision:settings.revision,document:structuredClone(settings)});obj={status:"applied",settings};
+    }else if(u.pathname==="/rest/v1/rpc/lp_commit_session"){
+     const q=r.request().postDataJSON(),t=q.p_session;requests.push(q);
+     const old=receipts.find(x=>x.session_id===t.session_id),request={session:t,catalog_version:q.p_catalog_version,settings_revision:q.p_settings_revision,temporary_attempt_cap:q.p_cap};
+     if(old){assert.deepEqual(old.request,request);obj={status:"already_applied",progress}}
+     else{assert.equal(q.p_settings_revision,settings.revision);assert.equal(q.p_collection,collection);
+      progress=advance(cards,settings,progress,t);receipts.push({owner_id:uid,collection_id:collection,session_id:t.session_id,revision:progress.revision,request,summary:progress.sessions.at(-1),committed_at:new Date().toISOString()});
+      t.events.forEach((e,i)=>events.push({owner_id:uid,collection_id:collection,session_id:t.session_id,ordinal:i+1,...e,review_date:t.date}));
+      if(lose){lose=false;await r.abort();return}obj={status:"applied",progress};
+     }
+    }
+   }
+   if(obj===undefined){bad.push(u.pathname);await r.fulfill({status:403,headers:cors});return}
+   await r.fulfill({status:200,headers:cors,json:obj});
+  });
+  const login=async()=>{await page.locator("#email").fill(email);await page.locator("#password").fill("mock-only");await page.locator("#loginButton").click();await page.waitForFunction(()=>!document.querySelector("#workspace").hidden&&!document.querySelector("#logout").disabled)};
+  const text=async(selector,needle)=>page.waitForFunction(([selector,needle])=>document.querySelector(selector)?.textContent.includes(needle),[selector,needle]);
+  stage="login";await page.goto(origin+"/");await login();await text("#state","карточек 600");
+  assert((await page.locator("#stats").innerText()).includes("Занятий: 0"));
+  stage="first session";await page.locator("#start").click();await page.locator("#reveal").click();await page.locator('[data-rating="known"]').click();await text("#detail","Черновик: 1 оценка");await page.locator("#finish").click();await text("#state","ревизия (последняя подтверждённая): 1");
+  stage="settings";await page.locator("summary").click();await page.locator("#level").selectOption("A2");await page.locator("#topics input:checked").uncheck();await page.locator('#topics input[value="work_communication"]').check();await page.locator("#cards_per_session").fill("5");await page.locator("#new_cards_percent").fill("100");await page.locator("#direction").selectOption("reverse");await page.locator("#show_examples").uncheck();await page.locator("#saveSettings").click();await text("#report","PASS Настройки · ревизия 1");
+  stage="reverse draft";await page.locator("#start").click();await page.locator("#front").waitFor();assert(await page.locator("#audio").isHidden());assert(await page.locator("#saveSettings").isDisabled());
+  await page.locator("#reveal").click();await page.locator("#audio").waitFor({state:"visible"});assert.equal(await page.locator("#examples").textContent(),"");await page.locator('[data-rating="hard"]').click();await text("#detail","Черновик: 1 оценка");
+  stage="draft reload";await page.reload();await login();await text("#detail","Черновик: 1 оценка");
+  stage="lost response";lose=true;await page.locator("#finish").click();await text("#report","Очередь сохранена");assert.equal(progress.revision,2);await text("#detail","Очередь: 1 занятие");
+  stage="pending reload";await page.reload();await login();await text("#state","ревизия (последняя подтверждённая): 2");await text("#report","PASS RPC already_applied");assert.equal(requests.length,3);assert.deepEqual(requests[1],requests[2]);assert.equal(receipts.length,2);assert.equal(events.length,2);await text("#stats","Занятий: 2");
+  stage="backup";const event=page.waitForEvent("download");await page.locator("#backupExport").click();const dl=await event;await dl.saveAs(out+"/"+name+".json");await text("#report","PASS JSON экспорт подготовлен");
+  const a=JSON.parse(readFileSync(out+"/"+name+".json","utf8"));assert.equal(a.payload.source.progress.revision,2);assert.equal(a.payload.source.settings_history.length,2);assert.equal(a.payload.source.owner_id,uid);
+  stage="logout";await page.locator("#logout").click();await page.locator("#login").waitFor({state:"visible"});assert(revoked);assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
+  console.log("PASS "+name+" mock QA: 600 cards, settings, forward/reverse, actual IndexedDB draft reload, lost response/exact retry, JSON download, statistics");
+ }catch(e){failures.push(name+" "+stage);console.log("FAIL "+name+" "+stage+" "+String(e.message).slice(0,400))}
+ finally{if(browser)await browser.close()}
+}
+assert.equal(failures.length,0,failures.join(", "));
