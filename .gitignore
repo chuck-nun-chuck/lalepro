@@ -8,3 +8,15 @@ progress_backup*.json
 session*.json
 _backups/
 _tests/
+
+# Private recovery material
+.env.*
+!.env.example
+*.lpbackup.json
+*.lpkey
+lalepro-stage-export.json
+lalepro-stage-backup-source-v2.json
+restored-source.json
+restored-export.json
+private-backups/
+private-restore/
