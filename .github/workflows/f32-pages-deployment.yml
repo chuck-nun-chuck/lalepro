@@ -5,6 +5,8 @@ on:
     paths:
       - 'qa/f32-live-integrity.mjs'
       - 'qa/f32-pages-browser.mjs'
+      - 'qa/f32-webkit-transport.mjs'
+      - 'qa/f32-cut-proxy.mjs'
       - '.github/workflows/f32-pages-deployment.yml'
   workflow_dispatch:
 permissions:
@@ -34,7 +36,7 @@ jobs:
           (cd dist-personal && sha256sum --check SHA256SUMS)
       - name: Verify published assets and security headers
         run: node qa/f32-live-integrity.mjs accepted-pages-source/dist-personal
-  browser:
+  webkit-transport:
     needs: verify
     if: github.ref == 'refs/heads/v044f-personal-pilot'
     runs-on: ubuntu-24.04
@@ -50,13 +52,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
-      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: qa/node_modules/.bin/playwright install --with-deps webkit
       - name: Repeat public integrity gate before credentials
         run: |
           (cd accepted-pages-source && node personal/build.mjs dist-personal)
           node qa/f32-live-integrity.mjs accepted-pages-source/dist-personal
-          node --check qa/f32-pages-browser.mjs
-      - run: node qa/f32-pages-browser.mjs
+          node --check qa/f32-webkit-transport.mjs
+          node --check qa/f32-cut-proxy.mjs
+      - run: node qa/f32-webkit-transport.mjs
         env:
           PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
           PERSONAL_QA_A_PASSWORD: ${{ secrets.PERSONAL_QA_A_PASSWORD }}
