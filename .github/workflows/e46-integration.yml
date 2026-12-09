@@ -43,6 +43,14 @@ jobs:
     timeout-minutes: 15
     environment: lalepro-qa
     steps:
+      - name: Validate dedicated QA secret
+        env:
+          QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}
+        run: |
+          if [ -z "$QA_PASSWORD" ]; then
+            echo '::error::Missing QA_SYNC_PASSWORD in GitHub Actions environment lalepro-qa. Configure the dedicated qa-sync account password before retrying.'
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
