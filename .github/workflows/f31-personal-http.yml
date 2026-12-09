@@ -1,0 +1,26 @@
+name: F3.1 Personal Auth HTTP Acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-personal-http-qa
+  cancel-in-progress: false
+jobs:
+  http:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: lalepro-personal-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check qa/f31-personal-http.mjs
+      - run: node qa/f31-personal-http.mjs
+        env:
+          PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
+          PERSONAL_QA_A_PASSWORD: ${{ secrets.PERSONAL_QA_A_PASSWORD }}
+          PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}
+          PERSONAL_QA_C_PASSWORD: ${{ secrets.PERSONAL_QA_C_PASSWORD }}
