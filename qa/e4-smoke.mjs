@@ -120,27 +120,34 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
   await page.locator('#login').waitFor({state:'visible'});
   await context.setOffline(false);
   await page.waitForFunction(()=>document.querySelector('#network')?.textContent.startsWith('Online'));
-  // Simulate a lost server response at the browser transport boundary, not in app code.
-  let lostRequest=null,lostHeaders=null,lostStatus=null;
-  await page.route(rpc,async route=>{
-    if(route.request().method()!=='POST'||lostRequest){await route.continue();return;}
-    lostRequest=route.request().postDataJSON();
-    lostHeaders=await route.request().allHeaders();
-    const res=await route.fetch({maxRetries:0,timeout:20000});
-    const body=await res.json();
-    lostStatus={ok:res.ok(),status:body.status,revision:body.progress?.revision};
-    await route.abort('failed');
-  });
+  // Inject response loss in the test browser only. Native fetch still performs
+  // the real authenticated RPC; its successful response is read before rejection.
+  // This avoids relying on WebKit's interception of service-worker-controlled requests.
+  await page.evaluate(rpcUrl=>{
+    const nativeFetch=window.fetch;
+    window.__qaLost=null;
+    window.fetch=async function(input,init){
+      const target=typeof input==='string'?input:input.url;
+      if(target!==rpcUrl||init?.method!=='POST'||window.__qaLost)return nativeFetch.call(this,input,init);
+      const response=await nativeFetch.call(this,input,init);
+      const body=await response.clone().json();
+      window.__qaLost={request:JSON.parse(init.body),ok:response.ok,status:body.status,revision:body.progress?.revision};
+      throw new TypeError('QA simulated lost response after real RPC');
+    };
+    window.__qaRestoreFetch=()=>{window.fetch=nativeFetch;delete window.__qaRestoreFetch;};
+  },rpc);
   await loginAgain();
-  await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('Очередь сохранена:'),{},{timeout:45000});
-  assert(lostRequest?.p_session.session_id===sessionId&&lostRequest.p_session.events.length===1,'Recovered wrong session');
-  assert(lostStatus?.ok&&lostStatus.status==='applied'&&lostStatus.revision===base+1,'Server commit not proved before response loss');
+  await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('Очередь сохранена:')||document.querySelector('#report')?.textContent.includes('STOP:'),{},{timeout:45000});
+  const lost=await page.evaluate(()=>window.__qaLost);
+  assert(lost?.request.p_session.session_id===sessionId&&lost.request.p_session.events.length===1,'Recovered wrong session');
+  assert(lost.ok&&lost.status==='applied'&&lost.revision===base+1,'Server commit not proved before response loss');
   assert(await page.locator('#pending').isVisible()&&await readRevision()===base,'Lost response cleared durable queue');
-  await page.unroute(rpc);
+  assert(await cloudRevision()===base+1,'Real commit not visible in cloud');
+  await page.evaluate(()=>window.__qaRestoreFetch());
   await page.locator('#sync').click();
   await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('PASS RPC already_applied'),{},{timeout:30000});
   assert(!(await page.locator('#pending').isVisible())&&await readRevision()===base+1,'Recovery failed to clear confirmed queue');
-  const currentHeaders={authorization:lostHeaders.authorization,apikey:lostHeaders.apikey};
+  const currentHeaders=authHeaders;
   const verified=await context.request.get(api+'/rest/v1/lp_sessions?collection_id=eq.DEV-041&revision=eq.'+(base+1)+'&select=revision,request',{headers:currentHeaders});
   assert(verified.ok(),'Recovery receipt lookup failed');
   const recovered=await verified.json();
