@@ -28,3 +28,10 @@ function learningSpeak(text,api=globalThis.speechSynthesis,Utterance=globalThis.
  const voices=api.getVoices?.()||[];const voice=voices.find(v=>v.lang.toLowerCase().replace("_","-")==="es-es");
  if(voice)u.voice=voice;api.cancel();api.speak(u);return true;
 }
+
+function validateLearningSettings(s){
+ assert(contractObject(s)&&contractInt(s.revision,0,2147483647),"Неверная ревизия настроек");
+ const patch=Object.fromEntries(LEARNING_FIELDS.map(k=>[k,s[k]]));
+ assert(same({...learningSettings(ACCEPTED_CATALOG,BASE_SETTINGS,patch),revision:s.revision},s),"Несовместимые настройки");
+ return s;
+}
