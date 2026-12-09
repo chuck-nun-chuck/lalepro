@@ -2,8 +2,8 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-const origin=process.env.PERSONAL_ORIGIN||'https://lalepro-personal.pages.dev';
-assert(/^https:\/\/[a-z0-9][a-z0-9-]*\.pages\.dev$/.test(origin),'Exact project pages.dev origin required, no paths or previews');
+const origin=process.env.PERSONAL_ORIGIN||'https://lalepro-personal.thechuen.workers.dev';
+assert.equal(origin,'https://lalepro-personal.thechuen.workers.dev','Only the confirmed personal Worker origin is allowed; no previews or aliases');
 const dir=process.argv[2]||'dist-personal';
 assert(!existsSync(dir),'Use a new empty output directory');
 const root='personal/web/';

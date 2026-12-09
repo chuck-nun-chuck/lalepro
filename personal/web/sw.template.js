@@ -1,7 +1,7 @@
 "use strict";
 const ORIGIN="__PERSONAL_ORIGIN__", BUILD="__PERSONAL_BUILD__", VERSION="0.4.4f.3.2";
 const HASHES=__PERSONAL_HASHES__, PREFIX="lalepro-personal-f32-", CACHE=PREFIX+BUILD;
-const urls=Object.fromEntries(Object.keys(HASHES).map(f=>[ORIGIN+"/"+f,f]));
+const urls=Object.fromEntries(Object.keys(HASHES).map(f=>[ORIGIN+"/"+(f==="index.html"?"":f),f]));
 function allowedScope(){return self.registration.scope===ORIGIN+"/"&&self.location.origin===ORIGIN}
 async function verified(response,file){
  if(!response?.ok||!Object.hasOwn(HASHES,file))return false;
@@ -32,7 +32,7 @@ self.addEventListener("fetch",e=>{
  if(!allowedScope()||e.request.method!=="GET")return;
  const u=new URL(e.request.url);
  if(u.origin!==ORIGIN)return;
- const key=e.request.mode==="navigate"&&(u.pathname==="/"||u.pathname==="/index.html")?ORIGIN+"/index.html":u.href;
+ const key=e.request.mode==="navigate"&&(u.pathname==="/"||u.pathname==="/index.html")?ORIGIN+"/":u.href;
  if(!Object.hasOwn(urls,key))return;
  const file=urls[key];
  e.respondWith((async()=>{
