@@ -27,14 +27,14 @@ function classify(err){
  if(err?.network||err?.status>=500||err?.status===429)return "retry";
  return "blocked";
 }
-function canonical(x){return Array.isArray(x)?x.map(canonical):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x}
-function same(a,b){return JSON.stringify(canonical(a))===JSON.stringify(canonical(b))}
+function canonical(x){return contractCanonical(x)}
+function same(a,b){return contractEqual(a,b)}
 function verifyReceipt(pending,response,snapshot){
  const p=response?.progress,session=pending.request.p_session;
  if(!["applied","already_applied"].includes(response?.status)||!p||p.collection_id!==DEV_COLLECTION||p.revision<session.base_revision+1)throw Error("Некорректный ответ RPC");
  validate(snapshot.cards,snapshot.settings,p);
- const receipt=p.sessions.find(x=>x.session_id===session.session_id);
- if(!receipt||receipt.date!==session.date||!same(receipt.events,session.events))throw Error("Нет подтверждения занятия");
+ const receipt=p.sessions[session.base_revision];
+ if(!receipt||receipt.session_id!==session.session_id||receipt.date!==session.date||!same(receipt.events,session.events))throw Error("Нет подтверждения занятия");
  if(p.revision===pending.candidate.revision&&!same(p,pending.candidate))throw Error("Расхождение серверного и локального алгоритмов");
  return p;
 }
