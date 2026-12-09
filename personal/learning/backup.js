@@ -20,7 +20,7 @@ function validateLearningSource(s){
   const t=q.session;
   assert(row.owner_id===s.owner_id&&row.collection_id===s.collection_id&&row.revision===i+1&&row.session_id===t.session_id&&t.base_revision===i&&q.catalog_version===2&&contractInt(q.settings_revision,prior,histories.length-1),"Некорректная квитанция");
   prior=q.settings_revision;assert(q.temporary_attempt_cap===null||contractInt(q.temporary_attempt_cap,5,100),"Неверный лимит");
-  assert(Number.isFinite(Date.parse(row.committed_at))&&t.date<=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(row.committed_at)),"Неверная дата");
+  assert(Number.isFinite(Date.parse(row.committed_at))&&t.date<=learningCommitDay(row.committed_at),"Неверная дата");
   const settings=histories[prior];p=apply(ACCEPTED_CATALOG,{...settings,cards_per_session:q.temporary_attempt_cap??settings.cards_per_session},p,t);
   assert(same(p.sessions[i],row.summary),"Квитанция не совпала");
   t.events.forEach((e,j)=>ledger.push({owner_id:s.owner_id,collection_id:s.collection_id,session_id:t.session_id,ordinal:j+1,card_id:e.card_id,direction:e.direction,pass:e.pass,rating:e.rating,review_date:t.date}));
@@ -40,3 +40,5 @@ async function learningCapture(){
 }
 async function learningPack(source){validateLearningSource(source);const payload={catalog_sha256:await learningHash(ACCEPTED_CATALOG),source};assert(learningBytes(payload).length<=16*1024*1024,"Копия слишком большая");return {payload,sha256:await learningHash(payload)}}
 function learningDownload(archive){const url=URL.createObjectURL(new Blob([JSON.stringify(archive)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="lalepro-learning-"+crypto.randomUUID()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+
+function learningCommitDay(stamp){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(stamp));return ["year","month","day"].map(k=>parts.find(p=>p.type===k).value).join("-")}
