@@ -52,5 +52,5 @@ jobs:
       - run: node --check qa/e4-smoke.mjs
       - run: node qa/e4-smoke.mjs
         env:
-          QA_EMAIL: qa-primary@lalepro.example
-          QA_PASSWORD: ${{ secrets.QA_PRIMARY_PASSWORD }}
+          QA_EMAIL: qa-sync@lalepro.example
+          QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}

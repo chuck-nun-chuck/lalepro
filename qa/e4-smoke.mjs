@@ -2,7 +2,7 @@ import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 const url='https://chuck-nun-chuck.github.io/lalepro/rc-e3/';
 const email=process.env.QA_EMAIL, password=process.env.QA_PASSWORD;
-assert(email==='qa-primary@lalepro.example' && password, 'Dedicated QA credentials required');
+assert(['qa-primary@lalepro.example','qa-sync@lalepro.example'].includes(email) && password, 'Dedicated QA credentials required');
 for(const [name,driver] of Object.entries({chromium,webkit})){
  const browser=await driver.launch();
  try{
@@ -24,6 +24,26 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
   const rpc=api+'/rest/v1/rpc/lp_stage_commit_session';
   const before=Number((await page.locator('#state').innerText()).match(/ревизия[^:]*:\s*(\d+)/i)?.[1]);
   assert(Number.isInteger(before)&&before>=0&&before<30,'QA revision budget exhausted or unknown');
+  // Dry-run the exact deployed planner on a detached snapshot before consuming any ratings.
+  // Reserve two real sessions per browser, including the next browser when Chromium starts.
+  const needed=name==='chromium'?4:2;
+  const capacity=await page.evaluate(count=>{
+    const snap=rec.snapshot;
+    let progress=JSON.parse(JSON.stringify(snap.progress));
+    const day=dayIn(snap.settings.timezone);
+    let available=0;
+    for(let i=0;i<count;i++){
+      const id='qa-preflight-'+crypto.randomUUID();
+      const p=plan(snap.cards,snap.settings,progress,day,id);
+      if(p.first_pass.length<2)break;
+      progress=apply(snap.cards,snap.settings,progress,{session_id:id,date:day,base_revision:progress.revision,events:[{...p.first_pass[0],pass:1,rating:'known'}]});
+      available++;
+    }
+    return available;
+  },needed);
+  assert(capacity===needed,'QA_FIXTURE_EXHAUSTED: insufficient planned sessions; no writes performed by this browser');
+  assert(before+needed<=30,'QA revision budget exhausted before browser writes');
+  console.log(name+': PASS read-only fixture capacity preflight');
   await page.locator('#start').click();
   await page.waitForFunction(()=>!document.querySelector('#reveal')?.closest('[hidden]') && !!document.querySelector('#reveal')?.getClientRects().length || (document.querySelector('#report')?.textContent||'').includes('Нет карточек на сегодня.') || (document.querySelector('#report')?.textContent||'').includes('STOP:'),{},{timeout:15000});
   const startReport=await page.locator('#report').innerText();
@@ -85,7 +105,7 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
     await page.waitForFunction(()=>document.querySelector('#network')?.textContent.includes('кеш 7/7'),{},{timeout:60000});
   }
   const base=await readRevision();
-  assert(base<28,'QA revision budget exhausted');
+  assert(base+1<=30,'QA revision budget exhausted');
   await page.locator('#start').click();
   await page.locator('#reveal').waitFor({state:'visible',timeout:15000});
   await context.setOffline(true);
