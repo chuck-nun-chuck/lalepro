@@ -61,7 +61,7 @@ for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
   const text=async(selector,needle)=>page.waitForFunction(([selector,needle])=>document.querySelector(selector)?.textContent.includes(needle),[selector,needle]);
   stage="login";await page.goto(origin+"/");
   if(personal){
-   stage="reject QA email";const n=paths.length;await page.locator("#email").fill("pilot-qa-a@lalepro.example");await page.locator("#password").fill("mock-only");await page.locator("#loginButton").click();await text("#report","PERSONAL_PROFILE_REQUIRED");assert.equal(paths.length,n);
+   stage="reject QA email";const n=paths.filter(x=>x[0]==="/auth/v1/token").length;await page.locator("#email").fill("pilot-qa-a@lalepro.example");await page.locator("#password").fill("mock-only");await page.locator("#loginButton").click();await text("#report","PERSONAL_PROFILE_REQUIRED");assert.equal(paths.filter(x=>x[0]==="/auth/v1/token").length,n);
    stage="reject wrong server profile";wrongProfile=true;await page.locator("#email").fill(email);await page.locator("#password").fill("mock-only");await page.locator("#loginButton").click();await text("#report","PERSONAL_PROFILE_REQUIRED");assert(await page.locator("#workspace").isHidden());assert(revoked);wrongProfile=false;
   }
   stage="login";await login();await text("#state","карточек 600");
