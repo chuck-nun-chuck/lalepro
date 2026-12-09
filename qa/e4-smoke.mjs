@@ -59,6 +59,27 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
     assert(r.ok(),'Cloud revision lookup failed');
     const rows=await r.json();assert(rows.length===1,'Unexpected profile count');return rows[0].revision;
   };
+  // WebKit can fail offline reload before dispatching a service-worker navigation.
+  // Try a normal scoped navigation, but never count an online fallback as offline PASS.
+  let offlineNavigationFailures=0;
+  async function offlineRestart(){
+    try{
+      await page.reload({waitUntil:'domcontentloaded',timeout:15000});
+    }catch(e){
+      console.log(name+': offline reload failed; trying explicit cached navigation');
+      try{
+        await page.goto(url+'index.html',{waitUntil:'domcontentloaded',timeout:15000});
+      }catch(_){
+        offlineNavigationFailures++;
+        console.log(name+': FAIL offline shell navigation; continuing recovery checks online');
+        await context.setOffline(false);
+        await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+      }
+    }
+    await page.locator('#login').waitFor({state:'visible'});
+    assert(!(await page.locator('#workspace').isVisible()),'Restart bypassed authentication');
+    await page.waitForFunction(()=>document.querySelector('#network')?.textContent.includes('кеш 7/7'),{},{timeout:60000});
+  }
   const base=await readRevision();
   assert(base<28,'QA revision budget exhausted');
   await page.locator('#start').click();
@@ -70,7 +91,7 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
   await page.waitForFunction(()=>document.querySelector('#detail')?.textContent.includes('Черновик: 1 оценок'));
   assert(await readRevision()===base,'Offline draft advanced cloud revision');
   // Offline reload must load the cached shell but must not bypass authentication.
-  await page.reload({waitUntil:'domcontentloaded'});
+  await offlineRestart();
   await page.locator('#login').waitFor({state:'visible'});
   await page.waitForFunction(()=>document.querySelector('#network')?.textContent.includes('кеш 7/7'),{},{timeout:60000});
   assert(!(await page.locator('#workspace').isVisible()),'Offline reload bypassed authentication');
@@ -95,7 +116,7 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
   assert(/^[0-9a-f-]{36}$/i.test(sessionId),'Invalid queued session ID');
   assert(await readRevision()===base,'Offline outbox advanced confirmed revision');
   // Close the page while offline; keep the browser context and its persistent origin storage.
-  await page.reload({waitUntil:'domcontentloaded'});
+  await offlineRestart();
   await page.locator('#login').waitFor({state:'visible'});
   await context.setOffline(false);
   await page.waitForFunction(()=>document.querySelector('#network')?.textContent.startsWith('Online'));
@@ -125,7 +146,9 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
   const recovered=await verified.json();
   assert(recovered.length===1&&recovered[0].request.session.session_id===sessionId,'Recovery duplicated or lost session');
   assert(await cloudRevision()===base+1,'Recovery cloud revision mismatch');
-  console.log(name+': PASS offline draft, cached reload, authenticated recovery, durable outbox, real commit with lost response, idempotent retry, one receipt');
+  console.log(name+': PASS offline draft, authenticated recovery, durable outbox, real commit with lost response, idempotent retry, one receipt');
+  assert(offlineNavigationFailures===0,'Offline shell navigation failed; recovery verified separately');
+  console.log(name+': PASS cached offline restart');
   await page.locator('#logout').click();
   await page.locator('#login').waitFor({state:'visible'});
   console.log(name+': PASS deployed build, cache, real Auth, workspace, offline indicator, logout');
