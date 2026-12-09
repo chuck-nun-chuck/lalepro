@@ -69,7 +69,7 @@ create table lalepro_private.pilot_members (
 alter table lalepro_private.pilot_members enable row level security;
 revoke all on lalepro_private.pilot_members from public,anon,authenticated;
 create function lalepro_private.pilot_access()
-returns boolean language sql stable security definer set search_path='' as $
+returns boolean language sql stable security definer set search_path='' as $$
  select coalesce(
  auth.uid() is not null
  and auth.jwt()->>'role'='authenticated'
@@ -87,7 +87,7 @@ returns boolean language sql stable security definer set search_path='' as $
  and a.id::text=auth.jwt()->>'session_id'
  and a.oauth_client_id is null and (a.not_after is null or a.not_after>now())
  ),false)
-$;
+$$;
 revoke all on function lalepro_private.pilot_access() from public,anon,authenticated;
 grant execute on function lalepro_private.pilot_access() to authenticated;
 create table public.lp_settings_history (
@@ -108,7 +108,7 @@ create policy pilot_events_gate on public.lp_review_events as restrictive for se
 create policy pilot_history_gate on public.lp_settings_history as restrictive for select to authenticated using ((select lalepro_private.pilot_access()));
 -- Initial version only; settings mutation is deliberately unavailable in f3.
 create function lalepro_private.capture_initial_settings() returns trigger
-language plpgsql security invoker set search_path='' as $
+language plpgsql security invoker set search_path='' as $$
 begin
  if tg_op='UPDATE' then
   if new.settings is distinct from old.settings or new.catalog_version is distinct from old.catalog_version or new.owner_id is distinct from old.owner_id or new.collection_id is distinct from old.collection_id then raise exception 'PILOT_IMMUTABLE_PROFILE'; end if;
@@ -117,7 +117,7 @@ begin
  if new.revision<>0 or new.settings->'revision' is distinct from '0'::jsonb or new.progress->'states' is distinct from '{}'::jsonb or new.progress->'sessions' is distinct from '[]'::jsonb or new.progress->'review_log' is distinct from '[]'::jsonb then raise exception 'PILOT_EMPTY_PROFILE_REQUIRED'; end if;
  insert into public.lp_settings_history values(new.owner_id,new.collection_id,0,new.settings);
  return new;
-end $;
+end $$;
 revoke all on function lalepro_private.capture_initial_settings() from public,anon,authenticated;
 create trigger pilot_settings_capture after insert or update on public.lp_learning for each row execute function lalepro_private.capture_initial_settings();
 
