@@ -6,6 +6,7 @@ assert(key?.startsWith('sb_publishable_'),'Use only personal publishable API key
 const passwords=['A','B','C'].map(x=>process.env['PERSONAL_QA_'+x+'_PASSWORD']);
 assert(passwords.every(p=>p&&p.length>=16)&&new Set(passwords).size===3,'Three distinct QA passwords, at least 16 characters, required');
 const live=[];
+const ttlViolations=[];
 const preflightOnly=process.env.QA_PREFLIGHT_ONLY==='1';
 async function req(path,token,method='GET',body){
  const h={apikey:key,'Content-Type':'application/json'};
@@ -21,11 +22,17 @@ function noRows(r,label){assert(r.ok&&Array.isArray(r.data)&&r.data.length===0,l
 async function login(letter,password){
  const email='pilot-qa-'+letter.toLowerCase()+'@lalepro.example';
  const x=ok(await req('/auth/v1/token?grant_type=password',null,'POST',{email,password}),'Login '+letter);
+ // Register token for logout before any subsequent assertion, including TTL.
+ const a={id:x.user?.id,token:x.access_token};
+ if(typeof a.token==='string'&&a.token)live.push(a);
  assert(x.user?.email===email&&x.user?.id&&x.access_token,'Unexpected identity');
  const claims=JSON.parse(Buffer.from(x.access_token.split('.')[1],'base64url'));
  assert(claims.iss===origin+'/auth/v1'&&claims.sub===x.user.id&&claims.aud==='authenticated'&&claims.role==='authenticated'&&claims.is_anonymous===false&&claims.session_id&&!Object.hasOwn(claims,'client_id'),'Unexpected real token contract');
- assert(Number.isInteger(claims.exp)&&Number.isInteger(claims.iat)&&claims.exp>claims.iat&&claims.exp-claims.iat<=900,'JWT lifetime exceeds 900 seconds');
- const a={id:x.user.id,token:x.access_token};live.push(a);return a;
+ assert(Number.isInteger(claims.exp)&&Number.isInteger(claims.iat)&&claims.exp>claims.iat,'Invalid JWT timestamps');
+ const ttl=claims.exp-claims.iat;
+ console.log('JWT lifetime '+letter+': '+ttl+' seconds');
+ if(ttl>900){ttlViolations.push(letter);console.log('FAIL security configuration: JWT lifetime exceeds 900 seconds; synthetic checks only');}
+ return a;
 }
 const tables=['lp_collections','lp_learning','lp_sessions','lp_review_events','lp_settings_history'];
 const rest=(table,query='')=>'/rest/v1/'+table+'?select=*'+query;
@@ -98,5 +105,7 @@ try{
  console.log('PASS independent session remains active');
  }
 }finally{
- for(const a of live){try{await logOut(a)}catch{console.log('WARN logout cleanup failed; operator must revoke QA sessions')}}
+ for(const a of live){try{await logOut(a)}catch{console.log('WARN logout cleanup failed; operator must revoke QA sessions');process.exitCode=1}}
 }
+
+assert(ttlViolations.length===0,'JWT lifetime exceeds 900 seconds for QA '+ttlViolations.join(',')+'; acceptance remains blocked');
