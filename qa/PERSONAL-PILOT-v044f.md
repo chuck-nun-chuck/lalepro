@@ -17,3 +17,6 @@ Baseline: a57f649a23859d2286a1cd99f6e9501fbd6a8e37; e.4.6.7 run 48328506158, 5/6
 5. Physical iPhone acceptance and signed scope decision. Keep WebKit emulation failure visible; no automatic waiver.
 6. Explicit separate user approval before any real progress read/transfer.
 Decision: infrastructure created; personal data admission NO-GO. Existing master and DEV untouched.
+
+## F3.1 completed
+Synthetic Auth/RLS/HTTP acceptance PASS on 0e9fe23866e18ac7953e751df34383396de43043, run 48378936575. All QA sessions and non-revoked refresh tokens independently verified zero. See ACCEPTANCE-f3.1.md for scope, 3600s JWT decision, remaining WARN and limitations. No real data admission. Next: separate origin and release build, content review.
