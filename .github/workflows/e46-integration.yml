@@ -1,0 +1,48 @@
+name: E4.6 Final Integration
+on:
+  push:
+    branches: [v044e46-final-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-e4-qa
+  cancel-in-progress: false
+jobs:
+  offline-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - if: success() || failure()
+        run: python -m pip install -r supabase/requirements-v044e2.txt
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_backup*.py' -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v044d_backup.py' -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v044e1_contract.py' -v
+      - if: success() || failure()
+        run: python test_engine.py
+      - if: success() || failure()
+        run: python -m unittest test_agent_bridge -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v043_agent.py' -v
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: lalepro-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: node --check qa/e4-smoke.mjs
+      - run: node qa/e4-smoke.mjs
+        env:
+          QA_EMAIL: qa-primary@lalepro.example
+          QA_PASSWORD: ${{ secrets.QA_PRIMARY_PASSWORD }}
