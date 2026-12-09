@@ -110,3 +110,15 @@ begin
 end $f$;
 revoke all on function lalepro_private.check_receipt_version() from public,anon,authenticated;
 create trigger lp_check_receipt_version before insert on public.lp_sessions for each row execute function lalepro_private.check_receipt_version();
+-- Additional first-party admission check at the staging write endpoint.
+-- Existing DEV endpoint is deliberately unchanged; the origin is NOT an API authorization boundary.
+create function public.lp_stage_commit_session(p_collection text,p_catalog_version integer,p_settings_revision integer,p_session jsonb,p_cap integer default null)
+ returns jsonb language plpgsql security invoker set search_path='' as $f$
+begin
+ if p_collection is distinct from 'DEV-041' or not lalepro_private.reader_first_party()
+ or not exists(select 1 from public.lp_stage_members m where m.owner_id=auth.uid() and m.collection_id=p_collection)
+ then raise exception 'STAGE_ACCESS_DENIED' using errcode='42501'; end if;
+ return public.lp_commit_session(p_collection,p_catalog_version,p_settings_revision,p_session,p_cap);
+end $f$;
+revoke all on function public.lp_stage_commit_session(text,integer,integer,jsonb,integer) from public,anon,authenticated;
+grant execute on function public.lp_stage_commit_session(text,integer,integer,jsonb,integer) to authenticated;
