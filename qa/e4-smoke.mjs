@@ -25,6 +25,10 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
   const before=Number((await page.locator('#state').innerText()).match(/ревизия[^:]*:\s*(\d+)/i)?.[1]);
   assert(Number.isInteger(before)&&before>=0&&before<30,'QA revision budget exhausted or unknown');
   await page.locator('#start').click();
+  await page.waitForFunction(()=>!document.querySelector('#reveal')?.closest('[hidden]') && !!document.querySelector('#reveal')?.getClientRects().length || (document.querySelector('#report')?.textContent||'').includes('Нет карточек на сегодня.') || (document.querySelector('#report')?.textContent||'').includes('STOP:'),{},{timeout:15000});
+  const startReport=await page.locator('#report').innerText();
+  assert(!startReport.includes('Нет карточек на сегодня.'),'QA_FIXTURE_EXHAUSTED: no due cards; preserve history and provision an isolated synthetic fixture before retry');
+  assert(!startReport.includes('STOP:'),'QA session initialization stopped');
   await page.locator('#reveal').waitFor({state:'visible',timeout:15000});
   await page.locator('#reveal').click();
   await page.locator('[data-rating="known"]').click();
