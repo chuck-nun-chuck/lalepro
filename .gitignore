@@ -8,3 +8,12 @@ progress_backup*.json
 session*.json
 _backups/
 _tests/
+
+# Private application backups and keys (store outside the repository)
+*.lpbackup.json
+*.lpkey
+lalepro-dev-backup-source-v2*.json
+lalepro-dev-sync-export*.json
+restored-source.json
+restored-export.json
+restored-backup.json
