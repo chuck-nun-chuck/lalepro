@@ -13,9 +13,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -r supabase/requirements-v044e2.txt
-      - run: python -m unittest discover -s supabase -p 'test_backup*.py' -v
-      - run: python -m unittest discover -s supabase -p 'test_v044d_backup.py' -v
-      - run: python -m unittest discover -s supabase -p 'test_v044e1_contract.py' -v
-      - run: python -m unittest test_engine test_agent_bridge -v
-      - run: python -m unittest discover -s supabase -p 'test_v043_agent.py' -v
+      - if: success() || failure()
+        run: python -m pip install -r supabase/requirements-v044e2.txt
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_backup*.py' -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v044d_backup.py' -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v044e1_contract.py' -v
+      - if: success() || failure()
+        run: python test_engine.py
+      - if: success() || failure()
+        run: python -m unittest test_agent_bridge -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v043_agent.py' -v
