@@ -12,6 +12,7 @@ for name in ("chromium","webkit"):
     output=root/(name+"-restore.json")
     assert b.main(["restore","--input",str(path),"--owner",owner,"--output",str(output)])==0
     assert engine.same(io.read(output),restored)
+    assert engine.same(io.read(root/(name+"-browser-restore.json")),restored)
     assert b.main(["restore","--input",str(path),"--owner",owner,"--output",str(output)])==1
     assert b.main(["verify","--input",str(path),"--owner","00000000-0000-4000-8000-000000000002"])==1
     bad=copy.deepcopy(archive);bad["payload"]["source"]["events"].pop();bad["sha256"]=io.digest(bad["payload"])

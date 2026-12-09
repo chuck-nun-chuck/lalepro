@@ -107,7 +107,7 @@ $("logout").onclick=async()=>{
  let revoked=false;
  try{if(auth&&online()){await request("/auth/v1/logout?scope=global",{method:"POST",body:{}});revoked=true}}
  catch(_){/* do not claim server revocation */}
- finally{auth=null;rec=null;revealed=false;busy=false;$("email").value="";$("password").value="";settingsShown=null;stopSpeech();report((revoked?"Серверный и локальный выход подтверждены.":"Только локальный выход; серверный отзыв не подтверждён.")+" Черновик и очередь сохранены; при следующем онлайн-входе старые сессии будут отозваны.");render()}
+ finally{auth=null;rec=null;revealed=false;busy=false;$("email").value="";$("password").value="";settingsShown=null;$("backupFile").value="";stopSpeech();report((revoked?"Серверный и локальный выход подтверждены.":"Только локальный выход; серверный отзыв не подтверждён.")+" Черновик и очередь сохранены; при следующем онлайн-входе старые сессии будут отозваны.");render()}
 };
 function ratingCount(n){return n+" "+(n%100>=11&&n%100<=14?"оценок":n%10===1?"оценка":n%10>=2&&n%10<=4?"оценки":"оценок")}
 function stopSpeech(){try{globalThis.speechSynthesis?.cancel()}catch(_){}}
@@ -121,6 +121,7 @@ function renderLearning(){
   for(const t of ACCEPTED_CATALOG.topics){const l=document.createElement("label"),b=document.createElement("input");b.type="checkbox";b.value=t.id;b.checked=s.topic_ids.includes(t.id);l.append(b,document.createTextNode(t.title));$("topics").append(l)}
  }
  $("settingsFields").disabled=locked;$("backupExport").disabled=locked||!!rec.archive.length;
+ for(const id of ["backupFile","backupVerify","backupRestore"])$(id).disabled=busy||!!d||!!p;
  const q=learningStats(rec.snapshot.cards,s,rec.snapshot.progress,dayIn(s.timezone));
  $("stats").textContent="Занятий: "+q.sessions+" · дней: "+q.days+" · карточек встречено: "+q.uniqueCards+"\nОценок: "+q.attempts+" · знаю с первой попытки: "+(q.knownRate===null?"—":q.knownRate+"%")+"\nВ выбранных темах: "+q.eligible+" · к повторению (направления): "+q.due+(q.difficult.length?"\nСложные: "+q.difficult.map(x=>x.text+" ("+x.direction+")").join(", "):"");
 }
@@ -141,6 +142,20 @@ $("backupExport").onclick=()=>guarded(async()=>{
  if(!confirm("JSON содержит личную историю оценок и не зашифрован. Храните файл в защищённом месте; не отправляйте его в чат или GitHub. Продолжить?"))return;
  const source=await learningCapture(),archive=await learningPack(source);learningDownload(archive);log("PASS JSON экспорт подготовлен · ревизия "+source.progress.revision+". Проверьте сохранённый файл.");
 });
+async function checkLocalBackup(restore){
+ if(rec.draft||rec.pending)throw Error("Сначала завершите занятие");
+ const file=$("backupFile").files?.[0];$("backupFile").value="";
+ if(!file||file.size>16*1024*1024)throw Error("Выберите JSON LaLePro размером до 16 МБ");
+ const source=await learningUnpack(await file.text(),auth.uid);
+ log("PASS резервная копия проверена · ревизия "+source.progress.revision+" · в облаке ничего не изменено");
+ if(restore){
+  if(!confirm("Сохранить отдельный незашифрованный файл восстановления? Действующий профиль не изменится."))return;
+  learningDownload(source,"lalepro-restored-");log("PASS отдельный файл восстановления подготовлен. Проверьте сохранение в Файлах.");
+ }
+}
+$("backupVerify").onclick=()=>guarded(()=>checkLocalBackup(false));
+$("backupRestore").onclick=()=>guarded(()=>checkLocalBackup(true));
+window.addEventListener("pagehide",stopSpeech);
 $("refresh").onclick=()=>guarded(async()=>{if(rec.draft||rec.pending)return;await persist({snapshot:await cloudSnapshot()});log("PASS Refresh")});
 $("start").onclick=()=>guarded(async()=>{if(rec.draft||rec.pending)return;const d=beginDraft(rec.snapshot,crypto.randomUUID(),dayIn(rec.snapshot.settings.timezone));if(!d.queue.length){log("Нет карточек на сегодня.");return}revealed=false;await persist({draft:d})});
 $("reveal").onclick=()=>{if(!busy){revealed=true;render()}};

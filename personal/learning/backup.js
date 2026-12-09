@@ -3,7 +3,7 @@ const learningBytes=x=>new TextEncoder().encode(JSON.stringify(contractCanonical
 const learningHash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",learningBytes(x))),b=>b.toString(16).padStart(2,"0")).join("");
 function validateLearningSource(s){
  contractFields(s,"format version collection_id catalog_version owner_id settings_history receipts events progress current_settings");
- assert(s.format==="lalepro-learning-json"&&s.version===1&&s.collection_id===LEARNING_COLLECTION&&s.catalog_version===2&&typeof s.owner_id==="string","Неверный формат");
+ assert(s.format==="lalepro-learning-json"&&s.version===1&&s.collection_id===LEARNING_COLLECTION&&s.catalog_version===2&&typeof s.owner_id==="string"&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(s.owner_id),"Неверный формат");
  assert(Array.isArray(s.settings_history)&&s.settings_history.length>0&&s.settings_history.length<=1000&&Array.isArray(s.receipts)&&s.receipts.length<=10000&&Array.isArray(s.events),"Неверная история");
  let prev=BASE_SETTINGS;const histories=s.settings_history.map((h,i)=>{
   contractFields(h,"owner_id collection_id settings_revision document");
@@ -38,7 +38,16 @@ async function learningCapture(){
  assert(auth.uid===uid&&same(before,await cloudSnapshot())&&same(await readLocal(uid),rec),"Данные изменились");
  return validateLearningSource({format:"lalepro-learning-json",version:1,collection_id:LEARNING_COLLECTION,catalog_version:2,owner_id:uid,settings_history,receipts,events,progress:before.progress,current_settings:before.settings});
 }
-async function learningPack(source){validateLearningSource(source);const payload={catalog_sha256:await learningHash(ACCEPTED_CATALOG),source};assert(learningBytes(payload).length<=16*1024*1024,"Копия слишком большая");return {payload,sha256:await learningHash(payload)}}
-function learningDownload(archive){const url=URL.createObjectURL(new Blob([JSON.stringify(archive)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="lalepro-learning-"+crypto.randomUUID()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+async function learningPack(source){validateLearningSource(source);const payload={catalog_sha256:await learningHash(ACCEPTED_CATALOG),source};const archive={payload,sha256:await learningHash(payload)};assert(learningBytes(archive).length<=16*1024*1024,"Копия слишком большая");return archive}
+async function learningUnpack(raw,uid){
+ const archive=JSON.parse(raw);
+ // Exact canonical bytes prevent duplicate keys and ambiguous representations.
+ assert(raw===JSON.stringify(contractCanonical(archive)),"Требуется исходный файл экспорта LaLePro");
+ contractFields(archive,"payload sha256");contractFields(archive.payload,"catalog_sha256 source");
+ assert(archive.sha256===await learningHash(archive.payload)&&archive.payload.catalog_sha256===await learningHash(ACCEPTED_CATALOG),"Неверная контрольная сумма или каталог");
+ assert(archive.payload.source?.owner_id===uid,"Резервная копия другого профиля");
+ return validateLearningSource(archive.payload.source);
+}
+function learningDownload(archive,prefix="lalepro-learning-"){const url=URL.createObjectURL(new Blob([learningBytes(archive)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=prefix+crypto.randomUUID()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 
 function learningCommitDay(stamp){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(stamp));return ["year","month","day"].map(k=>parts.find(p=>p.type===k).value).join("-")}

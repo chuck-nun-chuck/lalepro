@@ -69,6 +69,11 @@ for(const [name,driver] of [["chromium",chromium],["webkit",webkit]]){
   stage="pending reload";await page.reload();await login();await text("#state","ревизия (последняя подтверждённая): 2");await text("#report","PASS RPC already_applied");assert.equal(requests.length,3);assert.deepEqual(requests[1],requests[2]);assert.equal(receipts.length,2);assert.equal(events.length,2);await text("#stats","Занятий: 2");
   stage="backup";const event=page.waitForEvent("download");await page.locator("#backupExport").click();const dl=await event;await dl.saveAs(out+"/"+name+".json");await text("#report","PASS JSON экспорт подготовлен");
   const a=JSON.parse(readFileSync(out+"/"+name+".json","utf8"));assert.equal(a.payload.source.progress.revision,2);assert.equal(a.payload.source.settings_history.length,2);assert.equal(a.payload.source.owner_id,uid);
+  stage="local restore";const beforeRequests=paths.length;
+  await page.locator("#backupFile").setInputFiles(out+"/"+name+".json");await page.locator("#backupVerify").click();await text("#report","PASS резервная копия проверена");
+  await page.locator("#backupFile").setInputFiles(out+"/"+name+".json");const localEvent=page.waitForEvent("download");await page.locator("#backupRestore").click();await (await localEvent).saveAs(out+"/"+name+"-browser-restore.json");await text("#report","PASS отдельный файл восстановления подготовлен");
+  assert.deepEqual(JSON.parse(readFileSync(out+"/"+name+"-browser-restore.json","utf8")),a.payload.source);
+  assert.equal(paths.length,beforeRequests);assert.equal(progress.revision,2);
   stage="logout";await page.locator("#logout").click();await page.locator("#login").waitFor({state:"visible"});assert(revoked);assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
   console.log("PASS "+name+" mock QA: 600 cards, settings, forward/reverse, actual IndexedDB draft reload, lost response/exact retry, JSON download, statistics");
  }catch(e){failures.push(name+" "+stage);console.log("FAIL "+name+" "+stage+" "+String(e.message).slice(0,400))}
