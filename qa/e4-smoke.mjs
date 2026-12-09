@@ -52,10 +52,80 @@ for(const [name,driver] of Object.entries({chromium,webkit})){
   await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('PASS Refresh'));
   assert(Number((await page.locator('#state').innerText()).match(/ревизия[^:]*:\s*(\d+)/i)?.[1])===before+1,'Refresh revision mismatch');
   console.log(name+': PASS one synthetic rating, real RPC, revision +1, exact retry, one receipt');
+  // E4.4: exercise durable draft/outbox and response loss without production fault hooks.
+  const readRevision=async()=>Number((await page.locator('#state').innerText()).match(/ревизия[^:]*:\s*(\d+)/i)?.[1]);
+  const cloudRevision=async()=>{
+    const r=await context.request.get(api+'/rest/v1/lp_learning?collection_id=eq.DEV-041&select=revision',{headers:authHeaders});
+    assert(r.ok(),'Cloud revision lookup failed');
+    const rows=await r.json();assert(rows.length===1,'Unexpected profile count');return rows[0].revision;
+  };
+  const base=await readRevision();
+  assert(base<28,'QA revision budget exhausted');
+  await page.locator('#start').click();
+  await page.locator('#reveal').waitFor({state:'visible',timeout:15000});
   await context.setOffline(true);
   await page.waitForFunction(()=>document.querySelector('#network')?.textContent.startsWith('Offline'));
+  await page.locator('#reveal').click();
+  await page.locator('[data-rating="known"]').click();
+  await page.waitForFunction(()=>document.querySelector('#detail')?.textContent.includes('Черновик: 1 оценок'));
+  assert(await readRevision()===base,'Offline draft advanced cloud revision');
+  // Offline reload must load the cached shell but must not bypass authentication.
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#login').waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.querySelector('#network')?.textContent.includes('кеш 7/7'),{},{timeout:60000});
+  assert(!(await page.locator('#workspace').isVisible()),'Offline reload bypassed authentication');
   await context.setOffline(false);
   await page.waitForFunction(()=>document.querySelector('#network')?.textContent.startsWith('Online'));
+  async function loginAgain(){
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill(password);
+    await page.locator('#loginButton').click();
+    await page.waitForFunction(()=>/PASS Auth|STOP:/.test(document.querySelector('#report')?.textContent||''),{},{timeout:30000});
+    assert((await page.locator('#report').innerText()).includes('PASS Auth'),'Reauthentication failed');
+  }
+  await loginAgain();
+  await page.waitForFunction(()=>document.querySelector('#detail')?.textContent.includes('Черновик: 1 оценок'));
+  assert(await readRevision()===base&&await cloudRevision()===base,'Draft recovery changed cloud revision');
+  await context.setOffline(true);
+  await page.waitForFunction(()=>document.querySelector('#network')?.textContent.startsWith('Offline'));
+  await page.locator('#finish').click();
+  await page.locator('#pending').waitFor({state:'visible'});
+  const pendingText=await page.locator('#pendingText').innerText();
+  const sessionId=pendingText.split(' · ')[0];
+  assert(/^[0-9a-f-]{36}$/i.test(sessionId),'Invalid queued session ID');
+  assert(await readRevision()===base,'Offline outbox advanced confirmed revision');
+  // Close the page while offline; keep the browser context and its persistent origin storage.
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#login').waitFor({state:'visible'});
+  await context.setOffline(false);
+  await page.waitForFunction(()=>document.querySelector('#network')?.textContent.startsWith('Online'));
+  // Simulate a lost server response at the browser transport boundary, not in app code.
+  let lostRequest=null,lostHeaders=null,lostStatus=null;
+  await page.route(rpc,async route=>{
+    if(route.request().method()!=='POST'||lostRequest){await route.continue();return;}
+    lostRequest=route.request().postDataJSON();
+    lostHeaders=await route.request().allHeaders();
+    const res=await route.fetch({maxRetries:0,timeout:20000});
+    const body=await res.json();
+    lostStatus={ok:res.ok(),status:body.status,revision:body.progress?.revision};
+    await route.abort('failed');
+  });
+  await loginAgain();
+  await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('Очередь сохранена:'),{},{timeout:45000});
+  assert(lostRequest?.p_session.session_id===sessionId&&lostRequest.p_session.events.length===1,'Recovered wrong session');
+  assert(lostStatus?.ok&&lostStatus.status==='applied'&&lostStatus.revision===base+1,'Server commit not proved before response loss');
+  assert(await page.locator('#pending').isVisible()&&await readRevision()===base,'Lost response cleared durable queue');
+  await page.unroute(rpc);
+  await page.locator('#sync').click();
+  await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('PASS RPC already_applied'),{},{timeout:30000});
+  assert(!(await page.locator('#pending').isVisible())&&await readRevision()===base+1,'Recovery failed to clear confirmed queue');
+  const currentHeaders={authorization:lostHeaders.authorization,apikey:lostHeaders.apikey};
+  const verified=await context.request.get(api+'/rest/v1/lp_sessions?collection_id=eq.DEV-041&revision=eq.'+(base+1)+'&select=revision,request',{headers:currentHeaders});
+  assert(verified.ok(),'Recovery receipt lookup failed');
+  const recovered=await verified.json();
+  assert(recovered.length===1&&recovered[0].request.session.session_id===sessionId,'Recovery duplicated or lost session');
+  assert(await cloudRevision()===base+1,'Recovery cloud revision mismatch');
+  console.log(name+': PASS offline draft, cached reload, authenticated recovery, durable outbox, real commit with lost response, idempotent retry, one receipt');
   await page.locator('#logout').click();
   await page.locator('#login').waitFor({state:'visible'});
   console.log(name+': PASS deployed build, cache, real Auth, workspace, offline indicator, logout');
