@@ -143,6 +143,10 @@ def limits(settings,progress):
 def plan(cards,settings,progress,day,session_id=None):
     validate(cards,settings,progress); valid_day(day)
     if session_id is not None: valid_id(session_id)
+    return _plan_verified(cards,settings,progress,day,session_id)
+
+def _plan_verified(cards,settings,progress,day,session_id):
+    # Private: only for a prefix reconstructed from validated historical receipts.
     cap,base,new_cap,ratio=limits(settings,progress)
     states=progress['states']; due=[]; fresh=[]; allowed=set(settings['topic_ids'])
     for c in cards['cards']:
