@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [v044e4-autonomous-qa]
-    paths: ['qa/**', '.github/workflows/e4-qa.yml']
+    paths:
+      - 'qa/**'
+      - '!qa/**/*.md'
+      - '.github/workflows/e4-qa.yml'
 permissions:
   contents: read
 concurrency:
