@@ -23,3 +23,8 @@ private-restore/
 
 /dist-personal*/
 /lalepro-personal-f32.zip
+
+# Personal backup capture and private recovery
+personal-backup-source*.json
+personal-capture*/
+*.personal.lpbackup.json
