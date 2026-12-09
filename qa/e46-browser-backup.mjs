@@ -44,6 +44,12 @@ try{
   const data=JSON.parse(await readFile(source,'utf8'));
   if(kind==='draft')assert.equal(data.local.draft?.events?.length,1,'Missing populated draft');
   if(kind==='pending')assert.equal(data.local.pending?.request?.p_session?.events?.length,1,'Missing populated pending');
+  if(kind==='archive'){
+   assert.equal(data.local.pending,null,'Archived packet remains pending');
+   assert.equal(data.local.archive.length,1,'Missing conflict archive');
+   assert.equal(data.local.archive[0].conflict?.message,'STALE_REVISION','Wrong conflict');
+   assert.equal(data.local.archive[0].request.p_session.events.length,1,'Archive lost rating');
+  }
   const root=join(dir,label);await mkdir(root,{mode:0o700});
   console.log(execFileSync('python',['qa/e46-browser-backup.py',source,current,expected,root],{encoding:'utf8'}).trim());
   console.log('PASS '+label+' roundtrip');
@@ -62,6 +68,21 @@ try{
  await page.locator('#finish').click();
  await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('Очередь сохранена:'));
  await roundtrip('pending','pending');
+ // Synthetic conflict response in test browser only. Never send this packet to cloud.
+ await page.evaluate(rpc=>{
+  const blockedFetch=window.fetch;
+  window.fetch=function(input,init){
+   if((typeof input==='string'?input:input.url)===rpc){
+    return Promise.resolve(new Response(JSON.stringify({code:'40001',message:'STALE_REVISION'}),{status:409,headers:{'Content-Type':'application/json'}}));
+   }
+   return blockedFetch.call(this,input,init);
+  };
+ },rpc);
+ await page.locator('#sync').click();
+ await page.locator('#archive').waitFor({state:'visible'});
+ await page.locator('#archive').click();
+ await page.waitForFunction(()=>document.querySelector('#report')?.textContent.includes('Конфликт сохранён в архиве.'));
+ await roundtrip('archive','archive');
  assert.equal(await page.evaluate(()=>rec.snapshot.revision),before,'Export changed local revision');
  const cloud=await page.evaluate(async()=>{const x=await cloudSnapshot();return x.revision});
  assert.equal(cloud,before,'Export changed cloud revision');
