@@ -1,0 +1,32 @@
+name: F3.2 Pages Deployment Integrity
+on:
+  push:
+    branches: [v044f-personal-pilot]
+    paths:
+      - 'qa/f32-live-integrity.mjs'
+      - '.github/workflows/f32-pages-deployment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: feb5d9914d4f469ac53c0c3fbcc19f884bfc914c
+          path: accepted-pages-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce accepted Pages release
+        working-directory: accepted-pages-source
+        run: |
+          node personal/build.mjs dist-personal
+          node qa/f32-personal-build.mjs dist-personal
+          (cd dist-personal && sha256sum --check SHA256SUMS)
+      - name: Verify published assets and security headers
+        run: node qa/f32-live-integrity.mjs accepted-pages-source/dist-personal
