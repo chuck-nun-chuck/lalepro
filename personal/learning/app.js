@@ -44,7 +44,7 @@ async function syncPending(){
  const p=rec.pending;
  let response;
  try{response=await request("/rest/v1/rpc/lp_commit_session",{method:"POST",body:p.request})}
- catch(e){const kind=classify(e);if(kind==="conflict"||kind==="blocked"){await persist({pending:{...p,conflict:{kind,code:e.code||null,message:e.message}}});log("STOP "+kind+": "+e.message)}else {log("Очередь сохранена: "+(kind==="auth"?"войдите заново":e.message));if(kind==="auth"){auth=null;rec=null;revealed=false}}return}
+ catch(e){const kind=classify(e);if(kind==="conflict"||kind==="blocked"){await persist({pending:{...p,conflict:{kind,code:e.code||null,message:e.message}}});log("STOP "+kind+": "+e.message)}else {log("Очередь сохранена: "+(kind==="auth"?"войдите заново":e.message));if(kind==="auth"){auth=null;rec=null;revealed=false;settingsShown=null;stopSpeech()}}return}
  let progress;try{progress=verifyReceipt(p,response,rec.snapshot)}catch(e){await persist({pending:{...p,conflict:{kind:"verify",message:e.message}}});log("STOP: "+e.message);return}
  // RPC may return a newer snapshot after a late retry. Refresh matching versions
  // before clearing pending; if refresh fails, the exact request remains durable.
@@ -82,14 +82,15 @@ function render(){
  $("card").hidden=!d;$("pending").hidden=!p;
  if(p){$("pendingText").textContent=p.request.p_session.session_id+" · "+ratingCount(p.request.p_session.events.length)+(p.conflict?" · "+p.conflict.message:" · ожидает отправки");$("archive").hidden=!p.conflict;$("archive").disabled=busy||!online()}
  if(d){const t=d.queue[0];$("counter").textContent="Оценок "+d.events.length+" / максимум "+d.cap+" · осталось "+d.queue.length;$("finish").disabled=busy||!d.events.length;$("reveal").hidden=!t||revealed;$("reveal").disabled=busy;$("answer").hidden=!t||!revealed;
- if(t){const c=rec.snapshot.cards.cards.find(c=>c.id===t.card_id);$("front").textContent=t.direction==="es-ru"?c.text:c.meaning;$("back").textContent=t.direction==="es-ru"?c.meaning:c.text;$("examples").textContent=rec.snapshot.settings.show_examples?c.examples.map(e=>e.text+" — "+e.translation).join("\n"):"";$("audio").hidden=t.direction==="ru-es"&&!revealed;$("audio").disabled=busy}else {$("front").textContent="Занятие завершено";$("audio").hidden=true};
+ if(t){const c=rec.snapshot.cards.cards.find(c=>c.id===t.card_id);$("front").textContent=t.direction==="es-ru"?c.text:c.meaning;$("back").textContent=t.direction==="es-ru"?c.meaning:c.text;$("examples").textContent=rec.snapshot.settings.show_examples?c.examples.map(e=>e.text+" — "+e.translation).join("\n"):"";$("audio").hidden=t.direction==="ru-es"&&!revealed;$("audio").disabled=busy||!globalThis.speechSynthesis||!globalThis.SpeechSynthesisUtterance}else {$("front").textContent="Занятие завершено";$("audio").hidden=true};
  document.querySelectorAll("[data-rating]").forEach(b=>b.disabled=busy)}
 }
 $("login").onsubmit=e=>{e.preventDefault();guarded(async()=>{report("Вход в PERSONAL");const email=$("email").value,password=$("password").value;$("password").value="";
+ if(!["pilot-qa-a@lalepro.example","pilot-qa-b@lalepro.example"].includes(email.trim().toLowerCase()))throw Error("QA_ONLY");
  const a=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password},token:null});
- if(!["pilot-qa-a@lalepro.example","pilot-qa-b@lalepro.example"].includes(a?.user?.email))throw Error("QA_ONLY");
  if(typeof a?.access_token!=="string"||!a.access_token||a.access_token.length>16384||typeof a?.user?.id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(a.user.id)||a.user.is_anonymous!==false||!a.user.email_confirmed_at)throw Error("Требуется подтверждённый тестовый аккаунт");
  auth={uid:a.user.id,token:a.access_token};rec=null;try{
+ if(!["pilot-qa-a@lalepro.example","pilot-qa-b@lalepro.example"].includes(a.user.email))throw Error("QA_ONLY");
  const admitted=await cloudSnapshot();
  await request("/auth/v1/logout?scope=others",{method:"POST",body:{}});
  log("PASS предыдущие сессии отозваны");
