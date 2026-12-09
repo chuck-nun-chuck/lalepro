@@ -2,6 +2,7 @@
 const API="https://mbciqpgsyxgamdxxlwtw.supabase.co", KEY="sb_publishable_Rl-CnCyvvqcPQCPkOeUVoQ_TYeEGK_9", DB="lalepro-dev-sync-v042", STORE="profiles";
 const $=id=>document.getElementById(id);
 let db,auth=null,rec=null,busy=false,revealed=false,sim=false,dropNext=false;
+let shellStatus="офлайн-оболочка не подтверждена",shellCheck=0;
 function log(line){$("report").textContent+=line+"\n";}
 function report(line){$("report").textContent=line+"\n";}
 function openDB(){return recoveryOpenDb(indexedDB,DB,STORE)}
@@ -45,8 +46,23 @@ async function guarded(fn){if(busy)return;busy=true;render();try{
  if(auth&&rec){await recoveryAction({locks:navigator.locks,uid:auth.uid,memory:rec,read:readLocal,changed:async current=>{rec=current;revealed=false;dropNext=false;$("dropAck").checked=false;log("RECOVERED: другая вкладка изменила запись. Действие отменено; проверьте состояние и повторите.")},run:fn})}
  else await fn()
  }catch(e){log("STOP: "+e.message)}finally{busy=false;render()}}
+function checkOfflineShell(){
+ const seq=++shellCheck,sw=navigator.serviceWorker,c=sw?.controller;
+ const show=text=>{if(seq===shellCheck){shellStatus=text;render()}};
+ if(!c||c.scriptURL!==new URL("./sw.js",location.href).href||typeof MessageChannel!=="function"){show("офлайн-оболочка не подтверждена: нет контроллера DEV");return}
+ show("проверка офлайн-кеша…");
+ const ch=new MessageChannel();let timer;
+ const finish=text=>{clearTimeout(timer);ch.port1.close();show(text)};
+ timer=setTimeout(()=>finish("офлайн-оболочка не подтверждена: нет ответа worker"),3000);
+ ch.port1.onmessage=e=>{
+  const d=e.data;
+  if(d?.version!=="0.4.4c.1"||d.total!==6||!Number.isInteger(d.cached)||d.cached<0||d.cached>6){finish("офлайн-оболочка не подтверждена: другая версия worker");return}
+  finish(d.ready===true&&d.cached===6?"офлайн-оболочка готова · кеш 6/6":"офлайн-кеш неполный · "+d.cached+"/6");
+ };
+ try{c.postMessage("DEV_OFFLINE_STATUS",[ch.port2])}catch(_){finish("офлайн-оболочка не подтверждена: ошибка worker")}
+}
 function render(){
- $("network").textContent=(online()?"Online":"Offline")+" · "+(navigator.serviceWorker?.controller?"офлайн-оболочка активна":"офлайн-оболочка не подтверждена");
+ $("network").textContent=(online()?"Online":"Offline")+" · "+shellStatus;
  $("login").hidden=!!auth;$("workspace").hidden=!auth||!rec;$("loginButton").disabled=busy||!db;
  if(!auth||!rec)return;
  const d=rec.draft,p=rec.pending; $("state").textContent="Облачная ревизия (последняя подтверждённая): "+rec.snapshot.revision+" · карточек "+rec.snapshot.cards.cards.length;
@@ -92,4 +108,13 @@ $("testRpc").onclick=()=>guarded(async()=>{if(!rec.last||rec.pending||rec.draft)
  const conflicting={...r,p_session:{...r.p_session,events:r.p_session.events.map((e,i)=>i===0?{...e,rating:e.rating==="known"?"hard":"known"}:e)}};
  try{await request("/rest/v1/rpc/lp_commit_session",{method:"POST",body:conflicting});throw Error("Конфликтующий повтор принят")}catch(e){if(e.message!=="SESSION_ID_CONFLICT"&&e.code!=="23505")throw e;log("PASS SESSION_ID_CONFLICT rejected")}
  const after=await cloudSnapshot();if(after.revision!==before.revision||!same(after.progress,before.progress))throw Error("Облачный снимок изменился; возможна параллельная сессия");await persist({snapshot:after});log("PASS revision unchanged "+after.revision+" · "+r.p_session.session_id)});
-(async()=>{try{db=await openDB();render();if("serviceWorker"in navigator){await navigator.serviceWorker.register("./sw.js",{scope:"./"});navigator.serviceWorker.addEventListener("controllerchange",render);render()}}catch(e){report("STOP: "+e.message)}})();
+(async()=>{try{db=await openDB();render();if("serviceWorker"in navigator){
+ const sw=navigator.serviceWorker;
+ sw.addEventListener("controllerchange",checkOfflineShell);
+ window.addEventListener("pageshow",checkOfflineShell);
+ window.addEventListener("online",checkOfflineShell);
+ try{
+  await sw.register("./sw.js",{scope:"./",updateViaCache:"none"});
+  checkOfflineShell();
+ }catch(_){shellStatus="офлайн-оболочка не подтверждена: ошибка регистрации";render();log("STOP: регистрация DEV service worker не выполнена")}
+}}catch(e){report("STOP: "+e.message)}})();
