@@ -1,0 +1,66 @@
+name: F7.1 RC1 Live Deployment and Export
+on:
+  push:
+    branches: [v044f-personal-pilot]
+    paths:
+      - 'qa/f71-*'
+      - '.github/workflows/f71-live-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-personal-qa
+  cancel-in-progress: false
+jobs:
+  integrity:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fd332d2af24948d3f39153f958b077010c4e16a4
+          path: accepted-rc-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          (cd accepted-rc-source && node personal/build-rc.mjs dist-personal-rc && node qa/f7-static.mjs dist-personal-rc && cd dist-personal-rc && sha256sum --check SHA256SUMS)
+          node qa/f71-live-integrity.mjs accepted-rc-source/dist-personal-rc
+  export:
+    needs: integrity
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: lalepro-personal-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fd332d2af24948d3f39153f958b077010c4e16a4
+          path: accepted-rc-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r supabase/requirements-v044e2.txt
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Gate exact deployment before credentials
+        run: |
+          (cd accepted-rc-source && node personal/build-rc.mjs dist-personal-rc)
+          node qa/f71-live-integrity.mjs accepted-rc-source/dist-personal-rc
+          node --check qa/f71-live-export.mjs
+      - name: Actual synthetic encrypted export and secondary-key recovery
+        env:
+          PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
+          PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}
+        run: |
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf -- "$work"' EXIT
+          node qa/f71-live-export.mjs accepted-rc-source/dist-personal-rc "$work/downloads"
+          python qa/f71-live-restore.py "$work/downloads" accepted-rc-source/dist-personal-rc/release.json
