@@ -6,6 +6,7 @@ assert(key?.startsWith('sb_publishable_'),'Use only personal publishable API key
 const passwords=['A','B','C'].map(x=>process.env['PERSONAL_QA_'+x+'_PASSWORD']);
 assert(passwords.every(p=>p&&p.length>=16)&&new Set(passwords).size===3,'Three distinct QA passwords, at least 16 characters, required');
 const live=[];
+const preflightOnly=process.env.QA_PREFLIGHT_ONLY==='1';
 async function req(path,token,method='GET',body){
  const h={apikey:key,'Content-Type':'application/json'};
  if(token)h.Authorization='Bearer '+token;
@@ -33,6 +34,7 @@ async function logOut(a){const r=await req('/auth/v1/logout?scope=local',a.token
 try{
  // GET settings is a public Auth endpoint. Verify anonymous sign-ins disabled.
  const config=ok(await req('/auth/v1/settings',null),'Auth settings');
+ console.log('Auth configuration: signup_disabled='+String(config.disable_signup===true)+' anonymous_disabled='+String(config.external?.anonymous===false)+' email_enabled='+String(config.external?.email===true));
  assert(config.disable_signup===true,'Public signup is not disabled');
  assert(config.external?.anonymous===false,'Anonymous sign-in not disabled');
  assert(config.external?.email===true,'Email provider not enabled');
@@ -43,6 +45,10 @@ try{
  console.log('PASS anonymous REST/RPC denial');
  const a=await login('A',passwords[0]),b=await login('B',passwords[1]),c=await login('C',passwords[2]);
  assert(new Set([a.id,b.id,c.id]).size===3,'Duplicate identities');
+ console.log('PASS three distinct real synthetic identities');
+ if(preflightOnly){
+  console.log('PREFLIGHT ONLY: no lesson writes; guarded operator seed and full acceptance still required');
+ }else{
  for(const who of [a,b]){
   const own=ok(await req(rest('lp_learning'),who.token),'Own profile');
   assert(own.length===1&&own[0].owner_id===who.id&&own[0].collection_id==='DEV-041','Unexpected profile');
@@ -80,12 +86,14 @@ try{
  denied(await req(rest('lp_learning'),tampered.join('.')),'Tampered JWT');
  console.log('PASS forged identity rejection');
  await logOut(a);
+ live.splice(live.indexOf(a),1);
  const after=await req(rest('lp_learning'),a.token);
  if(after.ok)noRows(after,'Revoked session');else denied(after,'Revoked session');
  denied(await req(rpc,a.token,'POST',packet),'Revoked session RPC');
  console.log('PASS real logout and old token denial');
  assert(ok(await req(rest('lp_learning'),b.token),'B remains active').length===1,'B session affected');
  console.log('PASS independent session remains active');
+ }
 }finally{
  for(const a of live){try{await logOut(a)}catch{console.log('WARN logout cleanup failed; operator must revoke QA sessions')}}
 }
