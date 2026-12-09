@@ -1,0 +1,162 @@
+"use strict";
+const PERSONAL_ORIGIN="__PERSONAL_ORIGIN__", BUILD="__PERSONAL_BUILD__";
+if(globalThis.location?.origin!==PERSONAL_ORIGIN||!["/","/index.html"].includes(globalThis.location?.pathname)||globalThis.isSecureContext!==true||!globalThis.crypto?.subtle||!globalThis.indexedDB||!navigator.locks?.request){
+ document.getElementById("network").textContent="STOP: неподтверждённый origin или небезопасная среда personal pilot.";throw Error("PERSONAL_ENVIRONMENT_DENIED");
+}
+const API="https://dlnvoxuvsrhbpygixhsa.supabase.co", KEY="sb_publishable_OVfXi2fHNCTmqv_aUJZQ8w_t5Zy6yIs", DB="lalepro-learning-v050", STORE="profiles";
+const $=id=>document.getElementById(id);
+let db,auth=null,rec=null,busy=false,revealed=false,settingsShown=null;
+let shellStatus="офлайн-оболочка не подтверждена",shellCheck=0;
+function log(line){$("report").textContent+=line+"\n";}
+function report(line){$("report").textContent=line+"\n";}
+function openDB(){return recoveryOpenDb(indexedDB,DB,STORE)}
+function readLocal(uid){return recoveryRead(db,STORE,uid)}
+function saveLocal(next,expected){return recoverySave(db,STORE,next,expected)}
+async function persist(patch){if(!auth||!rec||rec.uid!==auth.uid)throw Error("Профиль изменился");const next={...rec,...patch};recoveryCheck(next,auth.uid);rec=await saveLocal(next,rec.gen);render()}
+function online(){return navigator.onLine}
+async function request(path,{method="GET",body,token=auth?.token}={}){
+ if(!online())throw Object.assign(Error("Офлайн"),{network:true});
+ const headers={apikey:KEY,Accept:"application/json"};if(body!==undefined)headers["Content-Type"]="application/json";if(token)headers.Authorization="Bearer "+token;
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),15000);
+ let res,data;
+ try{res=await fetch(API+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",redirect:"error",credentials:"omit",signal:ac.signal});data=await res.json().catch(()=>null)}
+ catch(_){throw Object.assign(Error("Сеть недоступна или тайм-аут"),{network:true})}finally{clearTimeout(timer)}
+ if(!res.ok){
+  const known=["STALE_REVISION","SNAPSHOT_CONFLICT","SESSION_ID_CONFLICT","PILOT_ACCESS_DENIED","PILOT_ACCESS_DENIED","AUTH_REQUIRED"];
+  const message=known.includes(data?.message)?data.message:"HTTP "+res.status;
+  const code=typeof data?.code==="string"&&/^[A-Z0-9]{5}$/.test(data.code)?data.code:null;
+  throw Object.assign(Error(message),{status:res.status,code});
+ }
+ return data;
+}
+async function cloudSnapshot(){
+ if(!auth||!online())throw Error("Требуется онлайн-вход в персональный пилот");
+ const rows=await request("/rest/v1/lp_learning?collection_id=eq.ES-CAFE-A1&select=owner_id,collection_id,catalog_version,settings,progress,revision");
+ if(!Array.isArray(rows)||rows.length!==1||rows[0].owner_id!==auth.uid||rows[0].collection_id!=="ES-CAFE-A1")throw Error("PILOT_ACCESS_DENIED");
+ const x=rows[0],cats=await request("/rest/v1/lp_collections?collection_id=eq.ES-CAFE-A1&version=eq."+encodeURIComponent(x.catalog_version)+"&select=document");
+ if(!Array.isArray(cats)||cats.length!==1)throw Error("Коллекция недоступна");
+ if(x.catalog_version!==2||!same(cats[0].document,ACCEPTED_CATALOG)||x.progress?.note!=="Synthetic learning QA only")throw Error("QA_ONLY");
+ return checkSnapshot({collection_id:x.collection_id,catalog_version:x.catalog_version,settings:x.settings,progress:x.progress,revision:x.revision,cards:cats[0].document});
+}
+async function syncPending(){
+ if(!rec?.pending||!online())return;
+ if(rec.pending.conflict){log("Очередь остановлена: требуется согласование.");return}
+ const p=rec.pending;
+ let response;
+ try{response=await request("/rest/v1/rpc/lp_commit_session",{method:"POST",body:p.request})}
+ catch(e){const kind=classify(e);if(kind==="conflict"||kind==="blocked"){await persist({pending:{...p,conflict:{kind,code:e.code||null,message:e.message}}});log("STOP "+kind+": "+e.message)}else {log("Очередь сохранена: "+(kind==="auth"?"войдите заново":e.message));if(kind==="auth"){auth=null;rec=null;revealed=false}}return}
+ let progress;try{progress=verifyReceipt(p,response,rec.snapshot)}catch(e){await persist({pending:{...p,conflict:{kind:"verify",message:e.message}}});log("STOP: "+e.message);return}
+ // RPC may return a newer snapshot after a late retry. Refresh matching versions
+ // before clearing pending; if refresh fails, the exact request remains durable.
+ const fresh=recoveryConfirm(p,progress,await cloudSnapshot());const sid=p.request.p_session.session_id;
+ await persist({snapshot:fresh,pending:null,last:{request:p.request,candidate:p.candidate,receipt:response.status}});
+ log("PASS RPC "+response.status+" · "+sid+" · ревизия "+fresh.revision);
+}
+async function guarded(fn){if(busy)return;busy=true;render();try{
+ if(auth&&rec){await recoveryAction({locks:navigator.locks,uid:auth.uid,memory:rec,read:readLocal,changed:async current=>{rec=current;revealed=false;log("RECOVERED: другая вкладка изменила запись. Действие отменено; проверьте состояние и повторите.")},run:fn})}
+ else await fn()
+ }catch(e){log("STOP: "+e.message)}finally{busy=false;render()}}
+function checkOfflineShell(){
+ const seq=++shellCheck,sw=navigator.serviceWorker,c=sw?.controller;
+ const show=text=>{if(seq===shellCheck){shellStatus=text;render()}};
+ if(!c||c.scriptURL!==new URL("./sw.js",location.href).href||typeof MessageChannel!=="function"){show("офлайн-оболочка не подтверждена: нет контроллера PERSONAL");return}
+ show("проверка офлайн-кеша…");
+ const ch=new MessageChannel();let timer;
+ const finish=text=>{clearTimeout(timer);ch.port1.close();show(text)};
+ timer=setTimeout(()=>finish("офлайн-оболочка не подтверждена: нет ответа worker"),3000);
+ ch.port1.onmessage=e=>{
+  const d=e.data;
+  if(d?.version!=="0.5.4-qa1"||d.build!==BUILD||d.total!==9||!Number.isInteger(d.cached)||d.cached<0||d.cached>9){finish("офлайн-оболочка не подтверждена: другая версия worker");return}
+  finish(d.ready===true&&d.cached===9?"офлайн-оболочка готова · кеш 9/9":"офлайн-кеш неполный · "+d.cached+"/9");
+ };
+ try{c.postMessage("PERSONAL_OFFLINE_STATUS",[ch.port2])}catch(_){finish("офлайн-оболочка не подтверждена: ошибка worker")}
+}
+function render(){
+ $("network").textContent=(online()?"Online":"Offline")+" · "+shellStatus;
+ $("login").hidden=!!auth;$("workspace").hidden=!auth||!rec;$("loginButton").disabled=busy||!db;
+ if(!auth||!rec)return;
+ renderLearning();
+ const d=rec.draft,p=rec.pending; $("state").textContent="Облачная ревизия (последняя подтверждённая): "+rec.snapshot.revision+" · карточек "+rec.snapshot.cards.cards.length;
+ $("detail").textContent=(d?"Черновик: "+ratingCount(d.events.length):p?"Очередь: 1 занятие · локальная ревизия "+p.candidate.revision:"Нет незавершённых занятий")+" · архив "+(rec.archive?.length||0);
+ $("idle").hidden=!!d; $("start").disabled=busy||!!p;$("refresh").disabled=busy||!online()||!!d||!!p;$("sync").disabled=busy||!online()||!p||!!p.conflict;$("logout").disabled=busy;$("reloadLocal").disabled=busy;
+ $("card").hidden=!d;$("pending").hidden=!p;
+ if(p){$("pendingText").textContent=p.request.p_session.session_id+" · "+ratingCount(p.request.p_session.events.length)+(p.conflict?" · "+p.conflict.message:" · ожидает отправки");$("archive").hidden=!p.conflict;$("archive").disabled=busy||!online()}
+ if(d){const t=d.queue[0];$("counter").textContent="Оценок "+d.events.length+" / максимум "+d.cap+" · осталось "+d.queue.length;$("finish").disabled=busy||!d.events.length;$("reveal").hidden=!t||revealed;$("reveal").disabled=busy;$("answer").hidden=!t||!revealed;
+ if(t){const c=rec.snapshot.cards.cards.find(c=>c.id===t.card_id);$("front").textContent=t.direction==="es-ru"?c.text:c.meaning;$("back").textContent=t.direction==="es-ru"?c.meaning:c.text;$("examples").textContent=rec.snapshot.settings.show_examples?c.examples.map(e=>e.text+" — "+e.translation).join("\n"):"";$("audio").hidden=t.direction==="ru-es"&&!revealed;$("audio").disabled=busy}else {$("front").textContent="Занятие завершено";$("audio").hidden=true};
+ document.querySelectorAll("[data-rating]").forEach(b=>b.disabled=busy)}
+}
+$("login").onsubmit=e=>{e.preventDefault();guarded(async()=>{report("Вход в PERSONAL");const email=$("email").value,password=$("password").value;$("password").value="";
+ const a=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password},token:null});
+ if(!["pilot-qa-a@lalepro.example","pilot-qa-b@lalepro.example"].includes(a?.user?.email))throw Error("QA_ONLY");
+ if(typeof a?.access_token!=="string"||!a.access_token||a.access_token.length>16384||typeof a?.user?.id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(a.user.id)||a.user.is_anonymous!==false||!a.user.email_confirmed_at)throw Error("Требуется подтверждённый тестовый аккаунт");
+ auth={uid:a.user.id,token:a.access_token};rec=null;try{
+ const admitted=await cloudSnapshot();
+ await request("/auth/v1/logout?scope=others",{method:"POST",body:{}});
+ log("PASS предыдущие сессии отозваны");
+ await recoveryLock(navigator.locks,auth.uid,async()=>{
+ const cached=await readLocal(auth.uid);
+ if(!cached){const snapshot=admitted;rec=await saveLocal({uid:auth.uid,snapshot,draft:null,pending:null,last:null,archive:[]},0)}
+ else{rec=recoveryCheck(cached,auth.uid);if(!rec.draft&&!rec.pending)await persist({snapshot:await cloudSnapshot()});else log("PASS восстановление сохранённого черновика или очереди")}
+ log("PASS Auth + учебный каталог QA + IndexedDB");
+ if(rec.pending&&!rec.pending.conflict)await syncPending();
+ });
+ }catch(e){if(auth){try{await request("/auth/v1/logout?scope=global",{method:"POST",body:{}})}catch(_){log("Серверный выход не подтверждён.")}}auth=null;rec=null;revealed=false;throw e}})};
+$("logout").onclick=async()=>{
+ if(busy)return;busy=true;render();
+ let revoked=false;
+ try{if(auth&&online()){await request("/auth/v1/logout?scope=global",{method:"POST",body:{}});revoked=true}}
+ catch(_){/* do not claim server revocation */}
+ finally{auth=null;rec=null;revealed=false;busy=false;$("email").value="";$("password").value="";settingsShown=null;stopSpeech();report((revoked?"Серверный и локальный выход подтверждены.":"Только локальный выход; серверный отзыв не подтверждён.")+" Черновик и очередь сохранены; при следующем онлайн-входе старые сессии будут отозваны.");render()}
+};
+function ratingCount(n){return n+" "+(n%100>=11&&n%100<=14?"оценок":n%10===1?"оценка":n%10>=2&&n%10<=4?"оценки":"оценок")}
+function stopSpeech(){try{globalThis.speechSynthesis?.cancel()}catch(_){}}
+function renderLearning(){
+ const s=rec.snapshot.settings, d=rec.draft,p=rec.pending,locked=busy||!!d||!!p||!online();
+ const key=auth.uid+":"+s.revision;
+ if(settingsShown!==key){settingsShown=key;
+  for(const name of ["level","direction","cards_per_session","new_cards_percent"])$(name).value=String(s[name]);
+  for(const name of ["show_examples","adaptive_load"])$(name).checked=s[name];
+  $("topics").replaceChildren();
+  for(const t of ACCEPTED_CATALOG.topics){const l=document.createElement("label"),b=document.createElement("input");b.type="checkbox";b.value=t.id;b.checked=s.topic_ids.includes(t.id);l.append(b,document.createTextNode(t.title));$("topics").append(l)}
+ }
+ $("settingsFields").disabled=locked;$("backupExport").disabled=locked||!!rec.archive.length;
+ const q=learningStats(rec.snapshot.cards,s,rec.snapshot.progress,dayIn(s.timezone));
+ $("stats").textContent="Занятий: "+q.sessions+" · дней: "+q.days+" · карточек встречено: "+q.uniqueCards+"\nОценок: "+q.attempts+" · знаю с первой попытки: "+(q.knownRate===null?"—":q.knownRate+"%")+"\nВ выбранных темах: "+q.eligible+" · к повторению (направления): "+q.due+(q.difficult.length?"\nСложные: "+q.difficult.map(x=>x.text+" ("+x.direction+")").join(", "):"");
+}
+$("settings").onsubmit=e=>{e.preventDefault();guarded(async()=>{
+ if(rec.draft||rec.pending||!online())throw Error("Сначала завершите занятие и синхронизируйте");
+ const s=rec.snapshot.settings;
+ const patch={level:$("level").value,topic_ids:[...$("topics").querySelectorAll("input:checked")].map(b=>b.value),cards_per_session:Number($("cards_per_session").value),new_cards_percent:Number($("new_cards_percent").value),direction:$("direction").value,show_examples:$("show_examples").checked,adaptive_load:$("adaptive_load").checked};
+ const expected=learningSettings(rec.snapshot.cards,s,patch);
+ if(same(expected,s)){log("Настройки не изменились");return}
+ const res=await request("/rest/v1/rpc/lp_change_learning_settings",{method:"POST",body:{p_base_revision:rec.snapshot.revision,p_settings_revision:s.revision,p_patch:patch}});
+ const fresh=await cloudSnapshot();
+ if(!["applied","unchanged"].includes(res?.status)||!same(res.settings,fresh.settings)||!same(fresh.settings,{...expected,revision:s.revision+1})||!same(fresh.progress,rec.snapshot.progress))throw Error("Настройки изменились; обновите облако");
+ await persist({snapshot:fresh});log("PASS Настройки · ревизия "+fresh.settings.revision);
+})};
+$("audio").onclick=()=>{try{const t=rec?.draft?.queue[0];if(!t||busy||t.direction==="ru-es"&&!revealed)return;const c=rec.snapshot.cards.cards.find(c=>c.id===t.card_id);if(!learningSpeak(c.text))log("Озвучивание недоступно в браузере")}catch(_){log("Озвучивание недоступно в браузере")}};
+$("backupExport").onclick=()=>guarded(async()=>{
+ if(rec.draft||rec.pending||rec.archive.length||!online())throw Error("Экспорт доступен после синхронизации, без незавершённых занятий и конфликтов");
+ if(!confirm("JSON содержит личную историю оценок и не зашифрован. Храните файл в защищённом месте; не отправляйте его в чат или GitHub. Продолжить?"))return;
+ const source=await learningCapture(),archive=await learningPack(source);learningDownload(archive);log("PASS JSON экспорт подготовлен · ревизия "+source.progress.revision+". Проверьте сохранённый файл.");
+});
+$("refresh").onclick=()=>guarded(async()=>{if(rec.draft||rec.pending)return;await persist({snapshot:await cloudSnapshot()});log("PASS Refresh")});
+$("start").onclick=()=>guarded(async()=>{if(rec.draft||rec.pending)return;const d=beginDraft(rec.snapshot,crypto.randomUUID(),dayIn(rec.snapshot.settings.timezone));if(!d.queue.length){log("Нет карточек на сегодня.");return}revealed=false;await persist({draft:d})});
+$("reveal").onclick=()=>{if(!busy){revealed=true;render()}};
+document.querySelectorAll("[data-rating]").forEach(b=>b.onclick=()=>guarded(async()=>{if(!revealed||!rec.draft?.queue.length)return;const d=addRating(rec.draft,b.dataset.rating);stopSpeech();revealed=false;await persist({draft:d});if(!d.queue.length)await finish()}));
+async function finish(){if(!rec.draft?.events.length)return;stopSpeech();const pending=makePending(rec.snapshot,rec.draft);await persist({draft:null,pending});log("PASS IndexedDB outbox "+pending.request.p_session.session_id);if(online())await syncPending()}
+$("finish").onclick=()=>guarded(finish);
+$("sync").onclick=()=>guarded(syncPending);
+$("reloadLocal").onclick=()=>guarded(async()=>{log("PASS локальное состояние актуально")});
+window.addEventListener("online",()=>{render();if(auth&&rec)guarded(syncPending)});window.addEventListener("offline",render);
+$("archive").onclick=()=>guarded(async()=>{if(!rec.pending?.conflict||!confirm("Сохранить конфликтное занятие в локальном архиве, не отправляя его повторно?"))return;const snapshot=await cloudSnapshot();await persist({snapshot,archive:[...(rec.archive||[]),rec.pending],pending:null});log("Конфликт сохранён в архиве. Автоматического слияния нет.")});
+(async()=>{try{db=await openDB();render();if("serviceWorker"in navigator){
+ const sw=navigator.serviceWorker;
+ sw.addEventListener("controllerchange",checkOfflineShell);
+ window.addEventListener("pageshow",checkOfflineShell);
+ window.addEventListener("online",checkOfflineShell);
+ try{
+  await sw.register("./sw.js",{scope:"./",updateViaCache:"none"});
+  checkOfflineShell();
+ }catch(_){shellStatus="офлайн-оболочка не подтверждена: ошибка регистрации";render();log("STOP: регистрация PERSONAL service worker не выполнена")}
+}}catch(e){report("STOP: "+e.message)}})();
