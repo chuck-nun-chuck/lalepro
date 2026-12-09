@@ -1,0 +1,42 @@
+name: v0.5.5 live personal integrity
+on:
+  push:
+    branches: [v050-personal-learning]
+    paths: [.github/workflows/v055-live-integrity.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/v050-personal-learning'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 41d929f4a8a8771960ecfebba7ea7d68993b5eb8
+          path: accepted-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          (cd accepted-source && node personal/learning/build.mjs dist-personal --personal && cd dist-personal && sha256sum --check SHA256SUMS)
+          node qa/learning-live-integrity.mjs accepted-source/dist-personal 41d929f4a8a8771960ecfebba7ea7d68993b5eb8 9bed1b032ff38b6675738119 --personal
+      - name: Verify actual public Auth configuration without login
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const app=readFileSync('accepted-source/dist-personal/app.js','utf8');
+          const key=app.match(/KEY="(sb_publishable_[^"]+)"/)?.[1];
+          assert(key);
+          const r=await fetch('https://dlnvoxuvsrhbpygixhsa.supabase.co/auth/v1/settings',{headers:{apikey:key},redirect:'error',signal:AbortSignal.timeout(20000)});
+          assert.equal(r.status,200);
+          const s=await r.json();
+          console.log(JSON.stringify({disable_signup:s.disable_signup,anonymous:s.external?.anonymous,email:s.external?.email}));
+          assert.equal(s.disable_signup,true,'Public signup enabled or not verifiable');
+          assert.equal(s.external?.anonymous,false,'Anonymous login enabled or not verifiable');
+          assert.equal(s.external?.email,true,'Email login unavailable');
+          console.log('PASS actual public signup disabled, anonymous disabled, email login enabled');
+          JS
