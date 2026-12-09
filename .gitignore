@@ -28,3 +28,6 @@ private-restore/
 personal-backup-source*.json
 personal-capture*/
 *.personal.lpbackup.json
+
+/lalepro-personal-f7-rc1.zip
+/lalepro-catalog-f7-candidate.zip
