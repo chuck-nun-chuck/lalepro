@@ -17,3 +17,8 @@ lalepro-dev-sync-export*.json
 restored-source.json
 restored-export.json
 restored-backup.json
+
+# Staging generated artifacts / private data; build outside the repo when possible.
+/staging-dist/
+lalepro-stage-export*.json
+lalepro-stage-backup-source-v2*.json
