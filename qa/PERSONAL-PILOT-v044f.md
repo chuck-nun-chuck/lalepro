@@ -26,3 +26,6 @@ Separate Pages origin https://lalepro-personal.pages.dev/ accepted; source 0424d
 
 ## F4 content candidate v2
 550 new cards editorially reviewed, 37 corrected with preserved IDs and content_version=2; 513 unchanged. Original 50 cafe cards unchanged. Candidate only, 600 total (460 A1/140 A2); offline exact current Python/JS test PASS locally, 75 scenarios, 126 synthetic sessions, 5780 events and 296 negative checks per engine. 11 exact source-reconstructable modules, merged candidate and manifest under content/accepted/f4-v2; dedicated CI verifies committed bytes and public fixture overlaps. No working data/DB/auth/deployment changes. f.4 repository CI pending; real catalog import requires separate versioned migration and explicit authorization after remaining release gates.
+
+## F4 completed — CLOSED / PASS
+CI run 48403592631 / job 148659677652 on 4dff18a passed all checks, including the 12 public synthetic fixture entries. Verified 600-card v2 candidate and both current engines; 37 edits, 550 preserved new IDs, no change to 50 working cards. Closure: content/accepted/f4-v2/CLOSURE.md. Scope: educational/offline acceptance only, no real data, DB, app, or DEV/master modification. Next f.5 Personal Backup & Recovery. Real catalog admission remains separate and versioned, after release/security/physical iPhone gates and explicit authorization.
