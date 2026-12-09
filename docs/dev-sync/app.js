@@ -1,13 +1,13 @@
 "use strict";
 const API="https://mbciqpgsyxgamdxxlwtw.supabase.co", KEY="sb_publishable_Rl-CnCyvvqcPQCPkOeUVoQ_TYeEGK_9", DB="lalepro-dev-sync-v042", STORE="profiles";
 const $=id=>document.getElementById(id);
-let db,auth=null,rec=null,busy=false,revealed=false,sim=false;
+let db,auth=null,rec=null,busy=false,revealed=false,sim=false,dropNext=false;
 function log(line){$("report").textContent+=line+"\n";}
 function report(line){$("report").textContent=line+"\n";}
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"uid"});r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();resolve(r.result)};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error("Закройте другую вкладку DEV"))})}
-function readLocal(uid){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,"readonly"),r=t.objectStore(STORE).get(uid);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
-function saveLocal(next,expected){return new Promise((resolve,reject)=>{const t=db.transaction(STORE,"readwrite"),s=t.objectStore(STORE),r=s.get(next.uid);let saved,conflict=false;r.onsuccess=()=>{if((r.result?.gen??0)!==expected){conflict=true;t.abort();return}saved={...next,gen:expected+1};s.put(saved)};t.oncomplete=()=>resolve(saved);t.onabort=()=>reject(Error(conflict?"Другая вкладка изменила данные. Войдите заново.": "IndexedDB: сохранение не выполнено"));t.onerror=()=>reject(t.error)})}
-async function persist(patch){if(!auth||!rec||rec.uid!==auth.uid)throw Error("Профиль изменился");rec=await saveLocal({...rec,...patch},rec.gen);render()}
+function openDB(){return recoveryOpenDb(indexedDB,DB,STORE)}
+function readLocal(uid){return recoveryRead(db,STORE,uid)}
+function saveLocal(next,expected){return recoverySave(db,STORE,next,expected)}
+async function persist(patch){if(!auth||!rec||rec.uid!==auth.uid)throw Error("Профиль изменился");const next={...rec,...patch};recoveryCheck(next,auth.uid);rec=await saveLocal(next,rec.gen);render()}
 function online(){return navigator.onLine&&!sim}
 async function request(path,{method="GET",body,token=auth?.token}={}){
  if(!online())throw Object.assign(Error("Офлайн"),{network:true});
@@ -33,22 +33,25 @@ async function syncPending(){
  let response;
  try{response=await request("/rest/v1/rpc/lp_commit_session",{method:"POST",body:p.request})}
  catch(e){const kind=classify(e);if(kind==="conflict"||kind==="blocked"){await persist({pending:{...p,conflict:{kind,code:e.code||null,message:e.message}}});log("STOP "+kind+": "+e.message)}else log("Очередь сохранена: "+(kind==="auth"?"войдите заново":e.message));return}
+ if(dropNext){dropNext=false;$("dropAck").checked=false;log("TEST: HTTP-ответ получен, намеренно не сохранён. Точный пакет остаётся в IndexedDB.");return}
  let progress;try{progress=verifyReceipt(p,response,rec.snapshot)}catch(e){await persist({pending:{...p,conflict:{kind:"verify",message:e.message}}});log("STOP: "+e.message);return}
  // RPC may return a newer snapshot after a late retry. Refresh matching versions
  // before clearing pending; if refresh fails, the exact request remains durable.
- const fresh=await cloudSnapshot();const sid=p.request.p_session.session_id;
- if(fresh.revision<progress.revision||!fresh.progress.sessions.some(s=>s.session_id===sid&&same(s.events,p.request.p_session.events)))throw Error("Облачное подтверждение не совпало; очередь сохранена");
+ const fresh=recoveryConfirm(p,progress,await cloudSnapshot());const sid=p.request.p_session.session_id;
  await persist({snapshot:fresh,pending:null,last:{request:p.request,candidate:p.candidate,receipt:response.status}});
  log("PASS RPC "+response.status+" · "+sid+" · ревизия "+fresh.revision);
 }
-async function guarded(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){log("STOP: "+e.message)}finally{busy=false;render()}}
+async function guarded(fn){if(busy)return;busy=true;render();try{
+ if(auth&&rec){await recoveryAction({locks:navigator.locks,uid:auth.uid,memory:rec,read:readLocal,changed:async current=>{rec=current;revealed=false;dropNext=false;$("dropAck").checked=false;log("RECOVERED: другая вкладка изменила запись. Действие отменено; проверьте состояние и повторите.")},run:fn})}
+ else await fn()
+ }catch(e){log("STOP: "+e.message)}finally{busy=false;render()}}
 function render(){
  $("network").textContent=(online()?"Online":"Offline")+" · "+(navigator.serviceWorker?.controller?"офлайн-оболочка активна":"офлайн-оболочка не подтверждена");
  $("login").hidden=!!auth;$("workspace").hidden=!auth||!rec;$("loginButton").disabled=busy||!db;
  if(!auth||!rec)return;
  const d=rec.draft,p=rec.pending; $("state").textContent="Облачная ревизия (последняя подтверждённая): "+rec.snapshot.revision+" · карточек "+rec.snapshot.cards.cards.length;
  $("detail").textContent=(d?"Черновик: "+d.events.length+" оценок":p?"Очередь: 1 занятие · локальная ревизия "+p.candidate.revision:"Нет незавершённых занятий")+" · архив "+(rec.archive?.length||0);
- $("idle").hidden=!!d; $("start").disabled=busy||!!p;$("refresh").disabled=busy||!online()||!!d||!!p;$("sync").disabled=busy||!online()||!p||!!p.conflict;$("logout").disabled=busy;$("simulate").disabled=busy;$("testRpc").disabled=busy||!online()||!rec.last||!!d||!!p;$("export").disabled=busy;
+ $("idle").hidden=!!d; $("start").disabled=busy||!!p;$("refresh").disabled=busy||!online()||!!d||!!p;$("sync").disabled=busy||!online()||!p||!!p.conflict;$("logout").disabled=busy;$("simulate").disabled=busy;$("dropAck").disabled=busy;$("reloadLocal").disabled=busy;$("testRpc").disabled=busy||!online()||!rec.last||!!d||!!p;$("export").disabled=busy;
  $("card").hidden=!d;$("pending").hidden=!p;
  if(p){$("pendingText").textContent=p.request.p_session.session_id+" · "+p.request.p_session.events.length+" оценок"+(p.conflict?" · "+p.conflict.message:" · ожидает отправки");$("archive").hidden=!p.conflict;$("archive").disabled=busy||!online()}
  if(d){const t=d.queue[0];$("counter").textContent="Оценок "+d.events.length+" / максимум "+d.cap+" · осталось "+d.queue.length;$("finish").disabled=busy||!d.events.length;$("reveal").hidden=!t||revealed;$("reveal").disabled=busy;$("answer").hidden=!t||!revealed;
@@ -58,13 +61,16 @@ function render(){
 $("login").onsubmit=e=>{e.preventDefault();guarded(async()=>{report("Вход в DEV");const email=$("email").value,password=$("password").value;$("password").value="";
  const a=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password},token:null});
  if(!a?.access_token||!a?.user?.id)throw Error("Авторизация не подтверждена");
- auth={uid:a.user.id,token:a.access_token};rec=null;try{rec=await readLocal(auth.uid);
- if(!rec){const snapshot=await cloudSnapshot();rec=await saveLocal({uid:auth.uid,snapshot,draft:null,pending:null,last:null,archive:[]},0)}
- else{checkSnapshot(rec.snapshot);if(!rec.draft&&!rec.pending)await persist({snapshot:await cloudSnapshot()})}
+ auth={uid:a.user.id,token:a.access_token};rec=null;try{
+ await recoveryLock(navigator.locks,auth.uid,async()=>{
+ const cached=await readLocal(auth.uid);
+ if(!cached){const snapshot=await cloudSnapshot();rec=await saveLocal({uid:auth.uid,snapshot,draft:null,pending:null,last:null,archive:[]},0)}
+ else{rec=recoveryCheck(cached,auth.uid);if(!rec.draft&&!rec.pending)await persist({snapshot:await cloudSnapshot()});else log("PASS восстановление сохранённого черновика или очереди")}
  log("PASS Auth + чтение DEV-041 + IndexedDB");
  if(rec.pending&&!rec.pending.conflict)await syncPending();
+ });
  }catch(e){if(!rec){auth=null}throw e}})};
-$("logout").onclick=()=>guarded(async()=>{if(online())try{await request("/auth/v1/logout?scope=local",{method:"POST",body:{}})}catch(_){}auth=null;rec=null;revealed=false;sim=false;$("simulate").checked=false;$("email").value="";report("Выход. Локальная очередь сохранена.");});
+$("logout").onclick=()=>guarded(async()=>{if(online())try{await request("/auth/v1/logout?scope=local",{method:"POST",body:{}})}catch(_){}auth=null;rec=null;revealed=false;sim=false;dropNext=false;$("simulate").checked=false;$("dropAck").checked=false;$("email").value="";report("Выход. Локальная очередь сохранена.");});
 $("refresh").onclick=()=>guarded(async()=>{if(rec.draft||rec.pending)return;await persist({snapshot:await cloudSnapshot()});log("PASS Refresh")});
 $("start").onclick=()=>guarded(async()=>{if(rec.draft||rec.pending)return;const d=beginDraft(rec.snapshot,crypto.randomUUID(),dayIn(rec.snapshot.settings.timezone));if(!d.queue.length){log("Нет карточек на сегодня.");return}revealed=false;await persist({draft:d})});
 $("reveal").onclick=()=>{if(!busy){revealed=true;render()}};
@@ -72,6 +78,8 @@ document.querySelectorAll("[data-rating]").forEach(b=>b.onclick=()=>guarded(asyn
 async function finish(){if(!rec.draft?.events.length)return;const pending=makePending(rec.snapshot,rec.draft);await persist({draft:null,pending});log("PASS IndexedDB outbox "+pending.request.p_session.session_id);if(online())await syncPending()}
 $("finish").onclick=()=>guarded(finish);
 $("sync").onclick=()=>guarded(syncPending);
+$("reloadLocal").onclick=()=>guarded(async()=>{log("PASS локальное состояние актуально")});
+$("dropAck").onchange=()=>{dropNext=$("dropAck").checked;};
 $("simulate").onchange=()=>{sim=$("simulate").checked;render();if(online())guarded(syncPending)};
 window.addEventListener("online",()=>{render();if(auth&&rec)guarded(syncPending)});window.addEventListener("offline",render);
 $("archive").onclick=()=>guarded(async()=>{if(!rec.pending?.conflict||!confirm("Сохранить конфликтное занятие в локальном архиве, не отправляя его повторно?"))return;const snapshot=await cloudSnapshot();await persist({snapshot,archive:[...(rec.archive||[]),rec.pending],pending:null});log("Конфликт сохранён в архиве. Автоматического слияния нет.")});
