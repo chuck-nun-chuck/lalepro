@@ -1,0 +1,19 @@
+[
+  {"name":"bool_pass","base":0,"patch":[["events.0.pass",true]],"ok":false},
+  {"name":"string_pass","base":0,"patch":[["events.0.pass","1"]],"ok":false},
+  {"name":"extra_event","base":0,"patch":[["events.0.extra",1]],"ok":false},
+  {"name":"extra_session","base":0,"patch":[["extra",1]],"ok":false},
+  {"name":"invalid_date","base":0,"patch":[["date","2026-02-30"]],"ok":false},
+  {"name":"bool_base","base":0,"patch":[["base_revision",false]],"ok":false},
+  {"name":"stale_base","base":0,"patch":[["base_revision",999]],"ok":false},
+  {"name":"invalid_direction","base":0,"patch":[["events.0.direction","ru-es"]],"ok":false},
+  {"name":"invalid_rating","base":0,"patch":[["events.0.rating","easy"]],"ok":false},
+  {"name":"remedial_without_first","base":0,"patch":[["events.0.pass",2]],"ok":false},
+  {"name":"empty_events","base":0,"patch":[["events",[]]],"ok":false},
+  {"name":"apply","base":0,"patch":[],"ok":true},
+  {"name":"changed_retry_base","base":1,"patch":[["base_revision",1]],"ok":false},
+  {"name":"changed_retry_rating","base":1,"patch":[["events.0.rating","unknown"]],"ok":false},
+  {"name":"stale_other_id","base":1,"patch":[["session_id","stale-other"]],"ok":false},
+  {"name":"exact_retry","base":1,"patch":[],"ok":true},
+  {"name":"reordered_retry","base":1,"patch":[],"reorder":true,"ok":true}
+]
