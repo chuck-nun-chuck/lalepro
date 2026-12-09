@@ -1,0 +1,17 @@
+{
+  "environment": "lalepro-dev",
+  "version": "0.4.4e.3-pages-pilot",
+  "source_commit": "0cc2d247fea8d01708b6ef019bf4d5753fab3852",
+  "scope": "https://chuck-nun-chuck.github.io/lalepro/rc-e3/",
+  "build": "29ee98d0405042db16faff7e",
+  "shared_origin": true,
+  "assets_sha256": {
+    "app.js": "d1c9c9eb088b78c179f99e702ef1873d14083262c2272582c81de4cdcebae2c0",
+    "core.js": "1ed5cf26dfc2277865f4bcfaa4dd9edd2670555da1894d60b0bbbc3fb44baf71",
+    "engine.js": "32784ecf0b3acfee16ea142062ffad4914bf3f74de0daad7f54c32978bcfcdc6",
+    "style.css": "350c0433627a01947bfeecc72130f3534e1d76d790809cd4305eec079e112651",
+    "history.js": "9a1d6024c081e1edd0f71b7b49d36ba1e7a12b8477b04ef351521e537c5490bf",
+    "index.html": "5ba99d61dd598f0cd48853d7df971d5778dd3ff847914762f7f5466574f62cc8",
+    "recovery.js": "626b96d9197be679ed0f11ec6ccd899d15f971033087dbc81f995b8523ddb019"
+  }
+}
