@@ -1,13 +1,17 @@
-name: F3.2 Pages Deployment Integrity
+name: F3.2 Pages Deployment and Browser Acceptance
 on:
   push:
     branches: [v044f-personal-pilot]
     paths:
       - 'qa/f32-live-integrity.mjs'
+      - 'qa/f32-pages-browser.mjs'
       - '.github/workflows/f32-pages-deployment.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: lalepro-personal-qa
+  cancel-in-progress: false
 jobs:
   verify:
     if: github.ref == 'refs/heads/v044f-personal-pilot'
@@ -17,12 +21,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: feb5d9914d4f469ac53c0c3fbcc19f884bfc914c
+          ref: 0424d4a4cded07c844a17c26356395c0ebb0f260
           path: accepted-pages-source
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Reproduce accepted Pages release
+      - name: Reproduce fixed Pages release
         working-directory: accepted-pages-source
         run: |
           node personal/build.mjs dist-personal
@@ -30,3 +34,31 @@ jobs:
           (cd dist-personal && sha256sum --check SHA256SUMS)
       - name: Verify published assets and security headers
         run: node qa/f32-live-integrity.mjs accepted-pages-source/dist-personal
+  browser:
+    needs: verify
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: lalepro-personal-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0424d4a4cded07c844a17c26356395c0ebb0f260
+          path: accepted-pages-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Repeat public integrity gate before credentials
+        run: |
+          (cd accepted-pages-source && node personal/build.mjs dist-personal)
+          node qa/f32-live-integrity.mjs accepted-pages-source/dist-personal
+          node --check qa/f32-pages-browser.mjs
+      - run: node qa/f32-pages-browser.mjs
+        env:
+          PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
+          PERSONAL_QA_A_PASSWORD: ${{ secrets.PERSONAL_QA_A_PASSWORD }}
+          PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}
+          PERSONAL_QA_C_PASSWORD: ${{ secrets.PERSONAL_QA_C_PASSWORD }}
