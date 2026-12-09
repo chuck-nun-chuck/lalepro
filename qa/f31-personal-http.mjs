@@ -24,6 +24,7 @@ async function login(letter,password){
  assert(x.user?.email===email&&x.user?.id&&x.access_token,'Unexpected identity');
  const claims=JSON.parse(Buffer.from(x.access_token.split('.')[1],'base64url'));
  assert(claims.iss===origin+'/auth/v1'&&claims.sub===x.user.id&&claims.aud==='authenticated'&&claims.role==='authenticated'&&claims.is_anonymous===false&&claims.session_id&&!Object.hasOwn(claims,'client_id'),'Unexpected real token contract');
+ assert(Number.isInteger(claims.exp)&&Number.isInteger(claims.iat)&&claims.exp>claims.iat&&claims.exp-claims.iat<=900,'JWT lifetime exceeds 900 seconds');
  const a={id:x.user.id,token:x.access_token};live.push(a);return a;
 }
 const tables=['lp_collections','lp_learning','lp_sessions','lp_review_events','lp_settings_history'];
@@ -34,11 +35,13 @@ async function logOut(a){const r=await req('/auth/v1/logout?scope=local',a.token
 try{
  // GET settings is a public Auth endpoint. Verify anonymous sign-ins disabled.
  const config=ok(await req('/auth/v1/settings',null),'Auth settings');
- console.log('Auth configuration: signup_disabled='+String(config.disable_signup===true)+' anonymous_disabled='+String(config.external?.anonymous===false)+' email_enabled='+String(config.external?.email===true));
+ console.log('Auth configuration: signup_disabled='+String(config.disable_signup===true)+' anonymous_disabled='+String(config.external?.anonymous_users===false)+' email_enabled='+String(config.external?.email===true));
  assert(config.disable_signup===true,'Public signup is not disabled');
- assert(config.external?.anonymous===false,'Anonymous sign-in not disabled');
+ assert(config.external?.anonymous_users===false,'Anonymous sign-in not disabled');
  assert(config.external?.email===true,'Email provider not enabled');
- for(const [name,value] of Object.entries(config.external))if(!['email','anonymous'].includes(name))assert(value===false,'Unexpected enabled provider: '+name);
+ for(const [name,value] of Object.entries(config.external))if(!['email','anonymous_users'].includes(name))assert(value===false,'Unexpected enabled provider: '+name);
+ assert(config.mailer_autoconfirm===false,'Email confirmation not required');
+ assert(config.saml_enabled!==true&&config.passkeys_enabled!==true,'Unexpected SAML/passkey provider');
  console.log('PASS public Auth configuration');
  for(const t of tables)denied(await req(rest(t),null),'Anonymous '+t);
  denied(await req(rpc,null,'POST',invalid),'Anonymous RPC');

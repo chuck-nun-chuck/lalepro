@@ -25,7 +25,7 @@ jobs:
       - run: node --check qa/f31-personal-http.mjs
       - run: node qa/f31-personal-http.mjs
         env:
-          QA_PREFLIGHT_ONLY: ${{ github.event_name == 'push' && '1' || '0' }}
+          QA_PREFLIGHT_ONLY: '0'
           PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
           PERSONAL_QA_A_PASSWORD: ${{ secrets.PERSONAL_QA_A_PASSWORD }}
           PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}
