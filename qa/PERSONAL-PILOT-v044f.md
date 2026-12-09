@@ -20,3 +20,6 @@ Decision: infrastructure created; personal data admission NO-GO. Existing master
 
 ## F3.1 completed
 Synthetic Auth/RLS/HTTP acceptance PASS on 0e9fe23866e18ac7953e751df34383396de43043, run 48378936575. All QA sessions and non-revoked refresh tokens independently verified zero. See ACCEPTANCE-f3.1.md for scope, 3600s JWT decision, remaining WARN and limitations. No real data admission. Next: separate origin and release build, content review.
+
+## F3.2 completed within synthetic scope
+Separate Pages origin https://lalepro-personal.pages.dev/ accepted; source 0424d4a4cded07c844a17c26356395c0ebb0f260, build 574757523a193e22ad74c4d0. CI 48394511282 deployment integrity and authenticated WebKit transport cut PASS; previous 48387848832 Chromium PASS and WebKit offline emulation FAIL preserved. Independent SQL 0 active auth sessions / 0 non-revoked refresh tokens / 0 OAuth clients; 5 synthetic receipts/events. F3.2 CLOSED / PASS for synthetic infrastructure and actual transport acceptance; residual emulation issue and physical iPhone f.6 mandatory, no real data or release waiver. Next f.4 Content Acceptance and f.5 personal encrypted backup. See qa/ACCEPTANCE-f3.2.md.
