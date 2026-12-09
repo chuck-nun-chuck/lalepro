@@ -1,0 +1,28 @@
+name: E4 synthetic QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [v044e4-autonomous-qa]
+    paths: ['qa/**', '.github/workflows/e4-qa.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-e4-qa
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: lalepro-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: node --check qa/e4-smoke.mjs
+      - run: node qa/e4-smoke.mjs
+        env:
+          QA_EMAIL: qa-primary@lalepro.example
+          QA_PASSWORD: ${{ secrets.QA_PRIMARY_PASSWORD }}
