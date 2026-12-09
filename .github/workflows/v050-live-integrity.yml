@@ -1,0 +1,75 @@
+name: v0.5 live QA integrity
+on:
+  push:
+    branches: [v050-personal-learning]
+    paths:
+      - .github/workflows/v050-live-integrity.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-personal-qa
+  cancel-in-progress: false
+jobs:
+  integrity:
+    if: github.ref == 'refs/heads/v050-personal-learning'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: e38c96cd918a1c82d33fec5415d5f45bf75746b9
+          path: accepted-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          (cd accepted-source && node personal/learning/build.mjs dist-learning && cd dist-learning && sha256sum --check SHA256SUMS)
+          node qa/learning-live-integrity.mjs accepted-source/dist-learning e38c96cd918a1c82d33fec5415d5f45bf75746b9 47bbf242e38c52f15280a2dc
+  auth:
+    needs: integrity
+    if: github.ref == 'refs/heads/v050-personal-learning'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: lalepro-personal-qa
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read-only QA-B live API and revoke this session
+        env:
+          PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
+          PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const api='https://dlnvoxuvsrhbpygixhsa.supabase.co',key=process.env.PERSONAL_QA_PUBLISHABLE_KEY,password=process.env.PERSONAL_QA_B_PASSWORD,email='pilot-qa-b@lalepro.example';
+          assert(key?.startsWith('sb_publishable_')&&password?.length>=16,'Missing dedicated QA credentials');
+          let a,failed=false,stage='login';
+          async function req(path,token,method='GET',body){const h={apikey:key,'content-type':'application/json'};if(token)h.authorization='Bearer '+token;const r=await fetch(api+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});return {ok:r.ok,status:r.status,data:await r.json().catch(()=>null)}}
+          const tables=['lp_collections','lp_learning','lp_sessions','lp_review_events','lp_settings_history'];
+          try {
+            const login=await req('/auth/v1/token?grant_type=password',null,'POST',{email,password});
+            if(login.data?.access_token)a=login.data;
+            assert(login.ok&&a?.user?.email===email&&a.refresh_token,'Invalid QA login');
+            stage='authenticated read';
+            const token=a.access_token,uid=a.user.id;
+            const get=async path=>{const r=await req('/rest/v1/'+path,token);assert(r.ok&&Array.isArray(r.data),'Read failed');return r.data};
+            const p=await get('lp_learning?select=owner_id,collection_id,catalog_version,revision,settings,progress');
+            assert.equal(p.length,2);assert(p.every(x=>x.owner_id===uid));
+            const old=p.find(x=>x.collection_id==='DEV-041'),fresh=p.find(x=>x.collection_id==='ES-CAFE-A1');
+            assert(old?.revision===3&&old.progress.note==='Synthetic test only');
+            assert(fresh?.catalog_version===2&&fresh.revision===0&&fresh.settings.revision===0&&fresh.progress.revision===0&&fresh.progress.note==='Synthetic learning QA only');
+            const cat=await get('lp_collections?collection_id=eq.ES-CAFE-A1&select=version,document');
+            assert(cat.length===1&&cat[0].version===2&&cat[0].document.cards.length===600&&cat[0].document.topics.length===12);
+            const history=await get('lp_settings_history?collection_id=eq.ES-CAFE-A1&select=owner_id,settings_revision,document');
+            assert(history.length===1&&history[0].owner_id===uid&&history[0].settings_revision===0);
+            for(const table of ['lp_sessions','lp_review_events'])assert.equal((await get(table+'?collection_id=eq.ES-CAFE-A1&select=*')).length,0);
+            stage='anonymous denial';
+            for(const table of tables){const r=await req('/rest/v1/'+table+'?select=*',null);assert([401,403].includes(r.status)||r.ok&&Array.isArray(r.data)&&r.data.length===0)}
+            console.log('PASS actual QA-B login, owner-only profiles, 600 cards, empty learning history, anonymous read denial; no learning writes');
+          }catch(_){failed=true;console.log('FAIL actual QA API '+stage+' (details suppressed)')}
+          finally{if(a?.access_token){try{const out=await req('/auth/v1/logout?scope=local',a.access_token,'POST',{});assert(out.ok,'Logout failed');for(const table of tables){const r=await req('/rest/v1/'+table+'?select=*',a.access_token);assert([401,403].includes(r.status)||r.ok&&Array.isArray(r.data)&&r.data.length===0)}const refresh=await req('/auth/v1/token?grant_type=refresh_token',null,'POST',{refresh_token:a.refresh_token});assert([400,401,403].includes(refresh.status)&&!refresh.data?.access_token);console.log('PASS local logout, revoked bearer and refresh denied')}catch(_){failed=true;console.log('FAIL cleanup (details suppressed)')}}}
+          assert(!failed,'Live QA failed');
+          JS
