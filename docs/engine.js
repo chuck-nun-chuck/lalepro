@@ -8,21 +8,68 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
 
 function validDay(d){return typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d}
 
+function contractObject(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)}
+function contractFields(x,keys){assert(contractObject(x)&&Object.keys(x).sort().join(" ")===keys.split(" ").sort().join(" "),"Unexpected fields")}
+function contractInt(x,lo,hi){return Number.isSafeInteger(x)&&x>=lo&&x<=hi}
+function contractText(x){return typeof x==="string"&&x.trim().length>0}
+function contractId(x){assert(contractText(x)&&Array.from(x).length<=128&&!x.includes(":"),"Invalid ID")}
+function contractDay(x){assert(validDay(x)&&!x.startsWith("0000"),"Invalid date")}
+function contractCanonical(x){
+ if(Array.isArray(x))return x.map(contractCanonical);
+ if(contractObject(x))return Object.fromEntries(Object.keys(x).sort().map(k=>[k,contractCanonical(x[k])]));
+ assert(x===null||typeof x==="string"||typeof x==="boolean"||typeof x==="number"&&Number.isFinite(x),"Invalid JSON value");return x;
+}
+function contractEqual(a,b){return JSON.stringify(contractCanonical(a))===JSON.stringify(contractCanonical(b))}
+function contractEvent(e,ids){
+ contractFields(e,"card_id direction rating pass");
+ assert(typeof e.card_id==="string"&&ids.has(e.card_id)&&["es-ru","ru-es"].includes(e.direction)&&["known","hard","unknown"].includes(e.rating)&&contractInt(e.pass,1,2),"Invalid event");
+}
+function contractTransition(states,day,events,ids,intervals){
+ assert(Array.isArray(events)&&events.length>=1&&events.length<=100,"Invalid events");
+ const first=new Map(),used=new Set(),repeated=new Set(),counts={};
+ for(const e of events){
+  contractEvent(e,ids);const k=e.card_id+":"+e.direction,r=e.rating;
+  if(e.pass===1){
+   assert(!used.has(e.card_id),"Duplicate first pass");used.add(e.card_id);first.set(k,r);counts[r]=(counts[r]||0)+1;
+   const old=states[k]||{stage:0,reviews:0,lapses:0};assert(!old.last_review||old.last_review<=day,"Out-of-order review");
+   let stage=old.stage,interval=1;
+   if(r==="known"){stage=Math.min(stage+1,intervals.length);interval=intervals[stage-1]}
+   else if(r==="unknown"){stage=0}else{stage=Math.max(0,stage-1);interval=Math.min(3,Math.max(1,intervals[Math.max(0,stage-1)]))}
+   const due=addDays(day,interval);contractDay(due);
+   states[k]={stage,due,last_review:day,last_rating:r,reviews:old.reviews+1,lapses:old.lapses+Number(r==="unknown")};
+  }else{
+   assert(first.has(k)&&first.get(k)!=="known"&&!repeated.has(k),"Invalid remedial pass");repeated.add(k);
+   if(r==="unknown"){const due=addDays(day,1);contractDay(due);states[k].stage=0;states[k].due=due}
+  }
+ }
+ return counts;
+}
 function validate(c,s,p){
- const ids=new Set(c.cards.map(x=>x.id)), dirs=["es-ru","ru-es"], ratings=["unknown","hard","known"];
- assert(p&&p.schema_version===1&&p.collection_id===c.collection_id&&Number.isInteger(p.revision)&&p.revision>=0,"Несовместимая база");
- assert(p.states&&typeof p.states==="object"&&!Array.isArray(p.states)&&Array.isArray(p.review_log)&&Array.isArray(p.sessions),"Неверный формат прогресса");
- const pair=(id,d)=>ids.has(id)&&dirs.includes(d);
- for(const [k,v] of Object.entries(p.states)){const [id,d,...extra]=k.split(":");assert(!extra.length&&pair(id,d)&&Number.isInteger(v.stage)&&v.stage>=0&&v.stage<=s.interval_days.length&&validDay(v.due)&&validDay(v.last_review)&&ratings.includes(v.last_rating)&&Number.isInteger(v.reviews)&&v.reviews>0&&Number.isInteger(v.lapses)&&v.lapses>=0&&v.lapses<=v.reviews,"Некорректное состояние карточки")}
- const eids=new Set(), sids=new Set(), flattened=[];
- for(const a of p.sessions){assert(typeof a.session_id==="string"&&a.session_id&&!sids.has(a.session_id)&&validDay(a.date)&&Array.isArray(a.events)&&a.events.length>0,"Некорректное занятие");sids.add(a.session_id);const first=new Map(),retry=new Set(),counts={};a.events.forEach((e,i)=>{const k=e.card_id+":"+e.direction;assert(pair(e.card_id,e.direction)&&ratings.includes(e.rating)&&[1,2].includes(e.pass),"Некорректная оценка");if(e.pass===1){assert(!first.has(k),"Повтор первого прохода");first.set(k,e.rating);counts[e.rating]=(counts[e.rating]||0)+1}else{assert(first.has(k)&&first.get(k)!=="known"&&!retry.has(k),"Некорректное закрепление");retry.add(k)}flattened.push({...e,event_id:a.session_id+":"+(i+1),session_id:a.session_id,date:a.date})});assert(a.first_pass_counts&&ratings.every(k=>(a.first_pass_counts[k]||0)===(counts[k]||0)),"Несовпадение статистики")}
- assert(flattened.length===p.review_log.length,"Несовпадение журнала");
- p.review_log.forEach((e,i)=>{const f=flattened[i];assert(!eids.has(e.event_id)&&["card_id","direction","rating","pass","event_id","session_id","date"].every(k=>e[k]===f[k]),"Несовпадение событий");eids.add(e.event_id)});
- assert(p.revision===p.sessions.length,"Несовпадение ревизии");
+ assert([c,s,p].every(x=>contractObject(x)&&x.schema_version===1),"Unsupported schema");
+ assert(contractText(c.collection_id)&&c.collection_id===p.collection_id&&Array.isArray(c.cards),"Wrong collection");
+ const ids=new Set(),words=new Set();
+ for(const x of c.cards){
+  assert(contractObject(x)&&["id","text","meaning","language","level"].every(k=>contractText(x[k])),"Invalid card");contractId(x.id);
+  assert(Array.isArray(x.topics)&&x.topics.every(contractText),"Invalid topics");
+  const word=x.text.trim().toLowerCase();assert(!ids.has(x.id)&&!words.has(word),"Duplicate card");ids.add(x.id);words.add(word);
+ }
+ for(const [k,lo,hi] of [["cards_per_session",5,100],["new_cards_percent",0,100],["remedial_reserve_percent",0,100]])assert(contractInt(s[k],lo,hi),"Invalid setting "+k);
+ assert(["forward","reverse","mixed"].includes(s.direction)&&typeof s.adaptive_load==="boolean"&&contractText(s.language)&&contractText(s.level)&&Array.isArray(s.topic_ids)&&s.topic_ids.every(contractText),"Invalid settings");
+ assert(Array.isArray(s.interval_days)&&s.interval_days.length>=1&&s.interval_days.length<=100&&s.interval_days.every(i=>contractInt(i,1,36500)),"Invalid intervals");
+ contractFields(p,"schema_version revision collection_id states review_log sessions note");
+ assert(contractObject(p.states)&&Array.isArray(p.review_log)&&Array.isArray(p.sessions)&&typeof p.note==="string"&&contractInt(p.revision,0,Number.MAX_SAFE_INTEGER)&&p.revision===p.sessions.length,"Invalid progress");
+ const states=Object.create(null),log=[],seen=new Set();
+ for(const a of p.sessions){
+  contractFields(a,"session_id date events first_pass_counts");contractId(a.session_id);contractDay(a.date);
+  assert(!seen.has(a.session_id),"Duplicate session");seen.add(a.session_id);
+  const counts=contractTransition(states,a.date,a.events,ids,s.interval_days);assert(contractEqual(counts,a.first_pass_counts),"Invalid counts");
+  a.events.forEach((e,i)=>log.push({...e,event_id:a.session_id+":"+(i+1),session_id:a.session_id,date:a.date}));
+ }
+ assert(contractEqual(states,p.states)&&contractEqual(log,p.review_log),"History mismatch");
 }
 
 function plan(c,s,p,day,id){
- validate(c,s,p);assert(validDay(day),"Некорректная дата");
+ validate(c,s,p);contractDay(day);contractId(id);
  const cap=s.cards_per_session,reserve=Math.min(cap-1,Math.ceil(cap*s.remedial_reserve_percent/100)),base=cap-reserve;
  let pct=s.new_cards_percent;const recent=new Set(p.sessions.slice(-3).map(x=>x.session_id));const ev=p.review_log.filter(x=>recent.has(x.session_id)&&x.pass===1);if(s.adaptive_load&&ev.length>=10){const r=ev.filter(x=>x.rating==="known").length/ev.length;if(r<.5)pct=Math.min(pct,10);else if(r<.7)pct=Math.min(pct,20)}
  const fresh=[],due=[],cmp=(a,b)=>a<b?-1:a>b?1:0;
@@ -35,7 +82,17 @@ function plan(c,s,p,day,id){
 }
 
 function apply(c,s,p,session){
- validate(c,s,p);const out=JSON.parse(JSON.stringify(p));const old=out.sessions.find(x=>x.session_id===session.session_id);if(old){assert(old.date===session.date&&JSON.stringify(old.events)===JSON.stringify(session.events),"Конфликт ID");return out}
- assert(p.revision===session.base_revision,"Ревизия изменилась");const expected=plan(c,s,p,session.date,session.session_id);const allowed=new Set(expected.first_pass.map(x=>x.card_id+":"+x.direction));assert(session.events.length>0&&session.events.length<=expected.attempt_cap,"Некорректная нагрузка");
- const first=new Map(),retries=new Set(),counts={};session.events.forEach((e,i)=>{const k=e.card_id+":"+e.direction,r=e.rating;assert(allowed.has(k)&&["known","hard","unknown"].includes(r)&&[1,2].includes(e.pass),"Недопустимая попытка");if(e.pass===1){assert(!first.has(k),"Дублирование");first.set(k,r);counts[r]=(counts[r]||0)+1;const prior=out.states[k]||{stage:0,reviews:0,lapses:0};assert(!prior.last_review||prior.last_review<=session.date,"Дата раньше предыдущего повторения");let stage=prior.stage,interval=1;if(r==="known"){stage=Math.min(stage+1,s.interval_days.length);interval=s.interval_days[stage-1]}else if(r==="unknown"){stage=0}else{stage=Math.max(0,stage-1);interval=Math.min(3,Math.max(1,s.interval_days[Math.max(0,stage-1)]))}out.states[k]={stage,due:addDays(session.date,interval),last_review:session.date,last_rating:r,reviews:prior.reviews+1,lapses:prior.lapses+Number(r==="unknown")}}else{assert(first.has(k)&&first.get(k)!=="known"&&!retries.has(k),"Некорректное закрепление");retries.add(k);if(r==="unknown"){out.states[k].stage=0;out.states[k].due=addDays(session.date,1)}}out.review_log.push({...e,event_id:session.session_id+":"+(i+1),session_id:session.session_id,date:session.date})});out.sessions.push({session_id:session.session_id,date:session.date,events:session.events,first_pass_counts:counts});out.revision++;validate(c,s,out);return out
+ validate(c,s,p);contractFields(session,"session_id date base_revision events");
+ contractId(session.session_id);contractDay(session.date);
+ assert(contractInt(session.base_revision,0,Number.MAX_SAFE_INTEGER)&&Array.isArray(session.events)&&session.events.length>=1&&session.events.length<=100,"Invalid session");
+ const ids=new Set(c.cards.map(x=>x.id));session.events.forEach(e=>contractEvent(e,ids));
+ const out=JSON.parse(JSON.stringify(p)),i=out.sessions.findIndex(x=>x.session_id===session.session_id);
+ if(i>=0){const old=out.sessions[i];assert(i===session.base_revision&&old.date===session.date&&contractEqual(old.events,session.events),"Session ID conflict");return out}
+ assert(p.revision===session.base_revision,"Stale progress");
+ const expected=plan(c,s,p,session.date,session.session_id),allowed=new Set(expected.first_pass.map(x=>x.card_id+":"+x.direction));
+ assert(session.events.length<=expected.attempt_cap,"Load exceeded");assert(session.events.every(e=>allowed.has(e.card_id+":"+e.direction)),"Invalid event");
+ const counts=contractTransition(out.states,session.date,session.events,ids,s.interval_days);
+ session.events.forEach((e,i)=>out.review_log.push({...e,event_id:session.session_id+":"+(i+1),session_id:session.session_id,date:session.date}));
+ out.sessions.push({session_id:session.session_id,date:session.date,events:JSON.parse(JSON.stringify(session.events)),first_pass_counts:counts});
+ out.revision++;validate(c,s,out);return out;
 }
