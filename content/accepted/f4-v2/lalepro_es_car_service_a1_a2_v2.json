@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-CAR-A1A2",
+  "title": "Автомобиль и сервис",
+  "level_note": "A1: 34; A2: 16. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "car_service",
+      "title": "Автомобиль и сервис",
+      "parent": "everyday_travel"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-CAR-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el motor",
+      "meaning": "Двигатель",
+      "examples": [
+        {
+          "text": "El motor hace mucho ruido.",
+          "translation": "Двигатель сильно шумит."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la batería",
+      "meaning": "Аккумулятор",
+      "examples": [
+        {
+          "text": "La batería del coche es nueva.",
+          "translation": "Аккумулятор в машине новый."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el cinturón de seguridad",
+      "meaning": "Ремень безопасности",
+      "examples": [
+        {
+          "text": "Su cinturón de seguridad está roto.",
+          "translation": "У вас сломан ремень безопасности."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "El coche no arranca.",
+      "meaning": "Машина не заводится.",
+      "examples": [
+        {
+          "text": "El coche no arranca desde esta mañana.",
+          "translation": "Машина не заводится с сегодняшнего утра."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la rueda de repuesto",
+      "meaning": "Запасное колесо",
+      "examples": [
+        {
+          "text": "La rueda de repuesto está debajo del suelo del maletero.",
+          "translation": "Запаска под полом багажника."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "Oigo un ruido al frenar.",
+      "meaning": "При торможении я слышу шум.",
+      "examples": [
+        {
+          "text": "Oigo un ruido al frenar, incluso cuando voy despacio.",
+          "translation": "Я слышу шум при торможении, даже когда еду медленно."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la rueda",
+      "meaning": "Колесо",
+      "examples": [
+        {
+          "text": "La rueda delantera está sucia.",
+          "translation": "Переднее колесо грязное."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el neumático",
+      "meaning": "Шина",
+      "examples": [
+        {
+          "text": "Este neumático es nuevo.",
+          "translation": "Эта шина новая."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la luz de freno",
+      "meaning": "Стоп-сигнал",
+      "examples": [
+        {
+          "text": "La luz de freno izquierda no funciona.",
+          "translation": "Левый стоп-сигнал не работает."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "El volante vibra.",
+      "meaning": "Руль вибрирует.",
+      "examples": [
+        {
+          "text": "En la autopista, el volante vibra.",
+          "translation": "На трассе руль вибрирует."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el maletero",
+      "meaning": "Багажник",
+      "examples": [
+        {
+          "text": "Las maletas están en el maletero.",
+          "translation": "Чемоданы в багажнике."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la matrícula",
+      "meaning": "Госномер автомобиля",
+      "examples": [
+        {
+          "text": "¿Cuál es la matrícula del coche?",
+          "translation": "Какой у машины номер?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el pedal del acelerador",
+      "meaning": "Педаль газа",
+      "examples": [
+        {
+          "text": "El pedal del acelerador hace un ruido raro.",
+          "translation": "Педаль газа издаёт странный звук."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "Ha dejado de funcionar un limpiaparabrisas.",
+      "meaning": "Один стеклоочиститель перестал работать.",
+      "examples": [
+        {
+          "text": "Ha dejado de funcionar un limpiaparabrisas. Es el del lado derecho.",
+          "translation": "Один стеклоочиститель перестал работать. Тот, что справа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "arrancar el coche",
+      "meaning": "Завести машину",
+      "examples": [
+        {
+          "text": "No puedo arrancar el coche.",
+          "translation": "Я не могу завести машину."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "Se ha encendido una luz en el cuadro.",
+      "meaning": "На приборной панели загорелась лампочка.",
+      "examples": [
+        {
+          "text": "Mientras conducía, se ha encendido una luz en el cuadro.",
+          "translation": "Пока я ехал(а), на приборной панели загорелась лампочка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el volante",
+      "meaning": "Руль",
+      "examples": [
+        {
+          "text": "Este volante es de cuero.",
+          "translation": "Этот руль кожаный."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el asiento",
+      "meaning": "Сиденье",
+      "examples": [
+        {
+          "text": "El asiento del conductor está mojado.",
+          "translation": "Сиденье водителя мокрое."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "apagar el motor",
+      "meaning": "Заглушить двигатель",
+      "examples": [
+        {
+          "text": "Apaga el motor, por favor.",
+          "translation": "Заглуши двигатель, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "Necesito una grúa.",
+      "meaning": "Мне нужен эвакуатор.",
+      "examples": [
+        {
+          "text": "Hola, necesito una grúa. Estoy en una gasolinera.",
+          "translation": "Здравствуйте. Мне нужен эвакуатор. Я на заправке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el retrovisor",
+      "meaning": "Зеркало заднего вида",
+      "examples": [
+        {
+          "text": "El retrovisor izquierdo está roto.",
+          "translation": "Левое зеркало заднего вида сломано."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el freno",
+      "meaning": "Тормоз",
+      "examples": [
+        {
+          "text": "El pedal del freno está muy duro.",
+          "translation": "Педаль тормоза очень тугая."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "llenar el depósito",
+      "meaning": "Заправить полный бак",
+      "examples": [
+        {
+          "text": "Voy a llenar el depósito antes del viaje.",
+          "translation": "Я заправлю полный бак перед поездкой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "¿Me puede dar cita para cambiar el aceite?",
+      "meaning": "Можете записать меня на замену масла?",
+      "examples": [
+        {
+          "text": "Buenos días, ¿me puede dar cita para cambiar el aceite el viernes?",
+          "translation": "Доброе утро! Можете записать меня на замену масла на пятницу?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "quedarse sin gasolina",
+      "meaning": "Остаться без бензина",
+      "examples": [
+        {
+          "text": "Nos quedamos sin gasolina en la autopista.",
+          "translation": "У нас на трассе кончился бензин."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "Vengo a recoger el coche.",
+      "meaning": "Я за машиной.",
+      "examples": [
+        {
+          "text": "Buenos días, vengo a recoger el coche de mi padre.",
+          "translation": "Доброе утро, я пришёл (пришла) забрать машину отца."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el embrague",
+      "meaning": "Сцепление",
+      "examples": [
+        {
+          "text": "El mecánico está revisando el embrague.",
+          "translation": "Механик проверяет сцепление."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el limpiaparabrisas",
+      "meaning": "Стеклоочиститель",
+      "examples": [
+        {
+          "text": "El limpiaparabrisas derecho no funciona.",
+          "translation": "Правый стеклоочиститель не работает."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la presión de los neumáticos",
+      "meaning": "Давление в шинах",
+      "examples": [
+        {
+          "text": "En el taller miran la presión de los neumáticos.",
+          "translation": "В сервисе проверяют давление в шинах."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "¿Está listo el coche?",
+      "meaning": "Машина готова?",
+      "examples": [
+        {
+          "text": "¿Está listo el coche o vuelvo más tarde?",
+          "translation": "Машина готова или мне вернуться попозже?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el taller",
+      "meaning": "Автосервис",
+      "examples": [
+        {
+          "text": "Mi coche está en el taller.",
+          "translation": "Моя машина в автосервисе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el mecánico",
+      "meaning": "Автомеханик",
+      "examples": [
+        {
+          "text": "El mecánico ya tiene las llaves.",
+          "translation": "Ключи уже у автомеханика."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "cambiar el aceite",
+      "meaning": "Поменять масло",
+      "examples": [
+        {
+          "text": "Mañana van a cambiar el aceite del coche.",
+          "translation": "Завтра в машине поменяют масло."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "¿Qué han cambiado?",
+      "meaning": "Что вы заменили?",
+      "examples": [
+        {
+          "text": "¿Qué han cambiado en la revisión de hoy?",
+          "translation": "Что вы заменили во время сегодняшней проверки?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la revisión del coche",
+      "meaning": "Плановая проверка автомобиля",
+      "examples": [
+        {
+          "text": "La revisión del coche tarda una hora.",
+          "translation": "Плановая проверка машины занимает час."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "¿Cuánto tarda la reparación?",
+      "meaning": "Сколько времени займёт ремонт?",
+      "examples": [
+        {
+          "text": "Si lo dejo hoy, ¿cuánto tarda la reparación?",
+          "translation": "Если я оставлю машину сегодня, сколько времени займёт ремонт?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la avería",
+      "meaning": "Поломка",
+      "examples": [
+        {
+          "text": "El coche está en el taller por una avería.",
+          "translation": "Машина в сервисе из-за поломки."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el pinchazo",
+      "meaning": "Прокол шины",
+      "examples": [
+        {
+          "text": "Tengo un pinchazo en la rueda de atrás.",
+          "translation": "У меня прокол в заднем колесе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "llevar el coche al taller",
+      "meaning": "Отвезти машину в автосервис",
+      "examples": [
+        {
+          "text": "Esta tarde llevo el coche al taller.",
+          "translation": "Сегодня после обеда я отвезу машину в автосервис."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "¿Me puede dar un presupuesto por escrito?",
+      "meaning": "Можете дать мне письменную смету?",
+      "examples": [
+        {
+          "text": "¿Me puede dar un presupuesto por escrito antes de empezar?",
+          "translation": "Можете дать мне письменную смету перед началом работ?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la grúa",
+      "meaning": "Эвакуатор",
+      "examples": [
+        {
+          "text": "La grúa llega en veinte minutos.",
+          "translation": "Эвакуатор приедет через двадцать минут."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la gasolina",
+      "meaning": "Бензин",
+      "examples": [
+        {
+          "text": "Este coche usa gasolina.",
+          "translation": "Эта машина ездит на бензине."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el seguro del coche",
+      "meaning": "Автостраховка",
+      "examples": [
+        {
+          "text": "El seguro del coche vence en mayo.",
+          "translation": "Автостраховка заканчивается в мае."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "Llámeme antes de hacer la reparación.",
+      "meaning": "Позвоните мне перед ремонтом.",
+      "examples": [
+        {
+          "text": "Por favor, llámeme antes de hacer la reparación.",
+          "translation": "Пожалуйста, позвоните мне перед ремонтом."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "la asistencia en carretera",
+      "meaning": "Помощь на дороге",
+      "examples": [
+        {
+          "text": "Mi seguro incluye asistencia en carretera.",
+          "translation": "Моя страховка включает помощь на дороге."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "¿Dónde está el tapón del depósito?",
+      "meaning": "Где крышка топливного бака?",
+      "examples": [
+        {
+          "text": "Es un coche de alquiler. ¿Dónde está el tapón del depósito?",
+          "translation": "Это арендованная машина. Где крышка топливного бака?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el diésel",
+      "meaning": "Дизельное топливо",
+      "examples": [
+        {
+          "text": "El diésel cuesta menos aquí.",
+          "translation": "Здесь дизельное топливо дешевле."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "el presupuesto",
+      "meaning": "Смета ремонта",
+      "examples": [
+        {
+          "text": "El presupuesto del taller incluye las piezas.",
+          "translation": "В смету автосервиса входит стоимость запчастей."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "pasar la ITV",
+      "meaning": "Пройти техосмотр автомобиля",
+      "examples": [
+        {
+          "text": "Esta semana tengo que pasar la ITV.",
+          "translation": "На этой неделе мне нужно пройти техосмотр."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CAR-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "car_service"
+      ],
+      "text": "Solo quiero veinte euros de gasolina.",
+      "meaning": "Мне бензина только на двадцать евро.",
+      "examples": [
+        {
+          "text": "Buenos días, solo quiero veinte euros de gasolina en el surtidor tres.",
+          "translation": "Доброе утро! Мне бензина только на двадцать евро, третья колонка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

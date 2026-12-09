@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-HEALTH-A1A2",
+  "title": "Аптеки и здоровье",
+  "level_note": "A1: 38; A2: 12. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "pharmacy_health",
+      "title": "Аптеки и здоровье",
+      "parent": "everyday_services"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-HEALTH-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la farmacia",
+      "meaning": "Аптека",
+      "examples": [
+        {
+          "text": "Hay una farmacia frente al centro de salud.",
+          "translation": "Напротив поликлиники есть аптека."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el farmacéutico",
+      "meaning": "Фармацевт",
+      "examples": [
+        {
+          "text": "El farmacéutico me pregunta qué necesito.",
+          "translation": "Фармацевт спрашивает, что мне нужно."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el centro de salud",
+      "meaning": "Поликлиника",
+      "examples": [
+        {
+          "text": "El centro de salud está cerca de casa.",
+          "translation": "Поликлиника находится рядом с домом."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "Me duele aquí.",
+      "meaning": "У меня болит вот здесь.",
+      "examples": [
+        {
+          "text": "Me duele aquí, justo debajo de las costillas.",
+          "translation": "У меня болит вот здесь, прямо под рёбрами."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el médico de cabecera",
+      "meaning": "Семейный врач",
+      "examples": [
+        {
+          "text": "Hoy tengo cita con mi médico de cabecera.",
+          "translation": "Сегодня у меня приём у семейного врача."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "No me encuentro bien.",
+      "meaning": "Я плохо себя чувствую.",
+      "examples": [
+        {
+          "text": "Hoy no me encuentro bien y me voy a casa.",
+          "translation": "Сегодня я плохо себя чувствую и ухожу домой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la receta",
+      "meaning": "Рецепт на лекарство",
+      "examples": [
+        {
+          "text": "Tengo la receta en el móvil.",
+          "translation": "У меня рецепт в телефоне."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el medicamento",
+      "meaning": "Лекарство",
+      "examples": [
+        {
+          "text": "No sé el nombre del medicamento.",
+          "translation": "Я не знаю, как называется лекарство."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la tarjeta sanitaria",
+      "meaning": "Карта для получения медицинской помощи",
+      "examples": [
+        {
+          "text": "No encuentro mi tarjeta sanitaria.",
+          "translation": "Не могу найти свою карту для получения медицинской помощи."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Cuánto tiempo lleva así?",
+      "meaning": "Как давно у вас это?",
+      "examples": [
+        {
+          "text": "¿Cuánto tiempo lleva así? —Desde el lunes.",
+          "translation": "Как давно у вас это? — С понедельника."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la pastilla",
+      "meaning": "Таблетка",
+      "examples": [
+        {
+          "text": "Esta pastilla es muy pequeña.",
+          "translation": "Эта таблетка очень маленькая."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el jarabe",
+      "meaning": "Сироп",
+      "examples": [
+        {
+          "text": "La farmacéutica me enseña el frasco de jarabe.",
+          "translation": "Фармацевт показывает мне флакон сиропа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la farmacia de guardia",
+      "meaning": "Дежурная аптека",
+      "examples": [
+        {
+          "text": "Busco una farmacia de guardia cerca de aquí.",
+          "translation": "Я ищу дежурную аптеку поблизости."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Qué le pasa?",
+      "meaning": "Что вас беспокоит?",
+      "examples": [
+        {
+          "text": "¿Qué le pasa? —Me duele la espalda.",
+          "translation": "Что вас беспокоит? — У меня болит спина."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el dolor de cabeza",
+      "meaning": "Головная боль",
+      "examples": [
+        {
+          "text": "Esta mañana tengo dolor de cabeza.",
+          "translation": "Сегодня утром у меня болит голова."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Desde cuándo le duele?",
+      "meaning": "Как давно у вас болит?",
+      "examples": [
+        {
+          "text": "¿Desde cuándo le duele? —Desde anoche.",
+          "translation": "Как давно у вас болит? — Со вчерашнего вечера."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la tirita",
+      "meaning": "Пластырь для ранки",
+      "examples": [
+        {
+          "text": "Tengo una tirita en el dedo.",
+          "translation": "У меня на пальце пластырь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el termómetro",
+      "meaning": "Термометр",
+      "examples": [
+        {
+          "text": "El termómetro está en el botiquín.",
+          "translation": "Термометр лежит в аптечке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el dolor de muelas",
+      "meaning": "Зубная боль",
+      "examples": [
+        {
+          "text": "No he dormido por el dolor de muelas.",
+          "translation": "Я не спал из-за зубной боли."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "Soy alérgico a la penicilina.",
+      "meaning": "У меня аллергия на пенициллин.",
+      "examples": [
+        {
+          "text": "Antes de nada: soy alérgico a la penicilina.",
+          "translation": "Прежде всего: у меня аллергия на пенициллин."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la fiebre",
+      "meaning": "Высокая температура",
+      "examples": [
+        {
+          "text": "Hoy no tengo fiebre.",
+          "translation": "Сегодня у меня нет температуры."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la tos",
+      "meaning": "Кашель",
+      "examples": [
+        {
+          "text": "La tos no me deja dormir.",
+          "translation": "Из-за кашля я не могу спать."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la nariz tapada",
+      "meaning": "Заложенный нос",
+      "examples": [
+        {
+          "text": "Tengo la nariz tapada y me cuesta respirar por ella.",
+          "translation": "У меня заложен нос, и мне трудно дышать носом."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Necesito receta?",
+      "meaning": "Нужен ли рецепт?",
+      "examples": [
+        {
+          "text": "Para este medicamento, ¿necesito receta?",
+          "translation": "Для этого лекарства нужен рецепт?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "tener náuseas",
+      "meaning": "Испытывать тошноту",
+      "examples": [
+        {
+          "text": "Tengo náuseas desde esta mañana.",
+          "translation": "Меня тошнит с самого утра."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Puede leerme lo que pone aquí?",
+      "meaning": "Можете прочитать мне, что здесь написано?",
+      "examples": [
+        {
+          "text": "No veo bien. ¿Puede leerme lo que pone aquí?",
+          "translation": "Я плохо вижу. Можете прочитать мне, что здесь написано?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el dolor",
+      "meaning": "Боль",
+      "examples": [
+        {
+          "text": "El dolor empieza después de comer.",
+          "translation": "Боль начинается после еды."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la garganta",
+      "meaning": "Горло",
+      "examples": [
+        {
+          "text": "Me duele la garganta al hablar.",
+          "translation": "Когда я говорю, у меня болит горло."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "sonarse la nariz",
+      "meaning": "Сморкаться",
+      "examples": [
+        {
+          "text": "Necesito un pañuelo para sonarme la nariz.",
+          "translation": "Мне нужен платок, чтобы высморкаться."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Me puede dar un termómetro?",
+      "meaning": "Можете дать мне термометр?",
+      "examples": [
+        {
+          "text": "No tengo uno en casa. ¿Me puede dar un termómetro?",
+          "translation": "Дома у меня его нет. Можете дать мне термометр?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la espalda",
+      "meaning": "Спина",
+      "examples": [
+        {
+          "text": "Me duele la espalda desde ayer.",
+          "translation": "Со вчерашнего дня у меня болит спина."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la barriga",
+      "meaning": "Живот",
+      "examples": [
+        {
+          "text": "Al niño le duele la barriga.",
+          "translation": "У ребёнка болит живот."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "sentirse mejor",
+      "meaning": "Чувствовать себя лучше",
+      "examples": [
+        {
+          "text": "Hoy me siento mejor que ayer.",
+          "translation": "Сегодня я чувствую себя лучше, чем вчера."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Tiene tiritas de varios tamaños?",
+      "meaning": "У вас есть пластыри разных размеров?",
+      "examples": [
+        {
+          "text": "¿Tiene tiritas de varios tamaños? Solo necesito un paquete.",
+          "translation": "У вас есть пластыри разных размеров? Мне нужна только одна упаковка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "perder el apetito",
+      "meaning": "Терять аппетит",
+      "examples": [
+        {
+          "text": "Desde ayer he perdido el apetito.",
+          "translation": "Со вчерашнего дня у меня пропал аппетит."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿A qué hora abre la farmacia?",
+      "meaning": "Во сколько открывается аптека?",
+      "examples": [
+        {
+          "text": "¿A qué hora abre la farmacia los sábados?",
+          "translation": "Во сколько аптека открывается по субботам?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la herida",
+      "meaning": "Рана",
+      "examples": [
+        {
+          "text": "Tengo una herida en la mano.",
+          "translation": "У меня рана на руке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el resfriado",
+      "meaning": "Простуда",
+      "examples": [
+        {
+          "text": "Tengo un resfriado y hoy no voy a clase.",
+          "translation": "Я простудился и сегодня не иду на занятия."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "tener fiebre",
+      "meaning": "Быть с повышенной температурой",
+      "examples": [
+        {
+          "text": "¿El niño tiene fiebre?",
+          "translation": "У ребёнка температура?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Hay algún médico disponible hoy?",
+      "meaning": "Сегодня кто-нибудь из врачей может принять?",
+      "examples": [
+        {
+          "text": "¿Hay algún médico disponible hoy? Puedo ir por la tarde.",
+          "translation": "Сегодня кто-нибудь из врачей может принять? Я могу прийти после обеда."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la alergia",
+      "meaning": "Аллергия",
+      "examples": [
+        {
+          "text": "Tengo alergia al polen.",
+          "translation": "У меня аллергия на пыльцу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "la consulta",
+      "meaning": "Приём у врача",
+      "examples": [
+        {
+          "text": "La consulta es a las diez.",
+          "translation": "Приём у врача в десять."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "hacerse un corte",
+      "meaning": "Порезаться",
+      "examples": [
+        {
+          "text": "Me he hecho un corte en el dedo.",
+          "translation": "Я порезал(а) палец."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Dónde está la sala de espera?",
+      "meaning": "Где зал ожидания?",
+      "examples": [
+        {
+          "text": "Tengo cita con la doctora Ruiz. ¿Dónde está la sala de espera?",
+          "translation": "У меня приём у доктора Руис. Где зал ожидания?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "tomarse la temperatura",
+      "meaning": "Измерить себе температуру",
+      "examples": [
+        {
+          "text": "Me voy a tomar la temperatura.",
+          "translation": "Я сейчас измерю себе температуру."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "¿Puede anotar el nombre del medicamento?",
+      "meaning": "Можете записать название лекарства?",
+      "examples": [
+        {
+          "text": "¿Puede anotar el nombre del medicamento en este papel?",
+          "translation": "Можете записать название лекарства на этом листке?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el mareo",
+      "meaning": "Головокружение",
+      "examples": [
+        {
+          "text": "El mareo empezó esta mañana.",
+          "translation": "Головокружение началось сегодня утром."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "el prospecto",
+      "meaning": "Инструкция к лекарству",
+      "examples": [
+        {
+          "text": "El prospecto está dentro de la caja.",
+          "translation": "Инструкция лежит внутри упаковки."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "con receta",
+      "meaning": "По рецепту",
+      "examples": [
+        {
+          "text": "¿Este medicamento se vende con receta?",
+          "translation": "Это лекарство продаётся по рецепту?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HEALTH-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "pharmacy_health"
+      ],
+      "text": "No sé cómo se toma.",
+      "meaning": "Я не знаю, как это принимать.",
+      "examples": [
+        {
+          "text": "Me han dado este medicamento, pero no sé cómo se toma.",
+          "translation": "Мне дали это лекарство, но я не знаю, как его принимать."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

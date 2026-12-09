@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-WORK-A1A2",
+  "title": "Работа и деловое общение",
+  "level_note": "A1: 37; A2: 13. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "work_communication",
+      "title": "Работа и деловое общение",
+      "parent": "work"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-WORK-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la oficina",
+      "meaning": "Офис",
+      "examples": [
+        {
+          "text": "La oficina está en la segunda planta.",
+          "translation": "Офис на втором этаже по испанской нумерации (обычно третий от уровня улицы)."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la empresa",
+      "meaning": "Компания",
+      "examples": [
+        {
+          "text": "Trabajo en una empresa pequeña.",
+          "translation": "Я работаю в небольшой компании."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "buscar trabajo",
+      "meaning": "Искать работу",
+      "examples": [
+        {
+          "text": "Busco trabajo en una tienda.",
+          "translation": "Я ищу работу в магазине."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "Empiezo el lunes.",
+      "meaning": "Я начинаю в понедельник.",
+      "examples": [
+        {
+          "text": "Empiezo el lunes en la nueva oficina.",
+          "translation": "Я начинаю в понедельник в новом офисе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "a jornada completa",
+      "meaning": "На полную ставку",
+      "examples": [
+        {
+          "text": "Ana trabaja a jornada completa.",
+          "translation": "Ана работает на полную ставку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "¿A qué hora termina mi turno?",
+      "meaning": "Во сколько заканчивается моя смена?",
+      "examples": [
+        {
+          "text": "Perdona, ¿a qué hora termina mi turno hoy?",
+          "translation": "Извини, во сколько сегодня заканчивается моя смена?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el equipo",
+      "meaning": "Команда",
+      "examples": [
+        {
+          "text": "Nuestro equipo tiene cinco personas.",
+          "translation": "В нашей команде пять человек."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el puesto",
+      "meaning": "Должность",
+      "examples": [
+        {
+          "text": "Es mi primer día en este puesto.",
+          "translation": "У меня первый день на этой должности."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "a tiempo parcial",
+      "meaning": "На неполную ставку",
+      "examples": [
+        {
+          "text": "Pedro trabaja a tiempo parcial.",
+          "translation": "Педро работает на неполную ставку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "¿Dónde me siento?",
+      "meaning": "Куда мне сесть?",
+      "examples": [
+        {
+          "text": "¿Dónde me siento para la reunión?",
+          "translation": "Куда мне сесть на совещании?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el jefe",
+      "meaning": "Начальник",
+      "examples": [
+        {
+          "text": "Mi jefe no está hoy en la oficina.",
+          "translation": "Моего начальника сегодня нет в офисе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el cliente",
+      "meaning": "Клиент",
+      "examples": [
+        {
+          "text": "El cliente espera en la entrada.",
+          "translation": "Клиент ждёт у входа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el turno de noche",
+      "meaning": "Ночная смена",
+      "examples": [
+        {
+          "text": "Esta semana tengo el turno de noche.",
+          "translation": "На этой неделе у меня ночная смена."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "¿Quién lleva este proyecto?",
+      "meaning": "Кто ведёт этот проект?",
+      "examples": [
+        {
+          "text": "¿Quién lleva este proyecto en vuestro equipo?",
+          "translation": "Кто ведёт этот проект в вашей команде?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "trabajar desde casa",
+      "meaning": "Работать из дома",
+      "examples": [
+        {
+          "text": "Los viernes trabajo desde casa.",
+          "translation": "По пятницам я работаю из дома."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "Tengo una reunión a las diez.",
+      "meaning": "У меня встреча в десять.",
+      "examples": [
+        {
+          "text": "Tengo una reunión a las diez con un cliente.",
+          "translation": "У меня встреча с клиентом в десять."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la reunión",
+      "meaning": "Рабочая встреча",
+      "examples": [
+        {
+          "text": "La reunión empieza a las diez.",
+          "translation": "Рабочая встреча начинается в десять."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la tarea",
+      "meaning": "Задача",
+      "examples": [
+        {
+          "text": "Esta es tu primera tarea.",
+          "translation": "Это твоя первая задача."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "trabajar en equipo",
+      "meaning": "Работать в команде",
+      "examples": [
+        {
+          "text": "En esta empresa trabajamos en equipo.",
+          "translation": "В этой компании мы работаем в команде."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "¿Puedes compartir la pantalla?",
+      "meaning": "Можешь поделиться экраном?",
+      "examples": [
+        {
+          "text": "¿Puedes compartir la pantalla? No veo el documento.",
+          "translation": "Можешь поделиться экраном? Я не вижу документ."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el proyecto",
+      "meaning": "Проект",
+      "examples": [
+        {
+          "text": "Empezamos el proyecto el lunes.",
+          "translation": "Мы начинаем проект в понедельник."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la agenda",
+      "meaning": "Рабочий ежедневник",
+      "examples": [
+        {
+          "text": "Anoto las reuniones en la agenda.",
+          "translation": "Я записываю встречи в ежедневник."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la sala de reuniones",
+      "meaning": "Переговорная",
+      "examples": [
+        {
+          "text": "Te espero en la sala de reuniones.",
+          "translation": "Жду тебя в переговорной."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "No tengo acceso al documento.",
+      "meaning": "У меня нет доступа к документу.",
+      "examples": [
+        {
+          "text": "No tengo acceso al documento. ¿Me lo puedes enviar?",
+          "translation": "У меня нет доступа к документу. Можешь мне его отправить?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "tomar notas",
+      "meaning": "Делать записи",
+      "examples": [
+        {
+          "text": "Siempre tomo notas en las reuniones.",
+          "translation": "Я всегда делаю записи на совещаниях."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "Te envío el informe esta tarde.",
+      "meaning": "Я отправлю тебе отчёт сегодня после обеда.",
+      "examples": [
+        {
+          "text": "Te envío el informe esta tarde, antes de las seis.",
+          "translation": "Я отправлю тебе отчёт сегодня после обеда, до шести."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el turno",
+      "meaning": "Рабочая смена",
+      "examples": [
+        {
+          "text": "Mi turno acaba a las seis.",
+          "translation": "Моя смена заканчивается в шесть."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la jornada",
+      "meaning": "Рабочий день",
+      "examples": [
+        {
+          "text": "La jornada empieza a las ocho.",
+          "translation": "Рабочий день начинается в восемь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "enviar por correo electrónico",
+      "meaning": "Отправлять по электронной почте",
+      "examples": [
+        {
+          "text": "Te lo puedo enviar por correo electrónico.",
+          "translation": "Могу отправить тебе это по электронной почте."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "El informe está listo.",
+      "meaning": "Отчёт готов.",
+      "examples": [
+        {
+          "text": "El informe está listo. Está en la mesa de Pablo.",
+          "translation": "Отчёт готов. Он на столе у Пабло."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el sueldo",
+      "meaning": "Зарплата",
+      "examples": [
+        {
+          "text": "El sueldo es de mil euros al mes.",
+          "translation": "Зарплата составляет тысячу евро в месяц."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la nómina",
+      "meaning": "Расчётный листок",
+      "examples": [
+        {
+          "text": "No encuentro la nómina de mayo.",
+          "translation": "Я не могу найти расчётный листок за май."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la fecha de entrega",
+      "meaning": "Дата сдачи",
+      "examples": [
+        {
+          "text": "La fecha de entrega es el quince de junio.",
+          "translation": "Срок сдачи — пятнадцатое июня."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "¿Para cuándo lo necesitas?",
+      "meaning": "К какому сроку тебе это нужно?",
+      "examples": [
+        {
+          "text": "Puedo preparar el informe. ¿Para cuándo lo necesitas?",
+          "translation": "Я могу подготовить отчёт. К какому сроку тебе это нужно?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "hacer una pausa",
+      "meaning": "Сделать перерыв",
+      "examples": [
+        {
+          "text": "Hacemos una pausa a las once.",
+          "translation": "Мы делаем перерыв в одиннадцать."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "No puedo terminarlo hoy.",
+      "meaning": "Я не могу закончить это сегодня.",
+      "examples": [
+        {
+          "text": "No puedo terminarlo hoy, pero mañana estará listo.",
+          "translation": "Я не могу закончить это сегодня, но завтра всё будет готово."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el empleo",
+      "meaning": "Работа (место работы)",
+      "examples": [
+        {
+          "text": "Busco un empleo cerca de casa.",
+          "translation": "Я ищу работу рядом с домом."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la entrevista",
+      "meaning": "Собеседование",
+      "examples": [
+        {
+          "text": "La entrevista es el martes.",
+          "translation": "Собеседование во вторник."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "pedir un día libre",
+      "meaning": "Попросить отгул",
+      "examples": [
+        {
+          "text": "Quiero pedir un día libre para el jueves.",
+          "translation": "Я хочу попросить отгул на четверг."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "¿Podemos aplazar la reunión?",
+      "meaning": "Мы можем отложить встречу?",
+      "examples": [
+        {
+          "text": "¿Podemos aplazar la reunión hasta el viernes?",
+          "translation": "Мы можем отложить встречу до пятницы?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el currículum",
+      "meaning": "Резюме",
+      "examples": [
+        {
+          "text": "Mi currículum está en español.",
+          "translation": "Моё резюме на испанском."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el informe",
+      "meaning": "Отчёт",
+      "examples": [
+        {
+          "text": "El informe está en mi mesa.",
+          "translation": "Отчёт лежит у меня на столе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "cambiar de turno",
+      "meaning": "Поменять смену",
+      "examples": [
+        {
+          "text": "Esta semana puedo cambiar de turno.",
+          "translation": "На этой неделе я могу поменять смену."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "El martes no trabajo.",
+      "meaning": "Во вторник я не работаю.",
+      "examples": [
+        {
+          "text": "El martes no trabajo. Podemos hablar el miércoles.",
+          "translation": "Во вторник я не работаю. Можем поговорить в среду."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el contrato indefinido",
+      "meaning": "Бессрочный трудовой договор",
+      "examples": [
+        {
+          "text": "Me ofrecen un contrato indefinido.",
+          "translation": "Мне предлагают бессрочный трудовой договор."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "Le envío mi currículum.",
+      "meaning": "Отправляю вам своё резюме.",
+      "examples": [
+        {
+          "text": "Buenos días, le envío mi currículum para el puesto de recepcionista.",
+          "translation": "Здравствуйте! Отправляю вам своё резюме на должность администратора."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la impresora",
+      "meaning": "Принтер",
+      "examples": [
+        {
+          "text": "La impresora de la oficina no funciona.",
+          "translation": "Офисный принтер не работает."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "el descanso",
+      "meaning": "Перерыв",
+      "examples": [
+        {
+          "text": "El descanso dura quince minutos.",
+          "translation": "Перерыв длится пятнадцать минут."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "la formación en línea",
+      "meaning": "Онлайн-обучение",
+      "examples": [
+        {
+          "text": "La empresa ofrece formación en línea.",
+          "translation": "Компания предлагает онлайн-обучение."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-WORK-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "work_communication"
+      ],
+      "text": "Gracias por avisar.",
+      "meaning": "Спасибо, что предупредил(а).",
+      "examples": [
+        {
+          "text": "Gracias por avisar del cambio de horario.",
+          "translation": "Спасибо, что предупредил(а) об изменении графика."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

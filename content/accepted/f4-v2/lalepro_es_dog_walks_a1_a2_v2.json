@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-DOG-A1A2",
+  "title": "Прогулки с собакой",
+  "level_note": "A1: 37; A2: 13. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "dog_walks",
+      "title": "Прогулки с собакой",
+      "parent": "daily_life"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-DOG-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el perro",
+      "meaning": "Собака",
+      "examples": [
+        {
+          "text": "Mi perro es pequeño.",
+          "translation": "У меня маленькая собака."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el cachorro",
+      "meaning": "Щенок",
+      "examples": [
+        {
+          "text": "El cachorro juega con una pelota.",
+          "translation": "Щенок играет с мячиком."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "sacar a pasear al perro",
+      "meaning": "Выгуливать собаку",
+      "examples": [
+        {
+          "text": "Saco a pasear al perro antes de trabajar.",
+          "translation": "Я выгуливаю собаку перед работой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Cómo se llama tu perro?",
+      "meaning": "Как зовут твою собаку?",
+      "examples": [
+        {
+          "text": "¡Qué bonito! ¿Cómo se llama tu perro?",
+          "translation": "Какой красавец! Как зовут твою собаку?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "llevar al perro con correa",
+      "meaning": "Вести собаку на поводке",
+      "examples": [
+        {
+          "text": "Llevo al perro con correa por esta calle.",
+          "translation": "По этой улице я веду собаку на поводке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Cuántos años tiene?",
+      "meaning": "Сколько ей лет (о собаке)?",
+      "examples": [
+        {
+          "text": "Tu perra es muy tranquila. ¿Cuántos años tiene?",
+          "translation": "Твоя собака очень спокойная. Сколько ей лет?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la correa",
+      "meaning": "Поводок",
+      "examples": [
+        {
+          "text": "La correa está junto a la puerta.",
+          "translation": "Поводок у двери."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el collar",
+      "meaning": "Ошейник",
+      "examples": [
+        {
+          "text": "Mi perro lleva un collar azul.",
+          "translation": "На моей собаке синий ошейник."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "soltar al perro",
+      "meaning": "Отпускать собаку с поводка",
+      "examples": [
+        {
+          "text": "No suelto al perro en la calle.",
+          "translation": "Я не отпускаю собаку с поводка на улице."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Es macho o hembra?",
+      "meaning": "Это кобель или сука?",
+      "examples": [
+        {
+          "text": "¿Es macho o hembra? El mío es macho.",
+          "translation": "Это кобель или сука? У меня кобель."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el arnés",
+      "meaning": "Шлейка",
+      "examples": [
+        {
+          "text": "El arnés le queda un poco grande.",
+          "translation": "Шлейка ей немного велика."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el bozal",
+      "meaning": "Намордник",
+      "examples": [
+        {
+          "text": "Tengo el bozal en la mochila.",
+          "translation": "Намордник у меня в рюкзаке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "atar la correa",
+      "meaning": "Привязывать поводок",
+      "examples": [
+        {
+          "text": "Ato la correa al poste un momento.",
+          "translation": "Я ненадолго привязываю поводок к столбику."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Puedo acariciarlo?",
+      "meaning": "Можно погладить собаку?",
+      "examples": [
+        {
+          "text": "Tu perro parece tranquilo. ¿Puedo acariciarlo?",
+          "translation": "Твоя собака выглядит спокойной. Можно её погладить?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "tirar de la correa",
+      "meaning": "Тянуть поводок",
+      "examples": [
+        {
+          "text": "El cachorro tira de la correa cuando ve a otro perro.",
+          "translation": "Щенок тянет поводок, когда видит другую собаку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Tu perro es sociable?",
+      "meaning": "Твоя собака общительная?",
+      "examples": [
+        {
+          "text": "¿Tu perro es sociable? El mío quiere jugar.",
+          "translation": "Твоя собака общительная? Моя хочет поиграть."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la chapa",
+      "meaning": "Адресник",
+      "examples": [
+        {
+          "text": "La chapa lleva mi número de teléfono.",
+          "translation": "На адреснике мой номер телефона."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la pelota",
+      "meaning": "Мячик",
+      "examples": [
+        {
+          "text": "La pelota está debajo del banco.",
+          "translation": "Мячик под скамейкой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el bebedero del parque",
+      "meaning": "Поилка в парке",
+      "examples": [
+        {
+          "text": "El perro bebe en el bebedero del parque.",
+          "translation": "Собака пьёт из поилки в парке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "Es muy tranquilo.",
+      "meaning": "Он очень спокойный (о псе).",
+      "examples": [
+        {
+          "text": "No te preocupes por el perro. Es muy tranquilo.",
+          "translation": "Не волнуйся из-за собаки. Она очень спокойная."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el juguete",
+      "meaning": "Игрушка",
+      "examples": [
+        {
+          "text": "Este es su juguete favorito.",
+          "translation": "Это её любимая игрушка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el premio",
+      "meaning": "Лакомство для поощрения",
+      "examples": [
+        {
+          "text": "Le doy un premio cuando se sienta.",
+          "translation": "Я даю собаке лакомство, когда она садится."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "hacer pis",
+      "meaning": "Писать (мочиться, разг.)",
+      "examples": [
+        {
+          "text": "Mi perro hace pis junto al árbol.",
+          "translation": "Моя собака писает у дерева."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "No le gustan los niños.",
+      "meaning": "Он не любит детей.",
+      "examples": [
+        {
+          "text": "Mejor no te acerques con el niño. No le gustan los niños.",
+          "translation": "Лучше не подходи с ребёнком. Он не любит детей."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "recoger la caca",
+      "meaning": "Убирать собачьи какашки",
+      "examples": [
+        {
+          "text": "Siempre recojo la caca de mi perro.",
+          "translation": "Я всегда убираю за своей собакой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "No le des comida, por favor.",
+      "meaning": "Не давай ему еду, пожалуйста.",
+      "examples": [
+        {
+          "text": "No le des comida, por favor. Ya ha comido.",
+          "translation": "Не давай ему еду, пожалуйста. Он уже поел."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la pata",
+      "meaning": "Лапа",
+      "examples": [
+        {
+          "text": "El perro me da la pata.",
+          "translation": "Собака даёт мне лапу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la cola",
+      "meaning": "Хвост",
+      "examples": [
+        {
+          "text": "El cachorro mueve la cola cuando me ve.",
+          "translation": "Щенок виляет хвостом, когда меня видит."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "darle agua",
+      "meaning": "Давать собаке воду",
+      "examples": [
+        {
+          "text": "Le doy agua al perro después del paseo.",
+          "translation": "Я даю собаке воду после прогулки."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "Por favor, sujeta a tu perro.",
+      "meaning": "Пожалуйста, придержи свою собаку.",
+      "examples": [
+        {
+          "text": "Por favor, sujeta a tu perro. El mío tiene miedo.",
+          "translation": "Пожалуйста, придержи свою собаку. Моя боится."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el pelo",
+      "meaning": "Шерсть",
+      "examples": [
+        {
+          "text": "Tiene el pelo corto y negro.",
+          "translation": "У неё короткая чёрная шерсть."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la sombra",
+      "meaning": "Тень",
+      "examples": [
+        {
+          "text": "Aquí hay sombra para los perros.",
+          "translation": "Здесь собаки могут укрыться в тени."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "llevar bolsas para perros",
+      "meaning": "Брать с собой пакеты для уборки за собакой",
+      "examples": [
+        {
+          "text": "Siempre llevo bolsas para perros en el bolsillo.",
+          "translation": "Я всегда ношу в кармане пакеты для уборки за собакой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Pueden jugar juntos?",
+      "meaning": "Они могут поиграть вместе?",
+      "examples": [
+        {
+          "text": "Mi perro quiere jugar con el tuyo. ¿Pueden jugar juntos?",
+          "translation": "Моя собака хочет поиграть с твоей. Они могут поиграть вместе?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "llamar al perro",
+      "meaning": "Подзывать собаку",
+      "examples": [
+        {
+          "text": "Llamo al perro cuando se aleja.",
+          "translation": "Когда собака отходит далеко, я подзываю её."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¡Ven aquí!",
+      "meaning": "Иди сюда!",
+      "examples": [
+        {
+          "text": "¡Luna, ven aquí! Nos vamos a casa.",
+          "translation": "Луна, иди сюда! Мы идём домой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el césped",
+      "meaning": "Газон",
+      "examples": [
+        {
+          "text": "El perro se tumba en el césped.",
+          "translation": "Собака ложится на газон."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "el charco",
+      "meaning": "Лужа",
+      "examples": [
+        {
+          "text": "Hay un charco junto al árbol.",
+          "translation": "У дерева лужа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "acercarse despacio",
+      "meaning": "Медленно подходить",
+      "examples": [
+        {
+          "text": "Me acerco despacio cuando el dueño me da permiso.",
+          "translation": "Я подхожу медленно, когда хозяин разрешает."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¡Siéntate!",
+      "meaning": "Сидеть!",
+      "examples": [
+        {
+          "text": "¡Siéntate, Leo! Bien, muy bien.",
+          "translation": "Сидеть, Лео! Хорошо, очень хорошо."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la papelera",
+      "meaning": "Урна",
+      "examples": [
+        {
+          "text": "La papelera está a la entrada del parque.",
+          "translation": "Урна у входа в парк."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "ladrar",
+      "meaning": "Лаять",
+      "examples": [
+        {
+          "text": "Mi perro ladra cuando ve un gato.",
+          "translation": "Моя собака лает, когда видит кошку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "asustarse con el ruido",
+      "meaning": "Пугаться шума",
+      "examples": [
+        {
+          "text": "Mi perro se asusta con el ruido de los petardos.",
+          "translation": "Моя собака пугается шума петард."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "Está prohibida la entrada con perros.",
+      "meaning": "Вход с собаками запрещён.",
+      "examples": [
+        {
+          "text": "En el cartel pone: «Está prohibida la entrada con perros».",
+          "translation": "На табличке написано: «Вход с собаками запрещён»."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "llevarse bien con otros perros",
+      "meaning": "Ладить с другими собаками",
+      "examples": [
+        {
+          "text": "Se lleva bien con otros perros si no lo agobian.",
+          "translation": "Он ладит с другими собаками, если они не слишком навязчивы."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Se puede entrar con perro?",
+      "meaning": "Можно войти с собакой?",
+      "examples": [
+        {
+          "text": "Hola. ¿Se puede entrar con perro o tenemos que esperar fuera?",
+          "translation": "Здравствуйте. Можно войти с собакой или нам нужно подождать снаружи?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "morder",
+      "meaning": "Кусать",
+      "examples": [
+        {
+          "text": "El cachorro muerde su juguete.",
+          "translation": "Щенок кусает свою игрушку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "olfatear",
+      "meaning": "Обнюхивать",
+      "examples": [
+        {
+          "text": "El perro olfatea todos los árboles.",
+          "translation": "Собака обнюхивает все деревья."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "la zona canina",
+      "meaning": "Площадка для собак",
+      "examples": [
+        {
+          "text": "La zona canina está al otro lado del parque.",
+          "translation": "Площадка для собак находится на другой стороне парка."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DOG-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "dog_walks"
+      ],
+      "text": "¿Has visto a mi perro?",
+      "meaning": "Ты не видел(а) мою собаку?",
+      "examples": [
+        {
+          "text": "¿Has visto a mi perro? Es pequeño y lleva un collar rojo.",
+          "translation": "Ты не видел(а) мою собаку? Она маленькая, в красном ошейнике."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}
