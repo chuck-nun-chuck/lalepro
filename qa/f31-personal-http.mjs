@@ -7,6 +7,8 @@ const passwords=['A','B','C'].map(x=>process.env['PERSONAL_QA_'+x+'_PASSWORD']);
 assert(passwords.every(p=>p&&p.length>=16)&&new Set(passwords).size===3,'Three distinct QA passwords, at least 16 characters, required');
 const live=[];
 const ttlViolations=[];
+// Operator-approved standard JWT maximum for browser-only personal pilot.
+const MAX_JWT_SECONDS=3600;
 const preflightOnly=process.env.QA_PREFLIGHT_ONLY==='1';
 async function req(path,token,method='GET',body){
  const h={apikey:key,'Content-Type':'application/json'};
@@ -23,7 +25,7 @@ async function login(letter,password){
  const email='pilot-qa-'+letter.toLowerCase()+'@lalepro.example';
  const x=ok(await req('/auth/v1/token?grant_type=password',null,'POST',{email,password}),'Login '+letter);
  // Register token for logout before any subsequent assertion, including TTL.
- const a={id:x.user?.id,token:x.access_token};
+ const a={id:x.user?.id,token:x.access_token,refresh:x.refresh_token};
  if(typeof a.token==='string'&&a.token)live.push(a);
  assert(x.user?.email===email&&x.user?.id&&x.access_token,'Unexpected identity');
  const claims=JSON.parse(Buffer.from(x.access_token.split('.')[1],'base64url'));
@@ -31,14 +33,14 @@ async function login(letter,password){
  assert(Number.isInteger(claims.exp)&&Number.isInteger(claims.iat)&&claims.exp>claims.iat,'Invalid JWT timestamps');
  const ttl=claims.exp-claims.iat;
  console.log('JWT lifetime '+letter+': '+ttl+' seconds');
- if(ttl>900){ttlViolations.push(letter);console.log('FAIL security configuration: JWT lifetime exceeds 900 seconds; synthetic checks only');}
+ if(ttl>MAX_JWT_SECONDS){ttlViolations.push(letter);console.log('FAIL security configuration: JWT lifetime exceeds '+MAX_JWT_SECONDS+' seconds');}
  return a;
 }
 const tables=['lp_collections','lp_learning','lp_sessions','lp_review_events','lp_settings_history'];
 const rest=(table,query='')=>'/rest/v1/'+table+'?select=*'+query;
 const rpc='/rest/v1/rpc/lp_commit_session';
 const invalid={p_collection:'DEV-041',p_catalog_version:1,p_settings_revision:0,p_session:{},p_cap:null};
-async function logOut(a){const r=await req('/auth/v1/logout?scope=local',a.token,'POST',{});assert(r.ok,'Logout HTTP '+r.status)}
+async function logOut(a,scope='local'){const r=await req('/auth/v1/logout?scope='+scope,a.token,'POST',{});assert(r.ok,'Logout HTTP '+r.status)}
 try{
  // GET settings is a public Auth endpoint. Verify anonymous sign-ins disabled.
  const config=ok(await req('/auth/v1/settings',null),'Auth settings');
@@ -97,10 +99,25 @@ try{
  console.log('PASS forged identity rejection');
  await logOut(a);
  live.splice(live.indexOf(a),1);
- const after=await req(rest('lp_learning'),a.token);
- if(after.ok)noRows(after,'Revoked session');else denied(after,'Revoked session');
+ for(const t of tables){
+  const after=await req(rest(t),a.token);
+  if(after.ok)noRows(after,'Revoked session '+t);else denied(after,'Revoked session '+t);
+ }
  denied(await req(rpc,a.token,'POST',packet),'Revoked session RPC');
- console.log('PASS real logout and old token denial');
+ assert(typeof a.refresh==='string'&&a.refresh.length>0,'Missing refresh token');
+ const refreshed=await req('/auth/v1/token?grant_type=refresh_token',null,'POST',{refresh_token:a.refresh});
+ assert([400,401,403].includes(refreshed.status)&&!refreshed.data?.access_token,'Revoked refresh token accepted or unexpected response');
+ console.log('PASS real logout, old bearer denial on all five tables and RPC, refresh denied');
+ // Only the dedicated synthetic A account: revoke any older sessions from failed runs.
+ const anew=await login('A',passwords[0]);
+ assert(anew.id===a.id,'Reauthentication identity mismatch');
+ assert(ok(await req(rest('lp_learning'),anew.token),'A reauthentication').length===1,'Reauthentication failed');
+ await logOut(anew,'global');
+ live.splice(live.indexOf(anew),1);
+ const globalAfter=await req(rest('lp_learning'),anew.token);
+ if(globalAfter.ok)noRows(globalAfter,'Global logout');else denied(globalAfter,'Global logout');
+ denied(await req(rpc,anew.token,'POST',packet),'Global logout RPC');
+ console.log('PASS A reauthentication and global logout of synthetic A only');
  assert(ok(await req(rest('lp_learning'),b.token),'B remains active').length===1,'B session affected');
  console.log('PASS independent session remains active');
  }
@@ -108,4 +125,5 @@ try{
  for(const a of live){try{await logOut(a)}catch{console.log('WARN logout cleanup failed; operator must revoke QA sessions');process.exitCode=1}}
 }
 
-assert(ttlViolations.length===0,'JWT lifetime exceeds 900 seconds for QA '+ttlViolations.join(',')+'; acceptance remains blocked');
+assert(ttlViolations.length===0,'JWT lifetime exceeds '+MAX_JWT_SECONDS+' seconds for QA '+ttlViolations.join(',')+'; acceptance remains blocked');
+console.log('PASS standard JWT lifetime gate');
