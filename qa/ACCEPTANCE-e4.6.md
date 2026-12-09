@@ -1,0 +1,13 @@
+# E4.6 Final Integration & Acceptance — 2026-12-09
+Base: 69a8e56b6f4a37b73500415f17baac390276feb4 (E4.5.1). Synthetic DEV-041 only.
+E4.5 CI run 48314736982: success. E4.4 run 48309624312: Chromium pass, WebKit offline navigation fail; user-reported physical Safari shell reload pass only.
+
+## Gates
+- Combined E4.6 CI: engine, bridge, historical contract, legacy backup, encrypted Backup v2, disaster rehearsal, agent tests and strict Chromium/WebKit smoke. Pending new run. Browser smoke targets existing deployed build 29ee98d0405042db16faff7e, not the integration branch's web assets; cannot establish candidate deployment parity.
+- Authenticated source-v2 browser export: pending. Capture locally, never upload plaintext or keys to GitHub. Verify trusted profile independently, encrypt, restore to new private directory, compare exact source, settings history, receipts, draft/pending/last/archive; verify tamper and wrong key/profile rejection. No live restore or automatic outbox submission.
+- Security: prior synthetic pilot SQL checks passed; shared Pages origin is not isolation. Production origin/project separation, key custody, and installed candidate audit remain pending.
+- Physical iPhone: authenticated draft, airplane-mode restart, reauthentication, queue recovery and receipt parity pending. Do not waive strict WebKit failure implicitly.
+- Account Linking remains NO-GO. No real data migration or master merge.
+- Before a GO: record exact candidate SHA, deployed manifest/build, CI run IDs, browser evidence and recovery evidence; review open gates and explicit operator approval. On any failure retain branch and evidence, no destructive rollback or profile reset.
+
+Decision: NO-GO for production; synthetic integration candidate only. CI consumes dedicated QA revision budget; stop rather than reset or use another profile.
