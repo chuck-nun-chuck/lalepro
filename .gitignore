@@ -20,3 +20,6 @@ restored-source.json
 restored-export.json
 private-backups/
 private-restore/
+
+/dist-personal*/
+/lalepro-personal-f32.zip

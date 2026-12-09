@@ -1,0 +1,39 @@
+name: F3.2 Personal Web Build
+on:
+  push:
+    branches: [v044f-personal-pilot]
+    paths:
+      - 'personal/web/**'
+      - 'personal/build.mjs'
+      - 'qa/f32-personal-build.mjs'
+      - '.github/workflows/f32-personal-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node personal/build.mjs dist-personal
+          for f in dist-personal/*.js; do node --check "$f"; done
+          node qa/f32-personal-build.mjs dist-personal
+          node personal/build.mjs dist-personal-repeat
+          diff -r dist-personal dist-personal-repeat
+          (cd dist-personal && sha256sum --check SHA256SUMS)
+      - name: Package exact static files
+        run: |
+          cd dist-personal
+          zip -X ../lalepro-personal-f32.zip SHA256SUMS _headers app.js core.js engine.js index.html recovery.js release.json style.css sw.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lalepro-personal-f32
+          path: lalepro-personal-f32.zip
+          if-no-files-found: error
+          retention-days: 7
