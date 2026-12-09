@@ -14,7 +14,7 @@ function replace(s,a,b){assert(s.includes(a),"Missing build anchor: "+a);return 
 const files={
  "catalog.js":"const ACCEPTED_CATALOG="+JSON.stringify(JSON.parse(catalog))+";\nconst BASE_SETTINGS="+JSON.stringify(settings)+";\n",
  "engine.js":read("personal/web/engine.js"),
- "core.js":replace(read("personal/web/core.js"),'"DEV-041"','"ES-CAFE-A1"'),
+ "core.js":replace(replace(read("personal/web/core.js"),'"DEV-041"','"ES-CAFE-A1"')," validate(x.cards,x.settings,x.progress);return x;"," assert(x.catalog_version===2&&same(x.cards,ACCEPTED_CATALOG)&&x.progress.note===\"Synthetic learning QA only\",\"QA_ONLY\");validateLearningSettings(x.settings);validate(x.cards,x.settings,x.progress);return x;"),
  "recovery.js":replace(read("personal/web/recovery.js"),"lalepro-personal-f32:","lalepro-learning-v050:"),
  "features.js":read("personal/learning/features.js"),
  "backup.js":read("personal/learning/backup.js"),
