@@ -9,12 +9,12 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const dec=s=>{if(!/^[A-Za-z0-9_-]+$/.test(s)||s.length%4===1)throw Error("INVALID_TOKEN");return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))};
 const json=s=>JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(dec(s)));
 const reply=(body,status=200,extra={})=>Response.json(body,{status,headers:{...headers,...extra}});
-export async function verify(header,clientId,transport=fetch,now=Math.floor(Date.now()/1000)){
+export async function verify(header,clientId,transport=fetch,now=Math.floor(Date.now()/1000),expectedAudience=RESOURCE,allowedSubjects=null){
   try{
     if(!uuid.test(clientId||"")||typeof header!=="string"||header.length>16384||!/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(header))return false;
     const [h,p,s]=header.slice(7).split("."),head=json(h),c=json(p);
     if(!head||!c||!["ES256","RS256"].includes(head.alg)||typeof head.kid!=="string"||!head.kid||head.kid.length>256||head.crit!==undefined||head.jku!==undefined||head.jwk!==undefined||head.x5u!==undefined)return false;
-    if(c.iss!==ISSUER||!(c.aud===RESOURCE||(Array.isArray(c.aud)&&c.aud.length===1&&c.aud[0]===RESOURCE))||c.client_id!==clientId||c.role!=="authenticated"||c.is_anonymous!==false||!uuid.test(c.sub||"")||!uuid.test(c.session_id||"")||!Number.isSafeInteger(c.exp)||c.exp<=now||!Number.isSafeInteger(c.iat)||c.iat>now+30||(c.nbf!==undefined&&(!Number.isSafeInteger(c.nbf)||c.nbf>now)))return false;
+    if(c.iss!==ISSUER||!(c.aud===expectedAudience||(Array.isArray(c.aud)&&c.aud.length===1&&c.aud[0]===expectedAudience))||c.client_id!==clientId||c.role!=="authenticated"||c.is_anonymous!==false||!uuid.test(c.sub||"")||(allowedSubjects!==null&&!allowedSubjects.includes(c.sub))||!uuid.test(c.session_id||"")||!Number.isSafeInteger(c.exp)||c.exp<=now||!Number.isSafeInteger(c.iat)||c.iat>now+30||(c.nbf!==undefined&&(!Number.isSafeInteger(c.nbf)||c.nbf>now)))return false;
     const r=await transport(ISSUER+"/.well-known/jwks.json",{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(10000)});
     if(!r.ok)return false;
     const j=await r.json(),keys=Array.isArray(j.keys)?j.keys.filter(k=>k.kid===head.kid):[];
@@ -26,8 +26,8 @@ export async function verify(header,clientId,transport=fetch,now=Math.floor(Date
     return await crypto.subtle.verify(alg,key,dec(s),new TextEncoder().encode(h+"."+p));
   }catch{return false}
 }
-export function createHandler({clientId="",enabled=false,transport=fetch,clock=()=>Math.floor(Date.now()/1000)}={}){
-  const active=enabled===true&&uuid.test(clientId);
+export function createHandler({clientId="",enabled=false,diagnostic=false,allowedSubjects=[],transport=fetch,clock=()=>Math.floor(Date.now()/1000)}={}){
+  const active=enabled===true&&uuid.test(clientId)&&(!diagnostic||(Array.isArray(allowedSubjects)&&allowedSubjects.length===2&&new Set(allowedSubjects).size===2&&allowedSubjects.every(x=>uuid.test(x))));
   return async req=>{
     const url=new URL(req.url);
     // Edge gateway may present only the function-relative path internally.
@@ -49,7 +49,17 @@ export function createHandler({clientId="",enabled=false,transport=fetch,clock=(
     const a=m.params.arguments??{};
     if(!a||typeof a!=="object"||Array.isArray(a)||Object.keys(a).length)return err(-32602,"Invalid arguments");
     if(!active)return result({isError:true,content:[{type:"text",text:"DEV_OAUTH_DISABLED"}]});
-    if(!await verify(req.headers.get("authorization"),clientId,transport,clock()))return result({isError:true,content:[{type:"text",text:"AUTH_REQUIRED"}],_meta:{"mcp/www_authenticate":[challenge]}});
-    const data={environment:"DEV",verified:true,account_linked:true,live_data:false};return result({structuredContent:data,content:[{type:"text",text:JSON.stringify(data)}]});
+    const header=req.headers.get("authorization");
+    const subjects=diagnostic?allowedSubjects:null;
+    if(!await verify(header,clientId,transport,clock(),RESOURCE,subjects)){
+      // Diagnostic evidence only: a signed default-audience token is NOT authorization.
+      // No profile, token contents, upstream data, owner selection or grants are returned.
+      if(diagnostic&&await verify(header,clientId,transport,clock(),"authenticated",subjects)){
+        const data={environment:"DEV",verified:true,resource_bound:false,account_linked:false,live_data:false,status:"RESOURCE_AUDIENCE_MISMATCH"};
+        return result({structuredContent:data,content:[{type:"text",text:JSON.stringify(data)}]});
+      }
+      return result({isError:true,content:[{type:"text",text:"AUTH_REQUIRED"}],_meta:{"mcp/www_authenticate":[challenge]}});
+    }
+    const data={environment:"DEV",verified:true,resource_bound:true,account_linked:true,live_data:false};return result({structuredContent:data,content:[{type:"text",text:JSON.stringify(data)}]});
   };
 }
