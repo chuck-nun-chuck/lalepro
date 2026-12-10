@@ -20,6 +20,6 @@ jobs:
           import assert from 'node:assert/strict';
           const url='https://mbciqpgsyxgamdxxlwtw.supabase.co/functions/v1/lalepro-al2-auth';
           const meta=await fetch(url+'/.well-known/oauth-protected-resource');assert.equal(meta.status,200);assert.equal((await meta.json()).resource,url);
-          const status=await fetch(url);assert.equal(status.status,200);const s=await status.json();assert.equal(s.configured,false);assert.equal(s.live_data,false);
-          const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_oauth_probe',arguments:{}}})});assert.equal(r.status,200);assert.equal((await r.json()).result.content[0].text,'DEV_OAUTH_DISABLED');
+          const status=await fetch(url);assert.equal(status.status,200);const s=await status.json();assert.equal(typeof s.configured,"boolean");assert.equal(s.live_data,false);
+          const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_oauth_probe',arguments:{}}})});assert.equal(r.status,200);const j=(await r.json()).result;assert.equal(j.isError,true);assert.equal(j.content[0].text,s.configured?'AUTH_REQUIRED':'DEV_OAUTH_DISABLED');assert.equal(j.structuredContent,undefined);
           JS
