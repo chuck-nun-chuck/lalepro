@@ -14,3 +14,6 @@ button.secondary{background:transparent;color:inherit}
 #teacherPanel[hidden]{display:none}
 
 .teacher-lines{white-space:pre-wrap;overflow-wrap:anywhere}
+
+#practicePanel textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;resize:vertical;border-radius:8px}
+#practicePanel[hidden],#practiceTurn[hidden],#practiceNext[hidden]{display:none}

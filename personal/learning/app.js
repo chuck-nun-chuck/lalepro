@@ -7,6 +7,7 @@ const API="https://dlnvoxuvsrhbpygixhsa.supabase.co", KEY="sb_publishable_OVfXi2
 const $=id=>document.getElementById(id);
 let db,auth=null,rec=null,busy=false,revealed=false,settingsShown=null;
 let shellStatus="офлайн-оболочка не подтверждена",shellCheck=0;
+let practiceState=null,practiceOwner=null;
 function log(line){$("report").textContent+=line+"\n";}
 function report(line){$("report").textContent=line+"\n";}
 function openDB(){return recoveryOpenDb(indexedDB,DB,STORE)}
@@ -74,9 +75,10 @@ function checkOfflineShell(){
 function render(){
  $("network").textContent=(online()?"Online":"Offline")+" · "+shellStatus;
  $("login").hidden=!!auth;$("workspace").hidden=!auth||!rec;$("loginButton").disabled=busy||!db;
- if(!auth||!rec){clearTeacher();return;}
+ if(!auth||!rec){clearTeacher();clearPractice();return;}
  renderLearning();
  renderTeacher();
+ renderPractice();
  const d=rec.draft,p=rec.pending; $("state").textContent="Облачная ревизия (последняя подтверждённая): "+rec.snapshot.revision+" · карточек "+rec.snapshot.cards.cards.length;
  $("detail").textContent=(d?"Черновик: "+ratingCount(d.events.length):p?"Очередь: 1 занятие · локальная ревизия "+p.candidate.revision:"Нет незавершённых занятий")+" · архив "+(rec.archive?.length||0);
  $("idle").hidden=!!d; $("start").disabled=busy||!!p;$("refresh").disabled=busy||!online()||!!d||!!p;$("sync").disabled=busy||!online()||!p||!!p.conflict;$("logout").disabled=busy;$("reloadLocal").disabled=busy;
@@ -208,3 +210,67 @@ function renderTeacher(){
   $("teacherPanel").hidden=false;
  }catch(_){$("teacherSummary").textContent="Отчёт недоступен: не удалось подтвердить историю или дату."; $("teacherPanel").hidden=false}
 }
+
+function practiceAllowed(){return !!(auth&&rec&&!busy&&!rec.draft&&!rec.pending)}
+function clearPractice(){
+ practiceState=null;practiceOwner=null;
+ $("practicePanel").hidden=true;$("practiceTurn").hidden=true;
+ $("practiceSelect").replaceChildren();$("practiceAnswer").value="";$("practiceChat").value="";
+ $("practiceFeedback").textContent="";$("practicePrompt").textContent="";$("practiceTask").textContent="";$("practiceCounter").textContent="";
+}
+function renderPractice(){
+ if(!practiceAllowed()){clearPractice();return}
+ if(practiceOwner!==auth.uid||!$("practiceSelect").options.length){
+  clearPractice();practiceOwner=auth.uid;
+  for(const s of PRACTICE_SCENARIOS){
+   const opt=document.createElement("option");opt.value=s.id;opt.textContent=s.level+" · "+s.title;$("practiceSelect").append(opt);
+  }
+  const settings=rec.snapshot.settings,preferred=PRACTICE_SCENARIOS.find(s=>s.level===settings.level&&settings.topic_ids.includes(s.topic));
+  if(preferred)$("practiceSelect").value=preferred.id;
+ }
+ $("practicePanel").hidden=false;
+}
+function showPracticeTurn(){
+ const s=practiceScenario(practiceState.id),t=s.turns[practiceState.step];
+ $("practiceAnswer").value="";$("practiceFeedback").textContent="";
+ $("practiceAnswer").disabled=false;$("practiceCheck").disabled=false;$("practiceNext").hidden=true;
+ $("practiceCounter").textContent=(practiceState.step+1)+" / "+s.turns.length;
+ $("practicePrompt").textContent=t.prompt;$("practiceTask").textContent=t.task;
+ $("practiceListen").disabled=!globalThis.speechSynthesis||!globalThis.SpeechSynthesisUtterance;
+ $("practiceTurn").hidden=false;
+}
+$("practiceSelect").onchange=()=>{
+ if(!practiceAllowed())return;stopSpeech();practiceState=null;$("practiceTurn").hidden=true;
+ $("practiceAnswer").value="";$("practiceFeedback").textContent="";$("practiceChat").value="";
+};
+$("practiceStart").onclick=()=>{
+ if(!practiceAllowed())return;stopSpeech();
+ practiceState={id:practiceScenario($("practiceSelect").value).id,step:0,checked:false};
+ $("practiceChat").value="";showPracticeTurn();
+};
+$("practiceListen").onclick=()=>{
+ if(!practiceAllowed()||!practiceState)return;
+ try{learningSpeak(practiceScenario(practiceState.id).turns[practiceState.step].prompt)}catch(_){$("practiceFeedback").textContent="Озвучивание недоступно."}
+};
+$("practiceCheck").onclick=()=>{
+ if(!practiceAllowed()||!practiceState||practiceState.checked)return;
+ try{
+  const result=practiceCheck(practiceState.id,practiceState.step,$("practiceAnswer").value);
+  $("practiceFeedback").textContent=(result.match?"Совпадает с одним из образцов.":"Не совпадает с образцами; ваш вариант может быть правильным. Сравните самостоятельно.")+"\nВарианты: "+result.examples.join(" / ")+"\n"+result.tip;
+  practiceState.checked=true;$("practiceAnswer").disabled=true;$("practiceCheck").disabled=true;$("practiceNext").hidden=false;
+ }catch(_){$("practiceFeedback").textContent="Введите непустой ответ до 500 символов."}
+};
+$("practiceNext").onclick=()=>{
+ if(!practiceAllowed()||!practiceState?.checked)return;stopSpeech();
+ const s=practiceScenario(practiceState.id);
+ if(practiceState.step+1>=s.turns.length){
+  practiceState=null;$("practiceAnswer").value="";$("practicePrompt").textContent="";$("practiceTask").textContent="";
+  $("practiceCounter").textContent="";$("practiceFeedback").textContent="Диалог завершён. Оценки в учебную историю не записаны.";
+  $("practiceListen").disabled=true;$("practiceNext").hidden=true;return;
+ }
+ practiceState.step++;practiceState.checked=false;showPracticeTurn();
+};
+$("practicePrepareChat").onclick=()=>{
+ if(!practiceAllowed())return;
+ $("practiceChat").value=practiceChatPrompt($("practiceSelect").value);
+};

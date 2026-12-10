@@ -117,3 +117,418 @@ function teacherAdaptive(cards,s,p,day){
   decision:decision.code,current_percent:s.new_cards_percent,suggested_percent:decision.percent,
   weaker_direction:weaker,weak_topics:topics,current:counts(now),preview:counts(next)};
 }
+
+/* v0.6.4: authored practice, not LLM grading. No storage or network. */
+const PRACTICE_SCENARIOS=[
+  {
+    "id": "cafe",
+    "topic": "cafe_restaurant",
+    "level": "A1",
+    "title": "Заказ в кафе",
+    "learner": "клиент",
+    "partner": "официант",
+    "turns": [
+      {
+        "prompt": "Buenos días, ¿qué le pongo?",
+        "task": "Закажите кофе с молоком.",
+        "examples": [
+          "Un café con leche, por favor.",
+          "Quiero un café con leche, por favor."
+        ],
+        "tip": "por favor — вежливая просьба; un café — мужской род."
+      },
+      {
+        "prompt": "¿Algo más?",
+        "task": "Скажите, что больше ничего не нужно, и поблагодарите.",
+        "examples": [
+          "Nada más, gracias.",
+          "No, gracias."
+        ],
+        "tip": "Nada más — больше ничего."
+      }
+    ]
+  },
+  {
+    "id": "car",
+    "topic": "car_service",
+    "level": "A1",
+    "title": "В автосервисе",
+    "learner": "водитель",
+    "partner": "механик",
+    "turns": [
+      {
+        "prompt": "Buenos días, ¿en qué puedo ayudarle?",
+        "task": "Скажите, что у машины проблема.",
+        "examples": [
+          "Mi coche tiene un problema.",
+          "Tengo un problema con el coche."
+        ],
+        "tip": "tener un problema con — иметь проблему с."
+      },
+      {
+        "prompt": "¿Cuándo quiere traer el coche?",
+        "task": "Спросите, можно ли завтра.",
+        "examples": [
+          "¿Puedo traerlo mañana?",
+          "¿Puede ser mañana?"
+        ],
+        "tip": "traerlo — привезти его (автомобиль)."
+      }
+    ]
+  },
+  {
+    "id": "transport",
+    "topic": "city_transport",
+    "level": "A1",
+    "title": "На автобусной остановке",
+    "learner": "пассажир",
+    "partner": "местный житель",
+    "turns": [
+      {
+        "prompt": "Hola, ¿necesita ayuda?",
+        "task": "Спросите, где автобусная остановка.",
+        "examples": [
+          "¿Dónde está la parada de autobús?",
+          "¿Dónde está la parada del autobús?"
+        ],
+        "tip": "Dónde está — где находится."
+      },
+      {
+        "prompt": "Está al final de la calle.",
+        "task": "Спросите, далеко ли это.",
+        "examples": [
+          "¿Está lejos?",
+          "¿Está muy lejos?"
+        ],
+        "tip": "lejos — далеко."
+      }
+    ]
+  },
+  {
+    "id": "routine",
+    "topic": "daily_routine",
+    "level": "A1",
+    "title": "Распорядок дня",
+    "learner": "собеседник",
+    "partner": "знакомый",
+    "turns": [
+      {
+        "prompt": "¿A qué hora te levantas?",
+        "task": "Скажите, что встаёте в семь.",
+        "examples": [
+          "Me levanto a las siete.",
+          "Me levanto a las siete de la mañana."
+        ],
+        "tip": "levantarse — возвратный глагол; a las siete."
+      },
+      {
+        "prompt": "¿Qué haces después?",
+        "task": "Скажите, что завтракаете.",
+        "examples": [
+          "Desayuno.",
+          "Después desayuno."
+        ],
+        "tip": "desayunar — завтракать."
+      }
+    ]
+  },
+  {
+    "id": "documents",
+    "topic": "documents_public_offices",
+    "level": "A1",
+    "title": "В учреждении",
+    "learner": "посетитель",
+    "partner": "сотрудник",
+    "turns": [
+      {
+        "prompt": "Buenos días, ¿tiene cita?",
+        "task": "Скажите, что у вас назначена встреча.",
+        "examples": [
+          "Sí, tengo cita.",
+          "Sí, tengo una cita."
+        ],
+        "tip": "tener cita — иметь запись на приём."
+      },
+      {
+        "prompt": "¿Me puede enseñar su pasaporte?",
+        "task": "Скажите: вот мой паспорт.",
+        "examples": [
+          "Aquí tiene mi pasaporte.",
+          "Aquí está mi pasaporte."
+        ],
+        "tip": "Aquí tiene — вежливое «вот, пожалуйста»."
+      }
+    ]
+  },
+  {
+    "id": "dog",
+    "topic": "dog_walks",
+    "level": "A1",
+    "title": "Прогулка с собакой",
+    "learner": "владелец собаки",
+    "partner": "прохожий",
+    "turns": [
+      {
+        "prompt": "¡Qué perro tan bonito! ¿Cómo se llama?",
+        "task": "Скажите, что собаку зовут Луна (условное имя).",
+        "examples": [
+          "Se llama Luna.",
+          "Mi perro se llama Luna."
+        ],
+        "tip": "llamarse — называться."
+      },
+      {
+        "prompt": "¿Es tranquilo?",
+        "task": "Скажите, что он очень спокойный.",
+        "examples": [
+          "Sí, es muy tranquilo.",
+          "Es muy tranquilo."
+        ],
+        "tip": "ser + прилагательное — описание характера."
+      }
+    ]
+  },
+  {
+    "id": "housing",
+    "topic": "housing_rental",
+    "level": "A1",
+    "title": "Просмотр квартиры",
+    "learner": "арендатор",
+    "partner": "агент",
+    "turns": [
+      {
+        "prompt": "¿Qué tipo de piso busca?",
+        "task": "Скажите, что ищете квартиру с двумя спальнями.",
+        "examples": [
+          "Busco un piso con dos dormitorios.",
+          "Estoy buscando un piso con dos dormitorios."
+        ],
+        "tip": "buscar — искать; dormitorio — спальня."
+      },
+      {
+        "prompt": "Este piso tiene dos dormitorios.",
+        "task": "Спросите, сколько стоит аренда.",
+        "examples": [
+          "¿Cuánto cuesta el alquiler?",
+          "¿Cuánto es el alquiler?"
+        ],
+        "tip": "alquiler — аренда, арендная плата."
+      }
+    ]
+  },
+  {
+    "id": "intro",
+    "topic": "introductions_socializing",
+    "level": "A1",
+    "title": "Знакомство",
+    "learner": "новый знакомый",
+    "partner": "собеседник",
+    "turns": [
+      {
+        "prompt": "Hola, me llamo Ana. ¿Y tú?",
+        "task": "Представьтесь условным именем Алекс.",
+        "examples": [
+          "Me llamo Álex.",
+          "Soy Álex."
+        ],
+        "tip": "Me llamo / Soy — два способа представиться."
+      },
+      {
+        "prompt": "Encantada. ¿De dónde eres?",
+        "task": "Скажите, что вы из России (учебный пример).",
+        "examples": [
+          "Soy de Rusia.",
+          "Vengo de Rusia."
+        ],
+        "tip": "ser de — быть родом из."
+      }
+    ]
+  },
+  {
+    "id": "pharmacy",
+    "topic": "pharmacy_health",
+    "level": "A1",
+    "title": "В аптеке",
+    "learner": "посетитель",
+    "partner": "фармацевт",
+    "turns": [
+      {
+        "prompt": "Buenos días, ¿qué necesita?",
+        "task": "Скажите, что у вас болит горло.",
+        "examples": [
+          "Me duele la garganta.",
+          "Tengo dolor de garganta."
+        ],
+        "tip": "me duele + существительное в единственном числе."
+      },
+      {
+        "prompt": "¿Desde cuándo?",
+        "task": "Скажите, что со вчерашнего дня.",
+        "examples": [
+          "Desde ayer.",
+          "Me duele desde ayer."
+        ],
+        "tip": "desde — с какого момента."
+      }
+    ]
+  },
+  {
+    "id": "phone",
+    "topic": "phone_utilities",
+    "level": "A1",
+    "title": "В салоне связи",
+    "learner": "клиент",
+    "partner": "сотрудник",
+    "turns": [
+      {
+        "prompt": "Hola, ¿qué necesita?",
+        "task": "Скажите, что вам нужна SIM-карта.",
+        "examples": [
+          "Necesito una tarjeta SIM.",
+          "Quiero una tarjeta SIM."
+        ],
+        "tip": "necesitar — нуждаться в."
+      },
+      {
+        "prompt": "¿La quiere con datos móviles?",
+        "task": "Скажите, что нужны мобильные данные.",
+        "examples": [
+          "Sí, necesito datos móviles.",
+          "Sí, con datos móviles."
+        ],
+        "tip": "datos móviles — мобильный интернет."
+      }
+    ]
+  },
+  {
+    "id": "shopping",
+    "topic": "shopping",
+    "level": "A1",
+    "title": "В магазине",
+    "learner": "покупатель",
+    "partner": "продавец",
+    "turns": [
+      {
+        "prompt": "Hola, ¿puedo ayudarle?",
+        "task": "Спросите, сколько это стоит.",
+        "examples": [
+          "¿Cuánto cuesta esto?",
+          "¿Cuánto vale esto?"
+        ],
+        "tip": "cuánto cuesta / vale — сколько стоит."
+      },
+      {
+        "prompt": "Son veinte euros.",
+        "task": "Спросите, можно ли оплатить картой.",
+        "examples": [
+          "¿Puedo pagar con tarjeta?",
+          "¿Se puede pagar con tarjeta?"
+        ],
+        "tip": "pagar con tarjeta — платить картой."
+      }
+    ]
+  },
+  {
+    "id": "work",
+    "topic": "work_communication",
+    "level": "A1",
+    "title": "На работе",
+    "learner": "сотрудник",
+    "partner": "коллега",
+    "turns": [
+      {
+        "prompt": "¿Tienes un momento?",
+        "task": "Скажите, что сейчас не можете.",
+        "examples": [
+          "Ahora no puedo.",
+          "No puedo ahora."
+        ],
+        "tip": "poder + инфинитив — мочь что-то сделать."
+      },
+      {
+        "prompt": "¿Hablamos después?",
+        "task": "Предложите поговорить завтра.",
+        "examples": [
+          "¿Hablamos mañana?",
+          "Podemos hablar mañana."
+        ],
+        "tip": "hablar mañana — поговорить завтра."
+      }
+    ]
+  },
+  {
+    "id": "housing2",
+    "topic": "housing_rental",
+    "level": "A2",
+    "title": "Условия аренды",
+    "learner": "арендатор",
+    "partner": "агент",
+    "turns": [
+      {
+        "prompt": "El alquiler son mil euros al mes.",
+        "task": "Спросите, включены ли коммунальные расходы.",
+        "examples": [
+          "¿Están incluidos los gastos?",
+          "¿Los gastos están incluidos?"
+        ],
+        "tip": "estar incluido — быть включённым; согласование множественного числа."
+      },
+      {
+        "prompt": "No, se pagan aparte.",
+        "task": "Спросите, когда можно подписать договор.",
+        "examples": [
+          "¿Cuándo podemos firmar el contrato?",
+          "¿Cuándo se puede firmar el contrato?"
+        ],
+        "tip": "firmar el contrato — подписать договор."
+      }
+    ]
+  },
+  {
+    "id": "work2",
+    "topic": "work_communication",
+    "level": "A2",
+    "title": "Перенос встречи",
+    "learner": "сотрудник",
+    "partner": "коллега",
+    "turns": [
+      {
+        "prompt": "Tenemos una reunión a las diez.",
+        "task": "Вежливо попросите перенести её на завтра.",
+        "examples": [
+          "¿Podemos dejar la reunión para mañana?",
+          "¿Podemos pasar la reunión a mañana?"
+        ],
+        "tip": "dejar algo para mañana — отложить на завтра."
+      },
+      {
+        "prompt": "Vale, ¿a qué hora te viene bien?",
+        "task": "Скажите, что вам удобно в одиннадцать.",
+        "examples": [
+          "Me viene bien a las once.",
+          "A las once me viene bien."
+        ],
+        "tip": "venirle bien a alguien — быть удобным."
+      }
+    ]
+  }
+];
+
+function practiceScenario(id){
+ const s=PRACTICE_SCENARIOS.find(x=>x.id===id);assert(s,"Неизвестный сценарий");return s;
+}
+function practiceNormalize(text){
+ return text.normalize("NFC").toLocaleLowerCase("es-ES").replace(/[¿?¡!.,;:]/g," ").replace(/\s+/gu," ").trim();
+}
+function practiceCheck(id,step,answer){
+ const s=practiceScenario(id);
+ assert(contractInt(step,0,s.turns.length-1)&&typeof answer==="string"&&answer.length<=500&&answer.trim().length>0,"Введите ответ до 500 символов");
+ const t=s.turns[step],normalized=practiceNormalize(answer);
+ assert(normalized.length>0,"Введите слова ответа");
+ return {match:t.examples.some(x=>practiceNormalize(x)===normalized),examples:t.examples.slice(),tip:t.tip};
+}
+function practiceChatPrompt(id){
+ const s=practiceScenario(id);
+ // Only public, authored scenario metadata. Never include typed answers, account, settings or history.
+ return "Проведи со мной ролевой диалог на испанском (Испания), уровень "+s.level+". Ситуация: "+s.title+". Моя роль: "+s.learner+". Твоя роль: "+s.partner+". Задавай по одной реплике на испанском, жди моего ответа, не подсказывай заранее. После ответа кратко исправь существенные ошибки по-русски, предложи естественный вариант и продолжай. Не считай допустимые варианты ошибками. После 5 реплик подведи итог и предложи 3 полезных выражения. Не записывай результаты в LaLePro.";
+}

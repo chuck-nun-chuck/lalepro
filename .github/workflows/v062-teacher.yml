@@ -1,4 +1,4 @@
-name: v0.6.3 adaptive teacher
+name: v0.6.4 practice teacher
 on:
   push:
     branches: [v060-ai-teacher]
@@ -6,6 +6,7 @@ on:
       - personal/learning/**
       - qa/v062-*
       - qa/v063-*
+      - qa/v064-*
       - qa/v050-browser.mjs
       - .github/workflows/v062-teacher.yml
   workflow_dispatch:
@@ -35,6 +36,8 @@ jobs:
           node qa/v062-teacher.mjs dist-teacher-qa
           node qa/v063-adaptive.mjs dist-teacher
           node qa/v063-adaptive.mjs dist-teacher-qa
+          node qa/v064-practice.mjs dist-teacher
+          node qa/v064-practice.mjs dist-teacher-qa
       - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
       - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
       - run: |
@@ -46,10 +49,10 @@ jobs:
           node qa/v050-browser.mjs dist-teacher-qa "$work/qa"
           python qa/v050-restore-test.py "$work/qa"
       - name: Package exact candidate (not deployed)
-        run: (cd dist-teacher && zip -X ../lalepro-v063-personal.zip *)
+        run: (cd dist-teacher && zip -X ../lalepro-v064-personal.zip *)
       - uses: actions/upload-artifact@v4
         with:
-          name: lalepro-v063-personal
-          path: lalepro-v063-personal.zip
+          name: lalepro-v064-personal
+          path: lalepro-v064-personal.zip
           retention-days: 7
           if-no-files-found: error

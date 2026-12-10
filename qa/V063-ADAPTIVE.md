@@ -4,3 +4,6 @@ Preview uses existing scheduler and only substitutes proposed new-card percentag
 
 ## CI correction
 Run 48498326139 passed Python, reproducible builds, checksums and v0.6.2 analytics. Adaptive direction fixture failed because the existing scheduler correctly capped new cards to 10% (two attempts) after low performance, below the five-observation directional comparison threshold. Explicitly disable adaptive loading only for that synthetic reverse session and require exactly five events. Production thresholds unchanged; browser tests were skipped and require rerun.
+
+## Candidate CI closure
+Run 48498479681, exact source 4cd0647d5378962efd78dd078c8ea428e3286916 SUCCESS. Supersedes failed run 48498326139. Synthetic candidate only; no physical deployment. v0.6.4 builds on this exact source.

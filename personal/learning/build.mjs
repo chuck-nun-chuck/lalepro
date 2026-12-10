@@ -6,7 +6,7 @@ const out=process.argv[2]||"dist-learning";
 assert(!existsSync(out),"New output directory required");
 assert(process.argv.length<=4&&(!process.argv[3]||process.argv[3]==="--personal"),"Unknown build mode");
 const personal=process.argv[3]==="--personal";
-const origin="https://lalepro-personal.pages.dev",version=personal?"0.6.3":"0.6.3-qa1";
+const origin="https://lalepro-personal.pages.dev",version=personal?"0.6.4":"0.6.4-qa1";
 const sha=x=>createHash("sha256").update(x).digest("hex");
 const read=p=>readFileSync(p,"utf8");
 const catalog=read("content/accepted/f4-v2/catalog_candidate_v2.json");
