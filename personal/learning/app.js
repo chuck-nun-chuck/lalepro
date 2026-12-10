@@ -180,7 +180,7 @@ $("archive").onclick=()=>guarded(async()=>{if(!rec.pending?.conflict||!confirm("
 
 function clearTeacher(){
  $("teacherPanel").hidden=true;
- for(const id of ["teacherSummary","teacherAdvice","teacherNext","teacherDifficult"])$(id).replaceChildren();
+ for(const id of ["teacherSummary","teacherAdvice","teacherNext","teacherDifficult","teacherAdaptive","teacherFocus"])$(id).replaceChildren();
 }
 function renderTeacher(){
  clearTeacher();
@@ -194,6 +194,10 @@ function renderTeacher(){
    "\nПервые попытки: "+fmt(q.recent_first_pass)+"\nES → RU: "+fmt(q.directions["es-ru"])+"\nRU → ES: "+fmt(q.directions["ru-es"])+
    "\nВспоминание в другой день: "+fmt(q.later_day_recall)+"\nПосле трудности в предыдущий день: "+fmt(q.later_day_after_difficulty);
   $("teacherAdvice").textContent={insufficient_sample:"Мало данных: пока сохраняйте привычную нагрузку.",prioritize_review:"Рекомендация: уделите больше внимания повторению. Настройки не изменены.",continue_current_load:"Рекомендация: продолжайте текущую нагрузку. Настройки не изменены."}[q.advice];
+  const a=teacherAdaptive(cards,settings,progress,q.as_of);
+  const reason={disabled:"Адаптивная нагрузка выключена.",insufficient:"Недостаточно данных в выбранном уровне, темах и направлении (нужно 10 наблюдений, 3 дня и 5 карточек).",reduce:"Сократите долю новой лексики.",review:"Уделите больше внимания повторению.",increase:"Можно осторожно увеличить долю новой лексики.",maintain:"Сохраните текущую нагрузку.",maintain_available:"Сохраняйте доступное занятие: предложенное ограничение оставило бы пустой план."}[a.decision];
+  $("teacherAdaptive").textContent=reason+"\nВыбранная программа: "+a.metric.sample+" первых ответов за "+a.days+" дн., "+a.unique+" разных карточек; вспоминание в другой день: "+fmt(a.recall)+".\nНовые карточки: "+a.current_percent+"% → "+a.suggested_percent+"% (рекомендация). План: "+a.current.first_pass+" → "+a.preview.first_pass+" первых попыток, новых "+a.current.new_count+" → "+a.preview.new_count+". Настройки не изменены; при желании сохраните их вручную.";
+  $("teacherFocus").textContent=a.decision==="disabled"?"":(a.weaker_direction?"Слабее направление: "+a.weaker_direction+". ":"")+(a.weak_topics.length?"Темы для внимания: "+a.weak_topics.map(t=>t.title+" ("+fmt(t)+")").join(", ")+".":"");
   const n=q.next_lesson;
   $("teacherNext").textContent="По текущим настройкам: "+n.first_pass_count+" первых попыток, из них новых "+n.new_count+"; максимум "+n.attempt_cap+" попыток. К повторению (направления): "+n.due_directions+".";
   for(const x of q.difficult){

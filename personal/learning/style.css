@@ -12,3 +12,5 @@ button.secondary{background:transparent;color:inherit}
 #teacherSummary{white-space:pre-wrap}
 #teacherDifficult{overflow-wrap:anywhere;padding-inline-start:24px}
 #teacherPanel[hidden]{display:none}
+
+.teacher-lines{white-space:pre-wrap;overflow-wrap:anywhere}

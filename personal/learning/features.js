@@ -70,3 +70,50 @@ function teacherAnalytics(cards,s,p,day){
   difficult:difficult.slice(0,10),advice:weak.sample<10?"insufficient_sample":weak.known_percent<70?"prioritize_review":"continue_current_load",
   next_lesson:{attempt_cap:next.attempt_cap,new_count:next.new_count,due_directions:next.due_count,first_pass_count:next.first_pass.length}};
 }
+
+/* v0.6.3: conservative, scoped, advisory only. Thresholds are policy, not validated proficiency measures. */
+function adaptiveDecision(m,recall,days,unique,pct,due,enabled){
+ if(!enabled)return {code:"disabled",percent:pct};
+ if(m.sample<10||days<3||unique<5)return {code:"insufficient",percent:pct};
+ const below=(x,threshold)=>x.known*100<x.sample*threshold;
+ if(below(m,50))return {code:"reduce",percent:Math.min(pct,10)};
+ if(below(m,70)||recall.sample>=5&&below(recall,70))return {code:"review",percent:Math.min(pct,20)};
+ if(m.known*100>m.sample*85&&recall.sample>=5&&!below(recall,80)&&due===0&&pct<40)
+  return {code:"increase",percent:Math.min(40,pct+5)};
+ return {code:"maintain",percent:pct};
+}
+function teacherAdaptive(cards,s,p,day){
+ validate(cards,s,p);contractDay(day);
+ assert(p.sessions.every(x=>x.date<=day),"Дата отчёта раньше истории");
+ const start=addDays(day,-6),dirs=s.direction==="forward"?["es-ru"]:s.direction==="reverse"?["ru-es"]:["es-ru","ru-es"];
+ const eligible=new Map(cards.cards.filter(c=>c.language===s.language&&c.level===s.level&&c.topics.some(t=>s.topic_ids.includes(t))).map(c=>[c.id,c]));
+ const daily=new Set(),prior=new Map(),recent=[],delayed=[];
+ for(const e of p.review_log){
+  if(e.pass!==1||!eligible.has(e.card_id)||!dirs.includes(e.direction))continue;
+  const k=e.card_id+":"+e.direction,dk=k+":"+e.date;
+  if(daily.has(dk))continue;daily.add(dk);
+  if(e.date>=start&&e.date<=day){recent.push(e);if(prior.has(k)&&prior.get(k)<e.date)delayed.push(e)}
+  prior.set(k,e.date);
+ }
+ const metric=teacherMetric(recent),recall=teacherMetric(delayed),days=new Set(recent.map(e=>e.date)).size,unique=new Set(recent.map(e=>e.card_id)).size;
+ const now=plan(cards,s,p,day,"adaptive-current");
+ let decision=adaptiveDecision(metric,recall,days,unique,s.new_cards_percent,now.due_count,s.adaptive_load);
+ let next=plan(cards,{...s,new_cards_percent:decision.percent},p,day,"adaptive-preview");
+ // Do not suggest a setting that makes a currently available lesson empty.
+ if(!next.first_pass.length&&now.first_pass.length){decision={code:"maintain_available",percent:s.new_cards_percent};next=now}
+ const directionStats=Object.fromEntries(dirs.map(d=>[d,teacherMetric(recent.filter(e=>e.direction===d))]));
+ let weaker=null;
+ if(dirs.length===2){
+  const a=directionStats["es-ru"],b=directionStats["ru-es"];
+  if(a.sample>=5&&b.sample>=5&&Math.abs(a.known/a.sample-b.known/b.sample)>=0.20-1e-12)weaker=a.known/a.sample<b.known/b.sample?"es-ru":"ru-es";
+ }
+ const topics=s.topic_ids.map(id=>{
+  const ev=recent.filter(e=>eligible.get(e.card_id).topics.includes(id));
+  return {id,title:cards.topics.find(t=>t.id===id).title,...teacherMetric(ev),unique:new Set(ev.map(e=>e.card_id)).size};
+ }).filter(x=>x.sample>=5&&x.unique>=3&&x.known*100<x.sample*70)
+   .sort((a,b)=>a.known/a.sample-b.known/b.sample||b.sample-a.sample||(a.id<b.id?-1:a.id>b.id?1:0)).slice(0,3);
+ const counts=x=>({first_pass:x.first_pass.length,new_count:x.new_count,due_directions:x.due_count,attempt_cap:x.attempt_cap});
+ return {window_start:start,as_of:day,source_revision:p.revision,settings_revision:s.revision,metric,recall,days,unique,
+  decision:decision.code,current_percent:s.new_cards_percent,suggested_percent:decision.percent,
+  weaker_direction:weaker,weak_topics:topics,current:counts(now),preview:counts(next)};
+}

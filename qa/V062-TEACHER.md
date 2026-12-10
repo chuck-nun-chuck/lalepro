@@ -3,3 +3,6 @@ Local deterministic analytics on the last confirmed browser snapshot, not verifi
 
 ## CI correction
 Run 48497136493 failed before browser tests: the VM engine's global assert function shadowed Node's strict assert, so assert.equal was unavailable. Python regression, reproducible personal build and all 12 asset checksum checks passed. Use nodeAssert explicitly in test context and run static checks before installing browsers. No skipped test is a pass. Full candidate rerun required; no deployment.
+
+## Candidate CI closure
+Run 48497787226, source beeaa9d8a33289f1db59e198d6d67bbce6366e68, job 148984263224 SUCCESS including Python regression, personal/QA build, JavaScript analytics, Chromium and WebKit mocked personal/QA scenarios, isolated JSON restore and artifact upload. No physical iPhone test or live deployment. v0.6.3 builds on this exact source; old candidate remains pinned to this run.
