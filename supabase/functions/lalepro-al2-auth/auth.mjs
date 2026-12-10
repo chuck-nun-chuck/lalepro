@@ -55,11 +55,11 @@ export function createHandler({clientId="",enabled=false,diagnostic=false,allowe
       // Diagnostic evidence only: a signed default-audience token is NOT authorization.
       // No profile, token contents, upstream data, owner selection or grants are returned.
       if(diagnostic&&await verify(header,clientId,transport,clock(),"authenticated",subjects)){
-        const data={environment:"DEV",verified:true,resource_bound:false,account_linked:false,live_data:false,status:"RESOURCE_AUDIENCE_MISMATCH"};
+        const data={environment:"DEV",verified:true,audience_matches:false,resource_bound:false,account_linked:false,live_data:false,status:"RESOURCE_AUDIENCE_MISMATCH"};
         return result({structuredContent:data,content:[{type:"text",text:JSON.stringify(data)}]});
       }
       return result({isError:true,content:[{type:"text",text:"AUTH_REQUIRED"}],_meta:{"mcp/www_authenticate":[challenge]}});
     }
-    const data={environment:"DEV",verified:true,resource_bound:true,account_linked:true,live_data:false};return result({structuredContent:data,content:[{type:"text",text:JSON.stringify(data)}]});
+    const data={environment:"DEV",verified:true,audience_matches:true,resource_bound:false,account_linked:false,live_data:false,status:"AUDIENCE_MATCH_ONLY"};return result({structuredContent:data,content:[{type:"text",text:JSON.stringify(data)}]});
   };
 }
