@@ -74,8 +74,9 @@ function checkOfflineShell(){
 function render(){
  $("network").textContent=(online()?"Online":"Offline")+" · "+shellStatus;
  $("login").hidden=!!auth;$("workspace").hidden=!auth||!rec;$("loginButton").disabled=busy||!db;
- if(!auth||!rec)return;
+ if(!auth||!rec){clearTeacher();return;}
  renderLearning();
+ renderTeacher();
  const d=rec.draft,p=rec.pending; $("state").textContent="Облачная ревизия (последняя подтверждённая): "+rec.snapshot.revision+" · карточек "+rec.snapshot.cards.cards.length;
  $("detail").textContent=(d?"Черновик: "+ratingCount(d.events.length):p?"Очередь: 1 занятие · локальная ревизия "+p.candidate.revision:"Нет незавершённых занятий")+" · архив "+(rec.archive?.length||0);
  $("idle").hidden=!!d; $("start").disabled=busy||!!p;$("refresh").disabled=busy||!online()||!!d||!!p;$("sync").disabled=busy||!online()||!p||!!p.conflict;$("logout").disabled=busy;$("reloadLocal").disabled=busy;
@@ -176,3 +177,30 @@ $("archive").onclick=()=>guarded(async()=>{if(!rec.pending?.conflict||!confirm("
   checkOfflineShell();
  }catch(_){shellStatus="офлайн-оболочка не подтверждена: ошибка регистрации";render();log("STOP: регистрация PERSONAL service worker не выполнена")}
 }}catch(e){report("STOP: "+e.message)}})();
+
+function clearTeacher(){
+ $("teacherPanel").hidden=true;
+ for(const id of ["teacherSummary","teacherAdvice","teacherNext","teacherDifficult"])$(id).replaceChildren();
+}
+function renderTeacher(){
+ clearTeacher();
+ // Do not expose study answers during an active draft, or treat unconfirmed ratings as facts.
+ if(!auth||!rec||rec.draft||rec.pending||busy)return;
+ const {cards,settings,progress}=rec.snapshot;
+ try{
+  const q=teacherAnalytics(cards,settings,progress,dayIn(settings.timezone));
+  const fmt=m=>m.sample?m.known+" из "+m.sample+" ("+m.known_percent+"%)":"нет наблюдений";
+  $("teacherSummary").textContent="Подтверждённая локальная копия · ревизия "+q.source_revision+" · "+q.window_start+" — "+q.as_of+
+   "\nПервые попытки: "+fmt(q.recent_first_pass)+"\nES → RU: "+fmt(q.directions["es-ru"])+"\nRU → ES: "+fmt(q.directions["ru-es"])+
+   "\nВспоминание в другой день: "+fmt(q.later_day_recall)+"\nПосле трудности в предыдущий день: "+fmt(q.later_day_after_difficulty);
+  $("teacherAdvice").textContent={insufficient_sample:"Мало данных: пока сохраняйте привычную нагрузку.",prioritize_review:"Рекомендация: уделите больше внимания повторению. Настройки не изменены.",continue_current_load:"Рекомендация: продолжайте текущую нагрузку. Настройки не изменены."}[q.advice];
+  const n=q.next_lesson;
+  $("teacherNext").textContent="По текущим настройкам: "+n.first_pass_count+" первых попыток, из них новых "+n.new_count+"; максимум "+n.attempt_cap+" попыток. К повторению (направления): "+n.due_directions+".";
+  for(const x of q.difficult){
+   const li=document.createElement("li");li.textContent=x.spanish+" — "+x.russian+" · "+x.direction+" · повтор "+x.due;
+   $("teacherDifficult").append(li);
+  }
+  if(!q.difficult.length){const li=document.createElement("li");li.textContent="Нет карточек с последней первой оценкой «сложно» или «не знаю»."; $("teacherDifficult").append(li)}
+  $("teacherPanel").hidden=false;
+ }catch(_){$("teacherSummary").textContent="Отчёт недоступен: не удалось подтвердить историю или дату."; $("teacherPanel").hidden=false}
+}

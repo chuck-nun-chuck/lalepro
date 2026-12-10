@@ -35,3 +35,38 @@ function validateLearningSettings(s){
  assert(same({...learningSettings(ACCEPTED_CATALOG,BASE_SETTINGS,patch),revision:s.revision},s),"Несовместимые настройки");
  return s;
 }
+
+/* v0.6.2: local-only teacher analytics. Input is a validated confirmed snapshot. */
+function teacherMetric(events){
+ const counts={known:0,hard:0,unknown:0};for(const e of events)counts[e.rating]++;
+ return {sample:events.length,...counts,known_percent:events.length?Math.round(1000*counts.known/events.length)/10:null};
+}
+function teacherAnalytics(cards,s,p,day){
+ validate(cards,s,p);contractDay(day);
+ assert(p.sessions.every(x=>x.date<=day),"Дата отчёта раньше истории");
+ const start=addDays(day,-6),first=p.review_log.filter(x=>x.pass===1);
+ const recent=first.filter(e=>e.date>=start&&e.date<=day);
+ const prior=new Map(),groups=new Map(),delayed=[],recovered=[];
+ for(const e of first){
+  const k=e.card_id+":"+e.direction,old=prior.get(k);
+  if(!old||old.date<e.date){
+   if(old&&e.date>=start&&e.date<=day){delayed.push(e);if(old.rating!=="known")recovered.push(e)}
+   prior.set(k,e);
+  }
+  if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);
+ }
+ const lookup=new Map(cards.cards.map(c=>[c.id,c])), difficult=[];
+ for(const [k,ev] of groups){
+  const st=p.states[k];if(st.last_rating==="known")continue;
+  const {card_id,direction}=ev[0],c=lookup.get(card_id),m=teacherMetric(ev);
+  difficult.push({card_id,direction,spanish:c.text,russian:c.meaning,last_rating:st.last_rating,due:st.due,unknown_count:m.unknown,hard_count:m.hard});
+ }
+ const cmp=(a,b)=>a<b?-1:a>b?1:0;
+ difficult.sort((a,b)=>Number(a.due>day)-Number(b.due>day)||b.unknown_count-a.unknown_count||b.hard_count-a.hard_count||cmp(a.due,b.due)||cmp(a.card_id,b.card_id)||cmp(a.direction,b.direction));
+ const next=plan(cards,s,p,day,"teacher-preview"),weak=teacherMetric(recent);
+ return {as_of:day,window_start:start,source_revision:p.revision,settings_revision:s.revision,
+  recent_first_pass:weak,directions:{"es-ru":teacherMetric(recent.filter(e=>e.direction==="es-ru")),"ru-es":teacherMetric(recent.filter(e=>e.direction==="ru-es"))},
+  later_day_recall:teacherMetric(delayed),later_day_after_difficulty:teacherMetric(recovered),
+  difficult:difficult.slice(0,10),advice:weak.sample<10?"insufficient_sample":weak.known_percent<70?"prioritize_review":"continue_current_load",
+  next_lesson:{attempt_cap:next.attempt_cap,new_count:next.new_count,due_directions:next.due_count,first_pass_count:next.first_pass.length}};
+}

@@ -6,7 +6,7 @@ const out=process.argv[2]||"dist-learning";
 assert(!existsSync(out),"New output directory required");
 assert(process.argv.length<=4&&(!process.argv[3]||process.argv[3]==="--personal"),"Unknown build mode");
 const personal=process.argv[3]==="--personal";
-const origin="https://lalepro-personal.pages.dev",version=personal?"0.5.5":"0.5.4-qa1";
+const origin="https://lalepro-personal.pages.dev",version=personal?"0.6.2":"0.6.2-qa1";
 const sha=x=>createHash("sha256").update(x).digest("hex");
 const read=p=>readFileSync(p,"utf8");
 const catalog=read("content/accepted/f4-v2/catalog_candidate_v2.json");
@@ -39,13 +39,14 @@ if(personal){
  files["app.js"]=replace(files["app.js"],"PASS Auth + учебный каталог QA + IndexedDB","PASS Auth + личный учебный каталог + IndexedDB");
  files["app.js"]=replace(files["app.js"],"personal pilot.","личного профиля.");
  files["index.html"]=replace(files["index.html"],"LaLePro — Personal Learning QA","LaLePro — Personal Learning");
- files["index.html"]=replace(files["index.html"],"QA · v0.5.4-qa1","Personal · v0.5.5");
+ files["index.html"]=replace(files["index.html"],"QA · v0.5.4-qa1","Personal · v"+version);
  files["index.html"]=replace(files["index.html"],"Учебная сборка для тестовых аккаунтов. Реальные данные не допускаются.","Личное обучение испанскому. Доступ только к разрешённому профилю.");
  files["index.html"]=replace(files["index.html"],"Email тестового аккаунта","Email личного аккаунта");
  files["index.html"]=replace(files["index.html"],'id="email" type="email" required autocomplete="off"','id="email" type="email" required autocomplete="username"');
  files["index.html"]=replace(files["index.html"],'id="password" type="password" required autocomplete="off"','id="password" type="password" required autocomplete="current-password"');
  for(const n of ["core.js","app.js","backup.js","index.html"])assert(!/Synthetic learning QA only|QA_ONLY|pilot-qa-[ab]@|0\.5\.4-qa1/.test(files[n]),"QA residue "+n);
 }
+if(!personal){files["app.js"]=replace(files["app.js"],"0.5.4-qa1",version);files["index.html"]=replace(files["index.html"],"0.5.4-qa1",version)}
 const worker=replace(replace(read("personal/rc/sw.template.js"),"0.4.4f.7-rc1",version),"lalepro-personal-f32-","lalepro-learning-v050-");
 const build=sha(JSON.stringify({version,origin,files,worker})).slice(0,24);
 const expand=s=>s.replaceAll("__PERSONAL_ORIGIN__",origin).replaceAll("__PERSONAL_BUILD__",build);

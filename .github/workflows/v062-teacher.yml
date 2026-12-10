@@ -1,0 +1,51 @@
+name: v0.6.2 teacher dashboard
+on:
+  push:
+    branches: [v060-ai-teacher]
+    paths:
+      - personal/learning/**
+      - qa/v062-*
+      - qa/v050-browser.mjs
+      - .github/workflows/v062-teacher.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  teacher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest -v test_teacher_report test_learning_backup test_engine
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: |
+          node personal/learning/build.mjs dist-teacher --personal
+          node personal/learning/build.mjs dist-teacher-repeat --personal
+          diff -r dist-teacher dist-teacher-repeat
+          (cd dist-teacher && sha256sum --check SHA256SUMS)
+          for f in dist-teacher/*.js; do node --check "$f"; done
+          node qa/v062-teacher.mjs dist-teacher
+          node personal/learning/build.mjs dist-teacher-qa
+          node qa/v062-teacher.mjs dist-teacher-qa
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf -- "$work"' EXIT
+          node qa/v050-browser.mjs dist-teacher "$work/personal" --personal
+          python qa/v050-restore-test.py "$work/personal" --personal
+          node qa/v050-browser.mjs dist-teacher-qa "$work/qa"
+          python qa/v050-restore-test.py "$work/qa"
+      - name: Package exact candidate (not deployed)
+        run: (cd dist-teacher && zip -X ../lalepro-v062-personal.zip *)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lalepro-v062-personal
+          path: lalepro-v062-personal.zip
+          retention-days: 7
+          if-no-files-found: error

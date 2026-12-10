@@ -8,3 +8,7 @@ fieldset{border:1px solid #8886;border-radius:12px;padding:12px;margin:12px 0}
 #examples{white-space:pre-wrap}
 #front,#back{overflow-wrap:anywhere}
 button.secondary{background:transparent;color:inherit}
+
+#teacherSummary{white-space:pre-wrap}
+#teacherDifficult{overflow-wrap:anywhere;padding-inline-start:24px}
+#teacherPanel[hidden]{display:none}
