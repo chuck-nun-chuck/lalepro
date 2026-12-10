@@ -1,4 +1,4 @@
-name: v0.6.4 practice teacher
+name: v0.6.5 integration release
 on:
   push:
     branches: [v060-ai-teacher]
@@ -7,6 +7,7 @@ on:
       - qa/v062-*
       - qa/v063-*
       - qa/v064-*
+      - qa/v065-*
       - qa/v050-browser.mjs
       - .github/workflows/v062-teacher.yml
   workflow_dispatch:
@@ -18,6 +19,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 41d929f4a8a8771960ecfebba7ea7d68993b5eb8
+          path: baseline-source
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -38,6 +43,9 @@ jobs:
           node qa/v063-adaptive.mjs dist-teacher-qa
           node qa/v064-practice.mjs dist-teacher
           node qa/v064-practice.mjs dist-teacher-qa
+          (cd baseline-source && node personal/learning/build.mjs dist-personal --personal)
+          test "$(node -p 'require("./baseline-source/dist-personal/release.json").build')" = 9bed1b032ff38b6675738119
+          for f in catalog.js engine.js core.js recovery.js backup.js _headers; do cmp "baseline-source/dist-personal/$f" "dist-teacher/$f"; done
       - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
       - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
       - run: |
@@ -48,11 +56,16 @@ jobs:
           python qa/v050-restore-test.py "$work/personal" --personal
           node qa/v050-browser.mjs dist-teacher-qa "$work/qa"
           python qa/v050-restore-test.py "$work/qa"
+          node qa/v050-browser.mjs dist-teacher "$work/upgrade" --personal baseline-source/dist-personal
       - name: Package exact candidate (not deployed)
-        run: (cd dist-teacher && zip -X ../lalepro-v064-personal.zip *)
+        run: |
+          (cd dist-teacher && zip -X ../lalepro-v065-personal.zip *)
+          python qa/v065-release.py lalepro-v065-personal.zip "$GITHUB_SHA" 0.6.5 | tee v065-release-evidence.json
       - uses: actions/upload-artifact@v4
         with:
-          name: lalepro-v064-personal
-          path: lalepro-v064-personal.zip
-          retention-days: 7
+          name: lalepro-v065-personal
+          path: |
+            lalepro-v065-personal.zip
+            v065-release-evidence.json
+          retention-days: 30
           if-no-files-found: error

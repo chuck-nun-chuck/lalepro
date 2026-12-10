@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 const dir=process.argv[2],expectedCommit=process.argv[3],expectedBuild=process.argv[4],personal=process.argv[5]==="--personal";
 assert(/^[a-f0-9]{40}$/.test(expectedCommit)&&/^[a-f0-9]{24}$/.test(expectedBuild),"Exact accepted source/build required");
 const read=n=>readFileSync(dir+"/"+n),m=JSON.parse(read("release.json"));
-assert.equal(m.origin,"https://lalepro-personal.pages.dev");assert.equal(m.source_commit,expectedCommit);assert.equal(m.build,expectedBuild);assert.equal(m.qa_only,!personal);if(personal)assert.equal(m.version,"0.5.5");
+assert.equal(m.origin,"https://lalepro-personal.pages.dev");assert.equal(m.source_commit,expectedCommit);assert.equal(m.build,expectedBuild);assert.equal(m.qa_only,!personal);if(personal)assert.equal(m.version,process.argv[6]||"0.5.5");
 const files=[...Object.keys(m.assets_sha256).filter(n=>n!=="_headers"),"release.json","SHA256SUMS"],sha=x=>createHash("sha256").update(x).digest("hex");
 assert.equal(files.length,12);
 for(const n of files){
