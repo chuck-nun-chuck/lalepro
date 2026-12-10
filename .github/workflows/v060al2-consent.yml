@@ -1,0 +1,17 @@
+name: AL2 DEV consent guards
+on:
+  push:
+    branches: [v060al2-secure-readonly]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test oauth-consent-dev/guards.test.mjs
+      - run: node --check oauth-consent-dev/app.mjs
