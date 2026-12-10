@@ -182,7 +182,8 @@ $("archive").onclick=()=>guarded(async()=>{if(!rec.pending?.conflict||!confirm("
 
 function clearTeacher(){
  $("teacherPanel").hidden=true;
- for(const id of ["teacherSummary","teacherAdvice","teacherNext","teacherDifficult","teacherAdaptive","teacherFocus","teacherWeek"])$(id).replaceChildren();
+ for(const id of ["teacherSummary","teacherAdvice","teacherNext","teacherDifficult","teacherAdaptive","teacherFocus","teacherWeek","teacherTasks"])$(id).replaceChildren();
+ $("teacherHandoff").value="";$("teacherPrepareHandoff").disabled=true;
 }
 function renderTeacher(){
  clearTeacher();
@@ -207,6 +208,9 @@ function renderTeacher(){
   const reason={disabled:"Адаптивная нагрузка выключена.",insufficient:"Недостаточно данных в выбранном уровне, темах и направлении (нужно 10 наблюдений, 3 дня и 5 карточек).",reduce:"Сократите долю новой лексики.",review:"Уделите больше внимания повторению.",increase:"Можно осторожно увеличить долю новой лексики.",maintain:"Сохраните текущую нагрузку.",maintain_available:"Сохраняйте доступное занятие: предложенное ограничение оставило бы пустой план."}[a.decision];
   $("teacherAdaptive").textContent=reason+"\nВыбранная программа: "+a.metric.sample+" первых ответов за "+a.days+" дн., "+a.unique+" разных карточек; вспоминание в другой день: "+fmt(a.recall)+".\nНовые карточки: "+a.current_percent+"% → "+a.suggested_percent+"% (рекомендация). План: "+a.current.first_pass+" → "+a.preview.first_pass+" первых попыток, новых "+a.current.new_count+" → "+a.preview.new_count+". Настройки не изменены; при желании сохраните их вручную.";
   $("teacherFocus").textContent=a.decision==="disabled"?"":(a.weaker_direction?"Слабее направление: "+a.weaker_direction+". ":"")+(a.weak_topics.length?"Темы для внимания: "+a.weak_topics.map(t=>t.title+" ("+fmt(t)+")").join(", ")+".":"");
+  const assignment=teacherAssignments(cards,settings,progress,q.as_of);
+  $("teacherTasks").textContent=(assignment.lesson.first_pass?"1. Проведите обычное занятие по текущему плану: "+assignment.lesson.first_pass+" первых попыток, максимум "+assignment.lesson.attempt_cap+".":"1. По текущему плану нет доступных карточек.")+"\n"+(assignment.focus_direction?"Обратите внимание на направление "+assignment.focus_direction+". ":"")+(assignment.practice?"2. Необязательная разговорная практика: "+assignment.practice.title+(assignment.practice.reason==="weak_topic"?" (тема с подтверждёнными трудностями).": " (из выбранной программы)."):"2. Для выбранного уровня и тем пока нет готового диалога.")+"\nДополнительная практика не меняет оценки и расписание повторений.";
+  $("teacherPrepareHandoff").disabled=false;
   const n=q.next_lesson;
   $("teacherNext").textContent="По текущим настройкам: "+n.first_pass_count+" первых попыток, из них новых "+n.new_count+"; максимум "+n.attempt_cap+" попыток. К повторению (направления): "+n.due_directions+".";
   for(const x of q.difficult){
@@ -215,8 +219,15 @@ function renderTeacher(){
   }
   if(!q.difficult.length){const li=document.createElement("li");li.textContent="Нет карточек с последней первой оценкой «сложно» или «не знаю»."; $("teacherDifficult").append(li)}
   $("teacherPanel").hidden=false;
- }catch(_){$("teacherSummary").textContent="Отчёт недоступен: не удалось подтвердить историю или дату."; $("teacherPanel").hidden=false}
+ }catch(_){clearTeacher();$("teacherSummary").textContent="Отчёт недоступен: не удалось подтвердить историю или дату."; $("teacherPanel").hidden=false}
 }
+
+$("teacherPrepareHandoff").onclick=()=>{
+ $("teacherHandoff").value="";
+ if(!auth||!rec||busy||rec.draft||rec.pending||$("teacherPanel").hidden||$("teacherPrepareHandoff").disabled)return;
+ try{const {cards,settings,progress}=rec.snapshot;$("teacherHandoff").value=teacherHandoff(cards,settings,progress,dayIn("Europe/Madrid"));}
+ catch(_){$("teacherHandoff").value="Отчёт недоступен: обновите облачную копию."}
+};
 
 function practiceAllowed(){return !!(auth&&rec&&!busy&&!rec.draft&&!rec.pending)}
 function clearPractice(){

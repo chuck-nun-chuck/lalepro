@@ -550,3 +550,29 @@ function teacherCalendarWeek(cards,s,p,day){
   directions:{"es-ru":teacherMetric(first.filter(e=>e.direction==="es-ru")),
     "ru-es":teacherMetric(first.filter(e=>e.direction==="ru-es"))}};
 }
+
+/* v0.7.3: optional, deterministic personal assignments. No writes or network.
+ * Select only from the active level/topics; never add ratings or extra scheduler work. */
+function teacherAssignments(cards,s,p,day){
+ const a=teacherAdaptive(cards,s,p,day);
+ const eligible=PRACTICE_SCENARIOS.filter(x=>x.level===s.level&&s.topic_ids.includes(x.topic));
+ const weak=s.adaptive_load?a.weak_topics.map(t=>t.id):[];
+ const targeted=weak.map(id=>eligible.find(x=>x.topic===id)).find(Boolean);
+ const practice=targeted||eligible[0]||null;
+ return {source_revision:p.revision,settings_revision:s.revision,as_of:day,
+  lesson:{...a.current},decision:a.decision,
+  focus_direction:s.adaptive_load?a.weaker_direction:null,
+  practice:practice?{id:practice.id,title:practice.title,reason:targeted?"weak_topic":"selected_program"}:null};
+}
+function teacherHandoff(cards,s,p,madridDay){
+ // Explicit local preview only. Whitelist aggregates; no identifiers, raw events, dates,
+ // revisions, answers, tokens, settings object or archive. User copies manually.
+ const w=teacherCalendarWeek(cards,s,p,madridDay);
+ const metric=m=>"первых/повторных оценок "+m.sample+", знаю "+m.known+", сложно "+m.hard+", не знаю "+m.unknown;
+ return "Помоги составить короткое дополнительное задание по испанскому (Испания), уровень "+s.level+". "+
+  "Мои добровольно предоставленные агрегаты за текущую календарную неделю: занятий "+w.sessions+", дней "+w.days+", разных карточек "+w.unique_cards+
+  ". Первые попытки: "+metric(w.first_pass)+". Повторные: "+metric(w.retry)+
+  ". ES→RU: "+metric(w.directions["es-ru"])+". RU→ES: "+metric(w.directions["ru-es"])+
+  ". Это самооценки; нулевая выборка означает отсутствие наблюдений. Не делай вывод о владении языком без достаточных данных. "+
+  "Предложи одно короткое упражнение, жди моего ответа, не меняй LaLePro, не записывай оценки и не запрашивай личные данные.";
+}

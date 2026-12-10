@@ -30,4 +30,5 @@ jobs:
             node qa/v063-adaptive.mjs "$dir"
             node qa/v064-practice.mjs "$dir"
             node qa/v072-week.mjs "$dir"
+            node qa/v073-assignments.mjs "$dir"
           done
