@@ -1,0 +1,33 @@
+name: v0.7 automation foundation
+on:
+  push:
+    branches: [v070-automation-dot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest -v test_teacher_report test_learning_backup test_engine
+      - run: |
+          node personal/learning/build.mjs dist-week --personal
+          node personal/learning/build.mjs dist-week-repeat --personal
+          diff -r dist-week dist-week-repeat
+          (cd dist-week && sha256sum --check SHA256SUMS)
+          for f in dist-week/*.js; do node --check "$f"; done
+          node personal/learning/build.mjs dist-week-qa
+          for dir in dist-week dist-week-qa; do
+            node qa/v062-teacher.mjs "$dir"
+            node qa/v063-adaptive.mjs "$dir"
+            node qa/v064-practice.mjs "$dir"
+            node qa/v072-week.mjs "$dir"
+          done

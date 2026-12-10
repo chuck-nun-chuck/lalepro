@@ -532,3 +532,21 @@ function practiceChatPrompt(id){
  // Only public, authored scenario metadata. Never include typed answers, account, settings or history.
  return "Проведи со мной ролевой диалог на испанском (Испания), уровень "+s.level+". Ситуация: "+s.title+". Моя роль: "+s.learner+". Твоя роль: "+s.partner+". Задавай по одной реплике на испанском, жди моего ответа, не подсказывай заранее. После ответа кратко исправь существенные ошибки по-русски, предложи естественный вариант и продолжай. Не считай допустимые варианты ошибками. После 5 реплик подведи итог и предложи 3 полезных выражения. Не записывай результаты в LaLePro.";
 }
+
+/* v0.7: calendar-week report, read-only on the confirmed snapshot. The caller
+ * supplies the Madrid-local ISO date; UTC is only used for calendar arithmetic. */
+function teacherCalendarWeek(cards,s,p,day){
+ validate(cards,s,p);contractDay(day);
+ assert(p.sessions.every(x=>x.date<=day),"Дата отчёта раньше истории");
+ const weekday=new Date(day+"T00:00:00Z").getUTCDay();
+ const start=addDays(day,-((weekday+6)%7));
+ const inWeek=e=>e.date>=start&&e.date<=day;
+ const sessions=p.sessions.filter(inWeek),events=p.review_log.filter(inWeek);
+ const first=events.filter(e=>e.pass===1),retry=events.filter(e=>e.pass===2);
+ return {window_start:start,as_of:day,source_revision:p.revision,settings_revision:s.revision,
+  sessions:sessions.length,days:new Set(sessions.map(e=>e.date)).size,
+  unique_cards:new Set(events.map(e=>e.card_id)).size,
+  first_pass:teacherMetric(first),retry:teacherMetric(retry),
+  directions:{"es-ru":teacherMetric(first.filter(e=>e.direction==="es-ru")),
+    "ru-es":teacherMetric(first.filter(e=>e.direction==="ru-es"))}};
+}
