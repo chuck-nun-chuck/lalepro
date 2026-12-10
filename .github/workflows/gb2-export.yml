@@ -1,0 +1,17 @@
+name: GB2 synthetic export
+on:
+  push:
+    branches: [v070-gb2-automatic-export]
+    paths:
+      - 'google-bridge/**'
+      - '.github/workflows/gb2-export.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version
+      - run: node google-bridge/export-core.test.mjs
