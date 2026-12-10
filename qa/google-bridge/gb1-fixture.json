@@ -1,0 +1,51 @@
+{
+  "schema_version": "gb1.0",
+  "environment": "synthetic",
+  "challenge": "GB1-DEV-20261210",
+  "sessions": [
+    {
+      "session_id": "GB1-DEMO-001",
+      "date": "2026-12-08",
+      "direction": "es-ru",
+      "first_known": 12,
+      "first_hard": 5,
+      "first_unknown": 3,
+      "retry_known": 6,
+      "retry_hard": 1,
+      "retry_unknown": 0
+    },
+    {
+      "session_id": "GB1-DEMO-002",
+      "date": "2026-12-09",
+      "direction": "es-ru",
+      "first_known": 17,
+      "first_hard": 5,
+      "first_unknown": 3,
+      "retry_known": 7,
+      "retry_hard": 1,
+      "retry_unknown": 0
+    },
+    {
+      "session_id": "GB1-DEMO-003",
+      "date": "2026-12-10",
+      "direction": "es-ru",
+      "first_known": 19,
+      "first_hard": 4,
+      "first_unknown": 2,
+      "retry_known": 5,
+      "retry_hard": 1,
+      "retry_unknown": 0
+    }
+  ],
+  "expected": {
+    "sessions": 3,
+    "first_attempts": 70,
+    "first_known": 48,
+    "first_hard": 14,
+    "first_unknown": 8,
+    "retry_attempts": 21,
+    "retry_known": 18,
+    "retry_hard": 3,
+    "retry_unknown": 0
+  }
+}
