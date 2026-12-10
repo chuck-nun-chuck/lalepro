@@ -15,3 +15,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: node --version
       - run: node google-bridge/export-core.test.mjs
+      - run: node --test google-bridge/google-transport.test.mjs
