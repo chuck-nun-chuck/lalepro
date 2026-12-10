@@ -32,8 +32,10 @@ run("2026-12-08","unknown");run("2026-12-09","unknown");run("2026-12-10","unknow
 const before=JSON.stringify({p,s}),expected=plan(c,{...s,new_cards_percent:10},p,"2026-12-10","expected");
 a=teacherAdaptive(c,s,p,"2026-12-10");nodeAssert.equal(a.decision,"reduce");nodeAssert.equal(a.metric.sample,15);nodeAssert.equal(a.recall.sample,10);nodeAssert.equal(a.days,3);nodeAssert.equal(a.unique,5);
 nodeAssert.equal(a.suggested_percent,10);nodeAssert.equal(a.preview.first_pass,expected.first_pass.length);nodeAssert.equal(a.preview.new_count,expected.new_count);nodeAssert.equal(a.weak_topics.length,1);nodeAssert.equal(JSON.stringify({p,s}),before);
-const reverse={...s,direction:"reverse"};
+// The existing scheduler caps new cards after low recall. Disable adaptation only in this synthetic session so five reverse observations are available.
+const reverse={...s,direction:"reverse",adaptive_load:false};
 run("2026-12-10","known",reverse);
+nodeAssert.equal(p.sessions.at(-1).events.length,5);
 a=teacherAdaptive(c,s,p,"2026-12-10");nodeAssert.equal(a.metric.sample,15);nodeAssert.equal(a.suggested_percent,10);
 a=teacherAdaptive(c,{...s,direction:"mixed"},p,"2026-12-10");nodeAssert.equal(a.weaker_direction,"es-ru");nodeAssert.equal(a.metric.sample,20);
 a=teacherAdaptive(c,{...s,level:"A2",topic_ids:["work_communication"]},p,"2026-12-10");nodeAssert.equal(a.metric.sample,0);nodeAssert.equal(a.decision,"insufficient");
