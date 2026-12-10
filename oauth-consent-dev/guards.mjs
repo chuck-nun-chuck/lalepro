@@ -4,3 +4,7 @@ export function authId(search){const p=new URLSearchParams(search);const a=p.get
 export function allowedScope(scope){if(typeof scope!=="string")return false;const scopes=scope.trim().split(/\s+/);return scopes.includes("openid")&&new Set(scopes).size===scopes.length&&scopes.every(x=>["openid","email","offline_access"].includes(x))}
 export function checkDetails(d,c,id,user){return !!d&&d.authorization_id===id&&d.client?.id===c.clientId&&d.redirect_uri===c.callback&&allowedScope(d.scope)&&d.user?.id===user&&c.testUserIds.includes(user)}
 export function safeRedirect(raw,c){try{const u=new URL(raw),v=new URL(c.callback);if(u.origin!==v.origin||u.pathname!==v.pathname||u.hash||u.username||u.password||u.searchParams.getAll("state").length!==1||!u.searchParams.get("state"))return null;const code=u.searchParams.getAll("code"),err=u.searchParams.getAll("error");if(!((code.length===1&&!!code[0]&&err.length===0)||(err.length===1&&!!err[0]&&code.length===0)))return null;return u.href}catch{return null}}
+
+// DEV-only: an authenticated Supabase response may reuse earlier consent.
+// This does not grant data access and is not proof of request resource binding.
+export function existingConsentRedirect(d,c,user){if(!configured(c)||!c.testUserIds.includes(user)||!d||Object.keys(d).some(k=>k!=="redirect_url")||typeof d.redirect_url!=="string")return null;const t=safeRedirect(d.redirect_url,c);return t&&new URL(t).searchParams.has("code")?t:null}
