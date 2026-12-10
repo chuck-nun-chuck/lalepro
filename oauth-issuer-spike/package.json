@@ -1,0 +1,14 @@
+{
+  "name": "lalepro-al2-issuer-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test issuer.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "oidc-provider": "9.16.1"
+  }
+}
