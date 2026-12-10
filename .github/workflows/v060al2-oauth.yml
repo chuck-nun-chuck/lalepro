@@ -1,0 +1,25 @@
+name: AL2 OAuth verification
+on:
+  push:
+    branches: [v060al2-secure-readonly]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test supabase/functions/lalepro-al2-auth/auth.test.mjs
+      - name: Live DEV fail-closed and discovery
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const url='https://mbciqpgsyxgamdxxlwtw.supabase.co/functions/v1/lalepro-al2-auth';
+          const meta=await fetch(url+'/.well-known/oauth-protected-resource');assert.equal(meta.status,200);assert.equal((await meta.json()).resource,url);
+          const status=await fetch(url);assert.equal(status.status,200);const s=await status.json();assert.equal(s.configured,false);assert.equal(s.live_data,false);
+          const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_oauth_probe',arguments:{}}})});assert.equal(r.status,200);assert.equal((await r.json()).result.content[0].text,'DEV_OAUTH_DISABLED');
+          JS
