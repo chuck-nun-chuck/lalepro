@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Вердикт reviewer (review.json) и spec-critic (spec_review.json)",
+  "type": "object",
+  "required": ["task_id", "round", "verdict", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "round": { "type": "integer", "minimum": 1 },
+    "verdict": { "enum": ["PASS", "FAIL"] },
+    "coverage": {
+      "description": "Только в review.json: где реализован и чем проверен каждый AC",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ac", "implemented_at", "tested_by"],
+        "additionalProperties": false,
+        "properties": {
+          "ac": { "type": "string", "pattern": "^AC-[0-9]+$" },
+          "implemented_at": { "type": "string", "description": "file:line или пусто, если не найдено" },
+          "tested_by": { "type": "string", "description": "путь теста и его имя или пусто" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "rule_ref", "evidence", "status", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "enum": ["blocking", "non_blocking"] },
+          "rule_ref": {
+            "type": "string",
+            "description": "ID пункта: AC-* из спецификации, ID из docs/pipeline/checklists/ (SPEC-*, TEST-*, GEN-*, проектные) или «task.md: <цитата>»",
+            "pattern": "^([A-Z]+(-[A-Z]+)?-[0-9A-Z]+|task\\.md: .+)$"
+          },
+          "evidence": { "type": "string", "minLength": 10, "description": "Цитата или вход → ожидаемое → фактическое" },
+          "status": { "enum": ["confirmed", "suspected"] },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "suggestion": { "type": "string" }
+        }
+      }
+    }
+  }
+}

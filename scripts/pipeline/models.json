@@ -1,0 +1,11 @@
+{
+  "roles": {
+    "product-owner": { "engine": "claude", "model": "opus", "effort": "high" },
+    "researcher": { "engine": "claude", "model": "opus", "effort": "high" },
+    "spec-author": { "engine": "claude", "model": "opus", "effort": "high", "light": { "model": "sonnet" } },
+    "spec-critic": { "engine": "codex", "model": "gpt-6.3-astra", "effort": "high" },
+    "test-author": { "engine": "claude", "model": "sonnet", "effort": "high" },
+    "implementer": { "engine": "codex", "model": "gpt-6.2-sol", "effort": "high" },
+    "reviewer": { "engine": "claude", "model": "claude-opus-5-5", "effort": "medium" }
+  }
+}

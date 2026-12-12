@@ -1,0 +1,8 @@
+# Служебные файлы конвейера: сырой вывод claude, diff для ревьюера и
+# отложенные тесты не коммитятся. Артефакты задачи (task.md, spec.md,
+# spec_review.json, tests_manifest.json, review.json, status/) — коммитятся.
+*/runs/
+*/heldout/
+*/diff.patch
+*/docs.patch
+*/brief*.md
