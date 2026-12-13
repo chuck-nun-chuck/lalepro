@@ -1,0 +1,14 @@
+{
+  "role": "test-author",
+  "task": "t12",
+  "rc": 0,
+  "at": "20261213T215800",
+  "output": ".pipeline/t12/runs/test-author-20261213T215800.json",
+  "engine": "claude",
+  "model": "sonnet",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\"status\":\"DONE\",\"summary\":\"t12, попытка 2: закрыты F1–F6 из tests_review.json. AC-15: сущности в src/href раскрываются, тело script берётся после открывающего тега с учётом кавычек и до </script > (проверено временным примером из F1/F2: AC-15 прошёл, чтение consent.html возвращено). AC-16: равенство литералов API и KEY. AC-18: SHA256SUMS по /\\\\r?\\\\n/. AC-20: три имени отсутствуют во всём release.json. Heldout: убран вызов sessionAllowed с ненормализованной почтой. Красный прогон: node 19 failed / 1 passed (AC-20 already_satisfied), python 3 failed. Heldout не запускался (страж); линтера в корне проекта нет.\"}",
+  "error": null,
+  "resets": null
+}
