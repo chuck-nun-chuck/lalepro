@@ -278,7 +278,7 @@ cloudflared, GHCR, GitHub Actions.
   `node --test mcp/*.test.mjs`, сборка и push образа в GHCR, выкладка по SSH (`docker compose pull && up -d` в `/opt/lalepro`)
   с секретами репозитория `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`; на PR — только тесты и сборка образа.
 - `README.md` — шаги владельца по порядку: туннель `lalepro-mcp` в Cloudflare Zero Trust с hostname `lalepro-mcp.re-dish.com` → `http://mcp:8080`;
-  `.env` на сервере; секреты GitHub; Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent.html` личного сайта, включить DCR;
+  `.env` на сервере; секреты GitHub; Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent` (без `.html`: Pages отвечает 308 на `.html`) личного сайта, включить DCR;
   применить `v080_agent_access.sql`; подключить коннектор в ChatGPT и Claude; добавить их `client_id` в `agent_clients` (`enabled = true`);
   выключить DCR; чек-лист приёмки из спецификации («Проверка»).
 - [ ] **Step 1:** `docker build -f mcp/Dockerfile .` и `docker run` с тестовым окружением: `/health` → 200 (если Docker недоступен — в CI).
