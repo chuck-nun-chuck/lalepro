@@ -1,0 +1,26 @@
+name: AL2 issuer dependency review
+on:
+  push:
+    branches: [v060al2-issuer-spike]
+    paths: ['.github/workflows/v060al2-issuer-lock.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: oauth-issuer-spike
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Record public dependency lock (no credentials)
+        run: node -e "const fs=require('node:fs');const l=JSON.parse(fs.readFileSync('package-lock.json','utf8'));console.log('LOCK_JSON:'+JSON.stringify(l))"
+      - run: npm audit --omit=dev --audit-level=moderate
