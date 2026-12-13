@@ -1,0 +1,14 @@
+{
+  "role": "test-author",
+  "task": "t7",
+  "rc": 0,
+  "at": "20261213T215800",
+  "output": ".pipeline/t7/runs/test-author-20261213T215800.json",
+  "engine": "claude",
+  "model": "sonnet",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\"status\":\"DONE\",\"summary\":\"Попытка 2: закрыто блокирующее F-1 — heldout проверяет fetch по умолчанию на свежем экземпляре модуля (import ./auth.mjs?default-fetch после подмены globalThis.fetch, восстановление в finally). Видимые тесты и манифест не менялись. Красный прогон node --test mcp/auth.test.mjs: 23 failed, 0 passed, все — ERR_MODULE_NOT_FOUND на mcp/auth.mjs. Heldout не запускался (лежит вне папок, разрешённых стражем).\"}",
+  "error": null,
+  "resets": null
+}
