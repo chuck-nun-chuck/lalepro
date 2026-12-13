@@ -1,0 +1,22 @@
+{
+  "ac": {
+    "AC-1": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-1"], "heldout": []},
+    "AC-2": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-2"], "heldout": []},
+    "AC-3": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-3"], "heldout": [".pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-3"]},
+    "AC-4": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-4"], "heldout": [".pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-4"]},
+    "AC-5": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-5"], "heldout": [".pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-5"]},
+    "AC-6": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-6a", "supabase/personal/v080_agent_access_test.sql::AC-6b"], "heldout": [".pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-6b"]},
+    "AC-7": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-7"], "heldout": [".pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-7"]},
+    "AC-8": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-8"], "heldout": []},
+    "AC-9": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-9"], "heldout": []},
+    "AC-10": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-10"], "heldout": []},
+    "AC-11": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-11a", "supabase/personal/v080_agent_access_test.sql::AC-11b"], "heldout": [".pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-11"]},
+    "AC-12": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-12a", "supabase/personal/v080_agent_access_test.sql::AC-12b", "supabase/personal/v080_agent_access_test.sql::AC-12c"], "heldout": []},
+    "AC-13": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-13"], "heldout": []},
+    "AC-14": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-14"], "heldout": []},
+    "AC-15": {"visible": ["supabase/personal/v080_agent_access_test.sql::AC-1"], "heldout": [], "note": "отдельного теста нет: тот же файл на цепочке без миграции должен упасть на первой проверке AC-1; прогон делает диспетчер или исполнитель"},
+    "AC-16": {"visible": [], "heldout": [], "note": "проверяется прогоном GitHub Actions на PR (spec.md, колонка «Где проверить»)"}
+  },
+  "red_run": [],
+  "red_run_note": "прогон делает диспетчер в Docker: у test-author нет базы, Docker и psql. Тесты проверены только чтением против схемы и цепочки раздела 8. Heldout запускается по той же цепочке, отдельным последним шагом psql -v ON_ERROR_STOP=1 -f"
+}

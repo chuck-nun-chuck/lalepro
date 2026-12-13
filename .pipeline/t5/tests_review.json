@@ -1,0 +1,34 @@
+{
+  "task_id": "t5",
+  "round": 1,
+  "verdict": "PASS",
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-01",
+      "evidence": "supabase/personal/v080_agent_access_test.sql::AC-6a (строка 85, общий вызов для AC-6…AC-12) передаёт «\"base_revision\":0» и «\"card_id\":\"DEV-001\"». После AC-3 и AC-4 у U1 ревизия 2, а DEV-001 es-ru на эту дату уже пройдена. В .pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-7 строка 30 передаёт «\"base_revision\":0» после повышения ревизии U2 до 1. Для этих профилей нарушено требование примечания 3 менять только условие доступа. Корректная реализация пройдёт тест, поскольку commit_session проверяет доступ до ревизии, а тест сверяет и сообщение, и SQLSTATE.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Для профилей U1 и U2 вернуть исходное состояние после успешных коммитов через SAVEPOINT и ROLLBACK TO либо передавать актуальную ревизию и пару из текущего плана."
+    },
+    {
+      "id": "F-2",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-04",
+      "evidence": "supabase/personal/v080_agent_access_test.sql::AC-5 (строки 122–139) использует claims из AC-4 и проверяет «where collection_id='ES-CAFE-A1') is distinct from '0'». Если выполнить изменение настроек из AC-3 перед входом агента в AC-4, ревизия станет 1. Правильный отказ сохранит 1, а тест сообщит «AC-5: agent changed the settings revision». В текущем порядке сценарий работает.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Явно войти как U1/C1 перед AC-5 и изолировать изменение настроек в AC-3 точкой сохранения, чтобы оба случая начинались с одного состояния профиля."
+    },
+    {
+      "id": "F-3",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-01",
+      "evidence": ".pipeline/t5/tests_manifest.json::AC-16 указывает «проверяется прогоном GitHub Actions на PR» при пустых visible и heldout. Такой прогон соответствует способу проверки в спецификации, но пройдёт и при отсутствии триггера push для feat/mcp*.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "В примечании к AC-16 указать также сверку триггеров, образа postgres:16 и последовательности команд в YAML с AC-16 при ревью."
+    }
+  ]
+}
