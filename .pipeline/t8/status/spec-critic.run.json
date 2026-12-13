@@ -1,0 +1,14 @@
+{
+  "role": "spec-critic",
+  "task": "t8",
+  "rc": 0,
+  "at": "20261213T213651",
+  "output": ".pipeline/t8/runs/spec-critic-20261213T213651.jsonl",
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\n  \"status\": \"DONE\",\n  \"summary\": \"PASS. Раунд 2. Проверены AC-1–AC-17 и решения гейта 1. Замечание F-1 закрыто. AC-14 проверяет таймаут и при ожидании заголовков, и при чтении тела ответа. Новых замечаний нет. Вердикт в .pipeline/t8/spec_review.json.\"\n}",
+  "error": null,
+  "resets": null
+}
