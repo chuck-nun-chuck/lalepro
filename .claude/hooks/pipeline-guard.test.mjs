@@ -54,6 +54,10 @@ test('lalepro: команды проверки из корня', () => {
     'node supabase/test_v042_web.js',
     'node --test tests/t3/plan.test.mjs',
     'node --test "tests/**/*.test.mjs"',
+    'python -m unittest test_teacher_report test_learning_backup',
+    'python -m unittest discover -s supabase -p "test_backup*.py"',
+    'python -m unittest discover -s supabase/personal -p test_personal_backup_v2.py',
+    'node --test google-bridge/export-core.test.mjs supabase/functions/lalepro-al2-auth/auth.test.mjs qa/e46-fixture.test.mjs',
   ]) {
     assert.equal(decide(call('Bash', { command }), env('test-runner')).ok, true, command);
   }
@@ -65,12 +69,18 @@ test('lalepro: команды проверки из корня', () => {
 test('lalepro: docs/ — код, Markdown — документация, релизы и тесты под охраной', () => {
   assert.equal(writeAllowed('implementer', 't1', 'docs/app.js').ok, true);
   assert.equal(writeAllowed('implementer', 't1', 'engine.py').ok, true);
-  for (const p of ['test_engine.py', 'supabase/v041_fixture.json', 'sites/reader-v044b3/reader.test.mjs', 'tests/t1/test_x.py']) {
+  assert.equal(writeAllowed('implementer', 't1', 'personal/learning/app.js').ok, true);
+  assert.equal(writeAllowed('implementer', 't1', 'teacher_report.py').ok, true);
+  for (const p of ['test_engine.py', 'test_teacher_report.py', 'supabase/v041_fixture.json', 'sites/reader-v044b3/reader.test.mjs', 'tests/t1/test_x.py',
+    'supabase/personal/test_personal_backup_v2.py', 'supabase/functions/lalepro-al2-auth/auth.test.mjs', 'google-bridge/export-core.test.mjs',
+    'oauth-consent-dev/guards.test.mjs', 'qa/v062-teacher.mjs', 'qa/v050-restore-test.py', 'qa/v055-owner-admission-test.sql']) {
     assert.equal(writeAllowed('implementer', 't1', p).ok, false, p);
   }
-  for (const p of ['methodology.md', 'supabase/README-v041.md']) {
+  for (const p of ['methodology.md', 'supabase/README-v041.md', 'qa/V065-RELEASE.md', 'oauth-issuer-spike/README.md']) {
     assert.equal(writeAllowed('spec-author', 't1', p).ok, true, p);
   }
   assert.equal(writeAllowed('spec-author', 't1', 'docs/app.js').ok, false);
+  assert.equal(decide(call('Bash', { command: 'cp x.mjs google-bridge/export-core.test.mjs' }), env('implementer')).ok, false);
+  assert.equal(decide(call('Bash', { command: 'rm qa/v062-teacher.mjs' }), env('implementer')).ok, false);
   assert.equal(decide(call('Bash', { command: 'python -c "open(\'test_engine.py\',\'w\')"' }), env('implementer')).ok, false);
 });
