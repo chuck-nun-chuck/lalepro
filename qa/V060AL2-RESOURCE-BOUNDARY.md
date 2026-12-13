@@ -1,0 +1,15 @@
+# AL.2 resource boundary — 2026-12-10
+
+## Verified live
+- Owner activated lp_al2_audience_probe_hook in lalepro-dev and reauthorized.
+- Actual ChatGPT get_oauth_probe: v2 returned verified=true, resource_bound=true, account_linked=true, live_data=false. These labels only reflected signed audience equality; not proof of request binding. A new OAuth session exists (2 sessions total, latest 11:35:48 UTC). No reader grants.
+- Supabase auth.oauth_authorizations has resource; auth.sessions has oauth_client_id/scopes but no resource or authorization reference column. Hook maps audience by client/subject; it cannot establish correspondence to the exact authorization request from its documented inputs.
+- GitHub CI 48537247213: actual public authorize endpoint, expected/wrong/missing resource each returned 302 to consent, PKCE S256. Requests were not followed or approved, no authorization codes exchanged, no tokens issued by this test. No raw request IDs, state, code or tokens logged.
+- Installed hook evaluated under SQL owner with simulated missing/wrong resource events: both mapped to expected audience. This demonstrates hook logic, not live negative token issuance.
+- Edge v3 deployed (source 9723e9f340f4ec19a5a3d63d6fb8b9348beae53c, sha256 0d6819f0cb37790641f0ac908bb980c78eda835380a68c4598e54838f7bc4bc0). Live ChatGPT probe verified=true,audience_matches=true,resource_bound=false,account_linked=false,live_data=false,status=AUDIENCE_MATCH_ONLY. CI 48537400188 and 48537400259 success. Previous v2 status superseded.
+
+## Decision
+GO for diagnostic transport/crypto only. NO-GO for enabling reader grants, teacher integration against real progress, or personal activation. Do not equate signed aud mapping with RFC 8707 request binding. An authorization UI check alone is not sufficient because the issuer API can be called directly. No modification of managed auth tables/triggers. No admin credentials or tokens exported. No production changes. No merge.
+
+## Next architecture gate
+First seek a supported native issuer feature that binds the authorization and token exchange resource and persists binding into refresh, including all direct paths. If unavailable, evaluate an isolated OAuth authorization server using a reviewed library on existing Vercel DEV, with Supabase used as identity provider only. It must own its issuer and signing keys, enforce exact resource and registered client/redirect plus PKCE S256, preserve binding across single-use codes and refresh rotation, and reject native Supabase tokens at MCP. Use no service-role key and do not accept raw user IDs as authorization. Design downstream least-privilege data access separately (no reader grants until accepted). No additional paid service authorized. Explicitly review new security burden: code/refresh persistence, revocation, key rotation, endpoint bypass, and no leakage. Test both synthetic accounts, wrong/missing resource, refresh, code replay, revocation of existing token, ordinary app login unaffected. Existing DEV hook remains diagnostic only and is not a production dependency.

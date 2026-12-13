@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-INTRO-A1A2",
+  "title": "Знакомство и общение",
+  "level_note": "A1: 41 карточка. A2: 9 карточек, отдельное включение уровня после приёмки.",
+  "topics": [
+    {
+      "id": "introductions_socializing",
+      "title": "Знакомство и общение",
+      "parent": "social_interaction"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-INTRO-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el nombre",
+      "meaning": "Имя",
+      "examples": [
+        {
+          "text": "Mi nombre es Laura.",
+          "translation": "Меня зовут Лаура."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el apellido",
+      "meaning": "Фамилия",
+      "examples": [
+        {
+          "text": "Mi apellido es García.",
+          "translation": "Моя фамилия Гарсия."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "buenos días",
+      "meaning": "Доброе утро",
+      "examples": [
+        {
+          "text": "Buenos días, Marta.",
+          "translation": "Доброе утро, Марта."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Cómo te llamas?",
+      "meaning": "Как тебя зовут?",
+      "examples": [
+        {
+          "text": "Hola, soy Leo. ¿Cómo te llamas?",
+          "translation": "Привет, я Лео. Как тебя зовут?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "de nada",
+      "meaning": "Не за что",
+      "examples": [
+        {
+          "text": "—Gracias por tu ayuda. —De nada.",
+          "translation": "— Спасибо за помощь. — Не за что."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Qué tal?",
+      "meaning": "Как дела?",
+      "examples": [
+        {
+          "text": "Hola, Ana. ¿Qué tal?",
+          "translation": "Привет, Ана. Как дела?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el país",
+      "meaning": "Страна",
+      "examples": [
+        {
+          "text": "¿De qué país eres?",
+          "translation": "Из какой ты страны?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "la ciudad",
+      "meaning": "Город",
+      "examples": [
+        {
+          "text": "Vivo en una ciudad pequeña.",
+          "translation": "Я живу в небольшом городе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "hasta luego",
+      "meaning": "До встречи",
+      "examples": [
+        {
+          "text": "Hasta luego, nos vemos mañana.",
+          "translation": "До встречи, увидимся завтра."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "Te presento a Ana.",
+      "meaning": "Познакомься, это Ана.",
+      "examples": [
+        {
+          "text": "—Pablo, te presento a Ana. —Encantado.",
+          "translation": "— Пабло, познакомься, это Ана. — Очень приятно."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el idioma",
+      "meaning": "Язык",
+      "examples": [
+        {
+          "text": "¿Qué idiomas hablas?",
+          "translation": "На каких языках ты говоришь?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el español",
+      "meaning": "Испанский язык",
+      "examples": [
+        {
+          "text": "Estudio español todos los días.",
+          "translation": "Я учу испанский каждый день."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "ser de",
+      "meaning": "Быть родом из",
+      "examples": [
+        {
+          "text": "Soy de Ucrania.",
+          "translation": "Я из Украины."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Dónde vives?",
+      "meaning": "Где ты живёшь?",
+      "examples": [
+        {
+          "text": "Yo vivo en Bilbao. ¿Dónde vives?",
+          "translation": "Я живу в Бильбао. А ты где живёшь?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "llevar poco tiempo aquí",
+      "meaning": "Быть здесь недавно",
+      "examples": [
+        {
+          "text": "Llevo poco tiempo aquí, solo dos semanas.",
+          "translation": "Я здесь недавно, всего две недели."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿A qué te dedicas?",
+      "meaning": "Чем ты занимаешься?",
+      "examples": [
+        {
+          "text": "Yo trabajo en una tienda. ¿A qué te dedicas?",
+          "translation": "Я работаю в магазине. А ты чем занимаешься?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el acento",
+      "meaning": "Акцент",
+      "examples": [
+        {
+          "text": "Tienes un acento muy bonito.",
+          "translation": "У тебя очень красивый акцент."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "la palabra",
+      "meaning": "Слово",
+      "examples": [
+        {
+          "text": "No entiendo esta palabra.",
+          "translation": "Я не понимаю это слово."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "aprender español",
+      "meaning": "Учить испанский",
+      "examples": [
+        {
+          "text": "Quiero aprender español para hablar con mis vecinos.",
+          "translation": "Я хочу выучить испанский, чтобы общаться с соседями."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Hablas inglés?",
+      "meaning": "Ты говоришь по-английски?",
+      "examples": [
+        {
+          "text": "Perdona, ¿hablas inglés?",
+          "translation": "Извини, ты говоришь по-английски?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el vecino",
+      "meaning": "Сосед",
+      "examples": [
+        {
+          "text": "Mi vecino se llama Pablo.",
+          "translation": "Моего соседа зовут Пабло."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "la compañera",
+      "meaning": "Коллега (женщина)",
+      "examples": [
+        {
+          "text": "Ana es mi compañera de trabajo.",
+          "translation": "Ана — моя коллега."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "por primera vez",
+      "meaning": "В первый раз",
+      "examples": [
+        {
+          "text": "Estoy en Bilbao por primera vez.",
+          "translation": "Я в Бильбао впервые."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "No he entendido.",
+      "meaning": "Я не понял(а).",
+      "examples": [
+        {
+          "text": "Perdona, no he entendido. ¿Puedes repetirlo?",
+          "translation": "Извини, я не понял(а). Можешь повторить?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "un poco de",
+      "meaning": "Немного чего-либо",
+      "examples": [
+        {
+          "text": "Hablo un poco de francés.",
+          "translation": "Я немного говорю по-французски."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Qué significa esto?",
+      "meaning": "Что это значит?",
+      "examples": [
+        {
+          "text": "Perdona, ¿qué significa esto?",
+          "translation": "Извини, что это значит?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el amigo",
+      "meaning": "Друг",
+      "examples": [
+        {
+          "text": "Este es mi amigo Dani.",
+          "translation": "Это мой друг Дани."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "la gente",
+      "meaning": "Люди",
+      "examples": [
+        {
+          "text": "Aquí la gente es muy amable.",
+          "translation": "Здесь люди очень приветливые."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "hablar más despacio",
+      "meaning": "Говорить медленнее",
+      "examples": [
+        {
+          "text": "¿Puedes hablar más despacio?",
+          "translation": "Можешь говорить помедленнее?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Cómo se dice esto en español?",
+      "meaning": "Как это сказать по-испански?",
+      "examples": [
+        {
+          "text": "¿Cómo se dice esto en español? En ruso se dice «ручка».",
+          "translation": "Как это сказать по-испански? По-русски это «ручка»."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "la pregunta",
+      "meaning": "Вопрос",
+      "examples": [
+        {
+          "text": "Tengo una pregunta para ti.",
+          "translation": "У меня к тебе вопрос."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "la respuesta",
+      "meaning": "Ответ",
+      "examples": [
+        {
+          "text": "No sé la respuesta.",
+          "translation": "Я не знаю ответа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "en voz alta",
+      "meaning": "Вслух",
+      "examples": [
+        {
+          "text": "Lee mi nombre en voz alta.",
+          "translation": "Прочитай моё имя вслух."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Cómo se escribe tu apellido?",
+      "meaning": "Как пишется твоя фамилия?",
+      "examples": [
+        {
+          "text": "Perdona, ¿cómo se escribe tu apellido? Es para la lista.",
+          "translation": "Извини, как пишется твоя фамилия? Это для списка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "tomar algo",
+      "meaning": "Выпить чего-нибудь",
+      "examples": [
+        {
+          "text": "¿Vamos a tomar algo después de clase?",
+          "translation": "Сходим что-нибудь выпить после занятия?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Me puede ayudar?",
+      "meaning": "Вы можете мне помочь?",
+      "examples": [
+        {
+          "text": "Perdone, ¿me puede ayudar? No entiendo esta palabra.",
+          "translation": "Извините, вы можете мне помочь? Я не понимаю это слово."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "la ayuda",
+      "meaning": "Помощь",
+      "examples": [
+        {
+          "text": "Gracias por tu ayuda.",
+          "translation": "Спасибо за помощь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "el número",
+      "meaning": "Номер (телефона)",
+      "examples": [
+        {
+          "text": "Te doy mi número.",
+          "translation": "Дам тебе свой номер."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "quedar con alguien",
+      "meaning": "Договариваться о встрече с кем-либо",
+      "examples": [
+        {
+          "text": "He quedado con Ana a las seis.",
+          "translation": "Мы с Аной договорились встретиться в шесть."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Me das tu número?",
+      "meaning": "Дашь свой номер?",
+      "examples": [
+        {
+          "text": "¿Me das tu número? Así te puedo llamar.",
+          "translation": "Дашь свой номер? Так я смогу тебе позвонить."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "vivir",
+      "meaning": "Жить",
+      "examples": [
+        {
+          "text": "Vivo cerca de aquí.",
+          "translation": "Я живу недалеко отсюда."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "entender",
+      "meaning": "Понимать",
+      "examples": [
+        {
+          "text": "Entiendo un poco de español.",
+          "translation": "Я немного понимаю по-испански."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "estar en contacto",
+      "meaning": "Быть на связи",
+      "examples": [
+        {
+          "text": "Estamos en contacto por correo.",
+          "translation": "Мы общаемся по электронной почте."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "¿Te viene bien mañana?",
+      "meaning": "Тебе удобно завтра?",
+      "examples": [
+        {
+          "text": "Hoy no puedo. ¿Te viene bien mañana?",
+          "translation": "Сегодня я не могу. Тебе удобно завтра?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "mandar un mensaje",
+      "meaning": "Отправить сообщение",
+      "examples": [
+        {
+          "text": "Te mando un mensaje esta tarde.",
+          "translation": "Я напишу тебе сегодня после обеда."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "Me tengo que ir.",
+      "meaning": "Мне пора идти.",
+      "examples": [
+        {
+          "text": "Me tengo que ir. Mañana hablamos.",
+          "translation": "Мне пора идти. Завтра поговорим."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "repetir",
+      "meaning": "Повторять",
+      "examples": [
+        {
+          "text": "¿Puedes repetir el nombre?",
+          "translation": "Можешь повторить имя?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "deletrear",
+      "meaning": "Называть по буквам",
+      "examples": [
+        {
+          "text": "Voy a deletrear mi apellido.",
+          "translation": "Я назову свою фамилию по буквам."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "por teléfono",
+      "meaning": "По телефону",
+      "examples": [
+        {
+          "text": "Hablamos por teléfono mañana.",
+          "translation": "Завтра поговорим по телефону."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-INTRO-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "introductions_socializing"
+      ],
+      "text": "Que tengas un buen día.",
+      "meaning": "Хорошего дня!",
+      "examples": [
+        {
+          "text": "Hasta luego. Que tengas un buen día.",
+          "translation": "До встречи. Хорошего дня!"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

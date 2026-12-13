@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-ADMIN-A1A2",
+  "title": "Документы и государственные учреждения",
+  "level_note": "A1: 35; A2: 15. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "documents_public_offices",
+      "title": "Документы и государственные учреждения",
+      "parent": "everyday_services"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-ADMIN-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el ayuntamiento",
+      "meaning": "Мэрия",
+      "examples": [
+        {
+          "text": "El ayuntamiento está en la plaza mayor.",
+          "translation": "Мэрия находится на главной площади."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la comisaría",
+      "meaning": "Отделение полиции",
+      "examples": [
+        {
+          "text": "La comisaría está al final de la calle.",
+          "translation": "Отделение полиции находится в конце улицы."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la cita previa",
+      "meaning": "Предварительная запись на приём",
+      "examples": [
+        {
+          "text": "Quiero saber si atienden con cita previa.",
+          "translation": "Я хочу узнать, принимают ли по предварительной записи."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Hace falta pedir cita?",
+      "meaning": "Нужно ли записаться на приём?",
+      "examples": [
+        {
+          "text": "Para hablar con alguien en esta oficina, ¿hace falta pedir cita?",
+          "translation": "Чтобы поговорить с кем-нибудь в этом учреждении, нужно записаться на приём?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "pedir cita por internet",
+      "meaning": "Записаться на приём через интернет",
+      "examples": [
+        {
+          "text": "Hoy voy a pedir cita por internet.",
+          "translation": "Сегодня я запишусь на приём через интернет."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Hay alguna cita libre esta semana?",
+      "meaning": "Есть ли свободное время для приёма на этой неделе?",
+      "examples": [
+        {
+          "text": "¿Hay alguna cita libre esta semana? El jueves me va bien.",
+          "translation": "Можно записаться на этой неделе? Четверг мне подходит."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el mostrador",
+      "meaning": "Стойка",
+      "examples": [
+        {
+          "text": "Pregunta en el mostrador de la entrada.",
+          "translation": "Спроси у стойки при входе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la ventanilla",
+      "meaning": "Окошко приёма",
+      "examples": [
+        {
+          "text": "La ventanilla dos está cerrada.",
+          "translation": "Второе окошко закрыто."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "cambiar la fecha de la cita",
+      "meaning": "Перенести дату приёма",
+      "examples": [
+        {
+          "text": "Necesito cambiar la fecha de la cita.",
+          "translation": "Мне нужно перенести дату приёма."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "Vengo para la cita de las diez.",
+      "meaning": "Я пришёл(-ла) на приём к десяти.",
+      "examples": [
+        {
+          "text": "Buenos días. Vengo para la cita de las diez.",
+          "translation": "Доброе утро. Я на приём к десяти."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el funcionario",
+      "meaning": "Госслужащий",
+      "examples": [
+        {
+          "text": "Un funcionario revisa el formulario.",
+          "translation": "Сотрудник учреждения проверяет бланк."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la tasa",
+      "meaning": "Государственная пошлина",
+      "examples": [
+        {
+          "text": "¿Dónde puedo pagar la tasa de este trámite?",
+          "translation": "Где можно оплатить пошлину за эту процедуру?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "sacar un número",
+      "meaning": "Взять талон очереди",
+      "examples": [
+        {
+          "text": "Saco un número y espero mi turno.",
+          "translation": "Я беру талон и жду своей очереди."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿En qué ventanilla tengo que esperar?",
+      "meaning": "У какого окошка мне ждать?",
+      "examples": [
+        {
+          "text": "Tengo este número. ¿En qué ventanilla tengo que esperar?",
+          "translation": "У меня этот номер. У какого окошка мне ждать?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el documento de identidad",
+      "meaning": "Удостоверение личности",
+      "examples": [
+        {
+          "text": "He dejado mi documento de identidad en casa.",
+          "translation": "Я оставил(а) удостоверение личности дома."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Dónde puedo recoger el documento?",
+      "meaning": "Где можно забрать документ?",
+      "examples": [
+        {
+          "text": "Me han dicho que está listo. ¿Dónde puedo recoger el documento?",
+          "translation": "Мне сказали, что он готов. Где можно забрать документ?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el documento",
+      "meaning": "Документ",
+      "examples": [
+        {
+          "text": "Tengo el documento en la mochila.",
+          "translation": "Документ у меня в рюкзаке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el pasaporte",
+      "meaning": "Паспорт",
+      "examples": [
+        {
+          "text": "Mi pasaporte está en casa.",
+          "translation": "Мой паспорт дома."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la fecha de nacimiento",
+      "meaning": "Дата рождения",
+      "examples": [
+        {
+          "text": "He puesto mal mi fecha de nacimiento.",
+          "translation": "Я неправильно указал(а) дату рождения."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Aquí tengo que poner mi firma?",
+      "meaning": "Мне нужно расписаться здесь?",
+      "examples": [
+        {
+          "text": "Perdone, ¿aquí tengo que poner mi firma?",
+          "translation": "Извините, мне нужно расписаться здесь?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la fotocopia",
+      "meaning": "Ксерокопия",
+      "examples": [
+        {
+          "text": "Esta es una fotocopia del pasaporte.",
+          "translation": "Это ксерокопия паспорта."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el original",
+      "meaning": "Оригинал документа",
+      "examples": [
+        {
+          "text": "Aquí está el original, no es una copia.",
+          "translation": "Вот оригинал, это не копия."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el lugar de nacimiento",
+      "meaning": "Место рождения",
+      "examples": [
+        {
+          "text": "No entiendo la casilla de lugar de nacimiento.",
+          "translation": "Я не понимаю поле «Место рождения»."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Qué significa esta casilla?",
+      "meaning": "Что означает это поле?",
+      "examples": [
+        {
+          "text": "Ya he rellenado casi todo. ¿Qué significa esta casilla?",
+          "translation": "Я уже почти всё заполнил(а). Что означает это поле?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la dirección postal",
+      "meaning": "Почтовый адрес",
+      "examples": [
+        {
+          "text": "¿Puedo escribir aquí mi dirección postal?",
+          "translation": "Можно здесь указать мой почтовый адрес?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Puedo escribirlo a mano?",
+      "meaning": "Можно написать это от руки?",
+      "examples": [
+        {
+          "text": "No tengo impresora. ¿Puedo escribirlo a mano?",
+          "translation": "У меня нет принтера. Можно написать это от руки?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el formulario",
+      "meaning": "Бланк",
+      "examples": [
+        {
+          "text": "El formulario tiene dos páginas.",
+          "translation": "В бланке две страницы."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la casilla",
+      "meaning": "Поле бланка",
+      "examples": [
+        {
+          "text": "La última casilla está vacía.",
+          "translation": "Последнее поле пустое."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "rellenar un formulario",
+      "meaning": "Заполнить бланк",
+      "examples": [
+        {
+          "text": "Voy a rellenar el formulario ahora.",
+          "translation": "Я сейчас заполню бланк."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Me falta algún documento?",
+      "meaning": "Мне не хватает какого-нибудь документа?",
+      "examples": [
+        {
+          "text": "Aquí tiene lo que he traído. ¿Me falta algún documento?",
+          "translation": "Вот всё, что я принёс(ла). Мне не хватает какого-нибудь документа?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la firma",
+      "meaning": "Подпись",
+      "examples": [
+        {
+          "text": "No veo la firma en esta página.",
+          "translation": "Я не вижу подписи на этой странице."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el sello",
+      "meaning": "Печать на документе",
+      "examples": [
+        {
+          "text": "El sello está al final del documento.",
+          "translation": "Печать стоит в конце документа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "hacer una copia",
+      "meaning": "Сделать копию",
+      "examples": [
+        {
+          "text": "Voy a hacer una copia de la última página.",
+          "translation": "Я сделаю копию последней страницы."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Le vale una fotocopia?",
+      "meaning": "Ксерокопия подойдёт?",
+      "examples": [
+        {
+          "text": "No llevo el original. ¿Le vale una fotocopia?",
+          "translation": "У меня нет с собой оригинала. Ксерокопия подойдёт?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "presentar una solicitud",
+      "meaning": "Подать заявление",
+      "examples": [
+        {
+          "text": "Quiero presentar una solicitud en persona.",
+          "translation": "Я хочу подать заявление лично."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Se puede hacer por internet?",
+      "meaning": "Можно сделать это через интернет?",
+      "examples": [
+        {
+          "text": "No puedo venir por la mañana. ¿Se puede hacer por internet?",
+          "translation": "Я не могу прийти утром. Можно сделать это через интернет?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la solicitud",
+      "meaning": "Заявление",
+      "examples": [
+        {
+          "text": "Mi solicitud está en revisión.",
+          "translation": "Моё заявление рассматривают."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el justificante",
+      "meaning": "Подтверждающий документ",
+      "examples": [
+        {
+          "text": "He recibido un justificante por correo electrónico.",
+          "translation": "Я получил(а) подтверждающий документ по электронной почте."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la sede electrónica",
+      "meaning": "Официальный портал учреждения",
+      "examples": [
+        {
+          "text": "Busco el formulario en la sede electrónica del ayuntamiento.",
+          "translation": "Я ищу бланк на официальном портале мэрии."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "No he recibido la confirmación.",
+      "meaning": "Я не получил(а) подтверждение.",
+      "examples": [
+        {
+          "text": "Pedí cita ayer, pero no he recibido la confirmación.",
+          "translation": "Я записался(-ась) вчера, но не получил(а) подтверждение."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el trámite",
+      "meaning": "Административная процедура",
+      "examples": [
+        {
+          "text": "Hoy voy a preguntar por ese trámite.",
+          "translation": "Сегодня я спрошу об этой процедуре."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el padrón",
+      "meaning": "Муниципальный реестр жителей",
+      "examples": [
+        {
+          "text": "En el ayuntamiento me han hablado del padrón.",
+          "translation": "В мэрии мне рассказали о муниципальном реестре жителей."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "la firma electrónica",
+      "meaning": "Электронная подпись",
+      "examples": [
+        {
+          "text": "No encuentro la opción de firma electrónica.",
+          "translation": "Я не могу найти опцию электронной подписи."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Cómo puedo corregir un dato?",
+      "meaning": "Как исправить одно из указанных сведений?",
+      "examples": [
+        {
+          "text": "He escrito mal el código postal. ¿Cómo puedo corregir un dato?",
+          "translation": "Я неправильно указал(а) почтовый индекс. Как исправить эти данные?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el número de expediente",
+      "meaning": "Номер дела",
+      "examples": [
+        {
+          "text": "El número de expediente aparece en la primera página.",
+          "translation": "Номер дела указан на первой странице."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Puedo consultar el estado de mi solicitud?",
+      "meaning": "Можно узнать статус моего заявления?",
+      "examples": [
+        {
+          "text": "Tengo el número de expediente. ¿Puedo consultar el estado de mi solicitud?",
+          "translation": "У меня есть номер дела. Можно узнать статус моего заявления?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "firmar",
+      "meaning": "Подписывать",
+      "examples": [
+        {
+          "text": "Firme al final de la página, por favor.",
+          "translation": "Подпишите внизу страницы, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "adjuntar",
+      "meaning": "Прикреплять файл",
+      "examples": [
+        {
+          "text": "No consigo adjuntar el archivo.",
+          "translation": "У меня не получается прикрепить файл."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "el volante de empadronamiento",
+      "meaning": "Справка о регистрации по месту жительства",
+      "examples": [
+        {
+          "text": "Quiero saber dónde puedo pedir un volante de empadronamiento.",
+          "translation": "Я хочу узнать, где можно запросить справку о регистрации по месту жительства."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-ADMIN-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "documents_public_offices"
+      ],
+      "text": "¿Me puede dar un justificante?",
+      "meaning": "Можете выдать мне подтверждающий документ?",
+      "examples": [
+        {
+          "text": "He entregado el formulario. ¿Me puede dar un justificante?",
+          "translation": "Я передал(а) бланк. Можете выдать мне подтверждающий документ?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

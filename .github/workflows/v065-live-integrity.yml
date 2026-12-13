@@ -1,0 +1,36 @@
+name: v0.6.5 live deployment integrity
+on:
+  push:
+    branches: [v060-ai-teacher]
+    paths: [.github/workflows/v065-live-integrity.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4138fbeaf0e9a97e8b33985edd0309caff4e44dd
+          path: candidate-source
+      - uses: actions/checkout@v4
+        with:
+          ref: 41d929f4a8a8771960ecfebba7ea7d68993b5eb8
+          path: baseline-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          (cd candidate-source && node personal/learning/build.mjs dist-personal --personal && cd dist-personal && sha256sum --check SHA256SUMS)
+          (cd baseline-source && node personal/learning/build.mjs dist-personal --personal && cd dist-personal && sha256sum --check SHA256SUMS)
+          deployed="$(node --input-type=module -e 'const r=await fetch("https://lalepro-personal.pages.dev/release.json",{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error("HTTP "+r.status);const m=await r.json();if(m.version==="0.6.5"&&m.build==="e2f031b661f97a12eaa9f641"&&m.source_commit==="4138fbeaf0e9a97e8b33985edd0309caff4e44dd")console.log("candidate");else if(m.version==="0.5.5"&&m.build==="9bed1b032ff38b6675738119"&&m.source_commit==="41d929f4a8a8771960ecfebba7ea7d68993b5eb8")console.log("baseline");else throw Error("Unexpected deployed manifest")')"
+          if [ "$deployed" = candidate ]; then
+            node qa/learning-live-integrity.mjs candidate-source/dist-personal 4138fbeaf0e9a97e8b33985edd0309caff4e44dd e2f031b661f97a12eaa9f641 --personal 0.6.5
+            echo "PASS deployed v0.6.5 candidate integrity; physical acceptance still pending"
+          else
+            node qa/learning-live-integrity.mjs baseline-source/dist-personal 41d929f4a8a8771960ecfebba7ea7d68993b5eb8 9bed1b032ff38b6675738119 --personal 0.5.5
+            echo "PASS deployed v0.5.5 baseline integrity; v0.6.5 NOT deployed"
+          fi

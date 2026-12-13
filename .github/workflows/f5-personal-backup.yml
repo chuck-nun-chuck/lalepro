@@ -1,0 +1,68 @@
+name: F5 Personal Backup and Recovery
+on:
+  push:
+    branches: [v044f-personal-pilot]
+    paths:
+      - 'supabase/personal/personal_backup_v2.py'
+      - 'supabase/personal/test_personal_backup_v2.py'
+      - 'qa/f5-personal-capture.mjs'
+      - 'qa/f5-rehearse.py'
+      - '.github/workflows/f5-personal-backup.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-personal-qa
+  cancel-in-progress: false
+jobs:
+  offline:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r supabase/requirements-v044e2.txt
+      - run: |
+          python -m unittest discover -s supabase/personal -p test_personal_backup_v2.py -v
+          python -m unittest discover -s supabase -p 'test_backup*.py' -v
+          python test_engine.py
+          git diff --exit-code
+  browser-rehearsal:
+    needs: offline
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: lalepro-personal-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0424d4a4cded07c844a17c26356395c0ebb0f260
+          path: accepted-pages-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r supabase/requirements-v044e2.txt
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify pinned public deployment before credentials
+        run: |
+          (cd accepted-pages-source && node personal/build.mjs dist-personal)
+          node qa/f32-live-integrity.mjs accepted-pages-source/dist-personal
+          node --check qa/f5-personal-capture.mjs
+      - name: Actual synthetic backup and isolated restore
+        env:
+          PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
+          PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}
+        run: |
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf -- "$work"' EXIT
+          node qa/f5-personal-capture.mjs "$work/capture" accepted-pages-source/dist-personal
+          python qa/f5-rehearse.py "$work/capture"

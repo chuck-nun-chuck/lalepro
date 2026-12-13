@@ -1,0 +1,77 @@
+name: v0.5.5 personal release
+on:
+  push:
+    branches: [v050-personal-learning]
+    paths:
+      - personal/learning/**
+      - qa/v055-*
+      - .github/workflows/v055-personal.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: laleproqa
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d laleproqa"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: local-ci-only
+      PGDATABASE: laleproqa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          psql -v ON_ERROR_STOP=1 -f qa/v050-mock-auth.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v044f3_schema.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v044f31_seed.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v050_settings_candidate.sql
+          python qa/v050-seed-candidate.py > "$RUNNER_TEMP/qa-seed.sql"
+          psql -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/qa-seed.sql"
+          psql -v ON_ERROR_STOP=1 -f qa/v055-owner-admission-test.sql
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: |
+          node personal/learning/build.mjs dist-personal --personal
+          for f in dist-personal/*.js; do node --check "$f"; done
+          node personal/learning/build.mjs dist-personal-repeat --personal
+          diff -r dist-personal dist-personal-repeat
+          (cd dist-personal && sha256sum --check SHA256SUMS)
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf -- "$work"' EXIT
+          node qa/v050-browser.mjs dist-personal "$work/downloads" --personal
+          python qa/v050-restore-test.py "$work/downloads" --personal
+      - name: Package exact owner build
+        run: (cd dist-personal && zip -X ../lalepro-v055-personal.zip *)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lalepro-v055-personal
+          path: lalepro-v055-personal.zip
+          retention-days: 7
+          if-no-files-found: error

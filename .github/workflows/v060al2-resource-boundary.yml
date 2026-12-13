@@ -1,0 +1,32 @@
+name: AL2 resource request boundary
+on:
+  push:
+    branches: [v060al2-secure-readonly]
+    paths: ['.github/workflows/v060al2-resource-boundary.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Observe authorization preflight only (no login or token exchange)
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {randomBytes,createHash} from 'node:crypto';
+          const issuer='https://mbciqpgsyxgamdxxlwtw.supabase.co/auth/v1';
+          const resource='https://mbciqpgsyxgamdxxlwtw.supabase.co/functions/v1/lalepro-al2-auth';
+          const consentOrigin='https://lalepro-al2-dev-consent.vercel.app';
+          for (const [label,target] of [['expected',resource],['wrong','https://invalid.example/al2-boundary'],['missing',null]]) {
+            const verifier=randomBytes(32).toString('base64url');
+            const url=new URL(issuer+'/oauth/authorize');
+            url.search=new URLSearchParams({response_type:'code',client_id:'8546c8b1-7c4c-4496-bef4-8c9b50ea3bdf',redirect_uri:'https://chatgpt.com/connector/oauth/Ck-n3oSlvCBL',scope:'openid',state:randomBytes(32).toString('base64url'),code_challenge:createHash('sha256').update(verifier).digest('base64url'),code_challenge_method:'S256',...(target?{resource:target}:{})});
+            const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(15000)});
+            let consent=false;
+            const location=r.headers.get('location');
+            if(location){const u=new URL(location,url);consent=u.origin===consentOrigin&&u.searchParams.has('authorization_id');}
+            console.log(JSON.stringify({case:label,status:r.status,redirect_to_consent:consent,token_exchanged:false}));
+            if(label==='expected')assert.equal(consent,true,'expected resource must reach consent');
+          }
+          JS

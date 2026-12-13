@@ -1,0 +1,28 @@
+name: AL2 OAuth discovery
+on:
+  push:
+    branches: [v060al2-secure-readonly]
+    paths: ['.github/workflows/v060al2-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live public OAuth metadata without credentials
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='https://mbciqpgsyxgamdxxlwtw.supabase.co';
+          const issuer=origin+'/auth/v1';
+          const m=await fetch(origin+'/.well-known/oauth-authorization-server/auth/v1',{redirect:'error'});
+          assert.equal(m.status,200);
+          const j=await m.json();
+          assert.equal(j.issuer,issuer);
+          assert.equal(j.authorization_endpoint,issuer+'/oauth/authorize');
+          assert.equal(j.token_endpoint,issuer+'/oauth/token');
+          assert.ok(j.code_challenge_methods_supported.includes('S256'));
+          assert.ok(j.token_endpoint_auth_methods_supported.includes('none'));
+          console.log(JSON.stringify({issuer:j.issuer,authorization_endpoint:j.authorization_endpoint,token_endpoint:j.token_endpoint,token_endpoint_auth_methods_supported:j.token_endpoint_auth_methods_supported,code_challenge_methods_supported:j.code_challenge_methods_supported,scopes_supported:j.scopes_supported,authorization_response_iss_parameter_supported:j.authorization_response_iss_parameter_supported===true,registration_endpoint_advertised:!!j.registration_endpoint,client_id_metadata_document_supported:j.client_id_metadata_document_supported===true}));
+          JS

@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-HOME-A1A2",
+  "title": "Аренда жилья",
+  "level_note": "A1: 38; A2: 12. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "housing_rental",
+      "title": "Аренда жилья",
+      "parent": "housing"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-HOME-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el piso",
+      "meaning": "Квартира",
+      "examples": [
+        {
+          "text": "El piso tiene dos dormitorios.",
+          "translation": "В квартире две спальни."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el alquiler",
+      "meaning": "Арендная плата",
+      "examples": [
+        {
+          "text": "El alquiler es de novecientos euros al mes.",
+          "translation": "Арендная плата составляет девятьсот евро в месяц."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el piso de alquiler",
+      "meaning": "Квартира в аренду",
+      "examples": [
+        {
+          "text": "Busco un piso de alquiler en el centro.",
+          "translation": "Я ищу квартиру в аренду в центре."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Sigue disponible el piso?",
+      "meaning": "Квартира ещё сдаётся?",
+      "examples": [
+        {
+          "text": "Hola, le escribo por el anuncio. ¿Sigue disponible el piso?",
+          "translation": "Здравствуйте, пишу вам по объявлению. Квартира ещё сдаётся?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "una habitación individual",
+      "meaning": "Комната на одного",
+      "examples": [
+        {
+          "text": "Se alquila una habitación individual.",
+          "translation": "Сдаётся комната на одного."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Puedo ver el piso mañana?",
+      "meaning": "Можно посмотреть квартиру завтра?",
+      "examples": [
+        {
+          "text": "Hoy no puedo. ¿Puedo ver el piso mañana?",
+          "translation": "Сегодня я не могу. Можно посмотреть квартиру завтра?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el barrio",
+      "meaning": "Район города",
+      "examples": [
+        {
+          "text": "El barrio es tranquilo por la noche.",
+          "translation": "По ночам в этом районе тихо."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el edificio",
+      "meaning": "Здание",
+      "examples": [
+        {
+          "text": "El edificio tiene cinco plantas.",
+          "translation": "В здании пять этажей."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la cocina equipada",
+      "meaning": "Оборудованная кухня",
+      "examples": [
+        {
+          "text": "Busco un piso con cocina equipada.",
+          "translation": "Я ищу квартиру с оборудованной кухней."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Cuál es la dirección exacta?",
+      "meaning": "Какой точный адрес?",
+      "examples": [
+        {
+          "text": "¿Cuál es la dirección exacta del edificio?",
+          "translation": "Какой точный адрес здания?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la planta",
+      "meaning": "Этаж",
+      "examples": [
+        {
+          "text": "El piso está en la tercera planta.",
+          "translation": "Квартира на третьем этаже по испанской нумерации (обычно четвёртый от уровня улицы)."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el ascensor",
+      "meaning": "Лифт",
+      "examples": [
+        {
+          "text": "En el edificio no hay ascensor.",
+          "translation": "В здании нет лифта."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "un piso luminoso",
+      "meaning": "Светлая квартира",
+      "examples": [
+        {
+          "text": "Es un piso luminoso incluso por la tarde.",
+          "translation": "В квартире светло даже во второй половине дня."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿En qué planta está?",
+      "meaning": "На каком этаже?",
+      "examples": [
+        {
+          "text": "¿En qué planta está el piso del anuncio?",
+          "translation": "На каком этаже квартира из объявления?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la planta baja",
+      "meaning": "Первый этаж на уровне улицы",
+      "examples": [
+        {
+          "text": "El piso está en la planta baja.",
+          "translation": "Квартира находится на первом этаже, на уровне улицы."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Cuántos dormitorios tiene?",
+      "meaning": "Сколько в нём спален?",
+      "examples": [
+        {
+          "text": "Me interesa el piso. ¿Cuántos dormitorios tiene?",
+          "translation": "Меня интересует квартира. Сколько в ней спален?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el dormitorio",
+      "meaning": "Спальня",
+      "examples": [
+        {
+          "text": "El dormitorio da a la calle.",
+          "translation": "Окна спальни выходят на улицу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el salón",
+      "meaning": "Гостиная",
+      "examples": [
+        {
+          "text": "El salón tiene dos ventanas.",
+          "translation": "В гостиной два окна."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "un baño privado",
+      "meaning": "Отдельная ванная комната",
+      "examples": [
+        {
+          "text": "La habitación tiene un baño privado.",
+          "translation": "У комнаты отдельная ванная."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Da a la calle o al patio?",
+      "meaning": "Окна выходят на улицу или во двор?",
+      "examples": [
+        {
+          "text": "¿El dormitorio da a la calle o al patio?",
+          "translation": "Окна спальни выходят на улицу или во двор?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la cocina",
+      "meaning": "Кухня",
+      "examples": [
+        {
+          "text": "La cocina está al lado del salón.",
+          "translation": "Кухня рядом с гостиной."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el balcón",
+      "meaning": "Балкон",
+      "examples": [
+        {
+          "text": "El piso tiene un balcón pequeño.",
+          "translation": "В квартире есть небольшой балкон."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "con vistas al patio",
+      "meaning": "С видом во двор",
+      "examples": [
+        {
+          "text": "Es una habitación con vistas al patio.",
+          "translation": "Это комната с видом во двор."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Se admiten mascotas?",
+      "meaning": "Можно ли с домашними животными?",
+      "examples": [
+        {
+          "text": "Tengo un gato. ¿Se admiten mascotas?",
+          "translation": "У меня кошка. Можно ли с домашними животными?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "cerca del metro",
+      "meaning": "Рядом с метро",
+      "examples": [
+        {
+          "text": "Busco un piso cerca del metro.",
+          "translation": "Я ищу квартиру рядом с метро."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Cuánto se paga al mes?",
+      "meaning": "Сколько нужно платить в месяц?",
+      "examples": [
+        {
+          "text": "Me gusta la habitación. ¿Cuánto se paga al mes?",
+          "translation": "Мне нравится комната. Сколько нужно платить в месяц?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la terraza",
+      "meaning": "Терраса",
+      "examples": [
+        {
+          "text": "La terraza tiene sitio para una mesa.",
+          "translation": "На террасе есть место для стола."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la llave",
+      "meaning": "Ключ",
+      "examples": [
+        {
+          "text": "Esta llave abre la puerta del piso.",
+          "translation": "Этот ключ открывает дверь квартиры."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "los metros cuadrados",
+      "meaning": "Квадратные метры",
+      "examples": [
+        {
+          "text": "El anuncio no indica los metros cuadrados del piso.",
+          "translation": "В объявлении не указана площадь квартиры."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿El agua y la luz están incluidas?",
+      "meaning": "Вода и электричество включены?",
+      "examples": [
+        {
+          "text": "¿El agua y la luz están incluidas en el alquiler?",
+          "translation": "Вода и электричество включены в арендную плату?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la calefacción",
+      "meaning": "Отопление",
+      "examples": [
+        {
+          "text": "La calefacción no funciona.",
+          "translation": "Отопление не работает."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el anuncio",
+      "meaning": "Объявление",
+      "examples": [
+        {
+          "text": "En el anuncio hay fotos del piso.",
+          "translation": "В объявлении есть фотографии квартиры."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "con los gastos incluidos",
+      "meaning": "С включёнными дополнительными расходами",
+      "examples": [
+        {
+          "text": "Son ochocientos euros al mes, con los gastos incluidos.",
+          "translation": "Восемьсот евро в месяц, дополнительные расходы включены."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Cuánto hay que dejar de fianza?",
+      "meaning": "Сколько нужно оставить в залог?",
+      "examples": [
+        {
+          "text": "Antes de decidir, una pregunta: ¿cuánto hay que dejar de fianza?",
+          "translation": "Прежде чем решить, хочу спросить: сколько нужно оставить в залог?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el contrato de alquiler",
+      "meaning": "Договор аренды",
+      "examples": [
+        {
+          "text": "Quiero leer el contrato de alquiler con calma.",
+          "translation": "Я хочу спокойно прочитать договор аренды."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Puedo ver el contrato antes de firmar?",
+      "meaning": "Можно посмотреть договор перед подписанием?",
+      "examples": [
+        {
+          "text": "¿Puedo ver el contrato antes de firmar? Quiero leerlo en casa.",
+          "translation": "Можно посмотреть договор перед подписанием? Я хочу прочитать его дома."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la inmobiliaria",
+      "meaning": "Агентство недвижимости",
+      "examples": [
+        {
+          "text": "La inmobiliaria organiza las visitas al piso.",
+          "translation": "Агентство недвижимости организует просмотры квартиры."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el casero",
+      "meaning": "Арендодатель",
+      "examples": [
+        {
+          "text": "El casero vive en el mismo edificio.",
+          "translation": "Арендодатель живёт в том же здании."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "firmar el contrato",
+      "meaning": "Подписать договор",
+      "examples": [
+        {
+          "text": "El lunes vamos a firmar el contrato.",
+          "translation": "В понедельник мы подпишем договор."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Cuándo puedo entrar a vivir?",
+      "meaning": "Когда я могу заселиться?",
+      "examples": [
+        {
+          "text": "Si el piso está libre, ¿cuándo puedo entrar a vivir?",
+          "translation": "Если квартира свободна, когда я могу заселиться?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la fianza",
+      "meaning": "Залог при аренде",
+      "examples": [
+        {
+          "text": "La fianza no está incluida en el primer pago.",
+          "translation": "Залог не входит в первый платёж."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "el portal",
+      "meaning": "Подъезд",
+      "examples": [
+        {
+          "text": "Te espero en el portal del número quince.",
+          "translation": "Я жду тебя в подъезде дома номер пятнадцать."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "por adelantado",
+      "meaning": "Заранее (об оплате)",
+      "examples": [
+        {
+          "text": "¿Hay que pagar el primer mes por adelantado?",
+          "translation": "Нужно ли заранее оплатить первый месяц?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿Cuándo me entrega las llaves?",
+      "meaning": "Когда вы передадите мне ключи?",
+      "examples": [
+        {
+          "text": "Firmamos el jueves. ¿Cuándo me entrega las llaves?",
+          "translation": "Мы подписываем договор в четверг. Когда вы передадите мне ключи?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "entrar a vivir",
+      "meaning": "Заселиться",
+      "examples": [
+        {
+          "text": "Podemos entrar a vivir en enero.",
+          "translation": "Мы можем заселиться в январе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿A quién aviso si hay una avería?",
+      "meaning": "Кому сообщить в случае поломки?",
+      "examples": [
+        {
+          "text": "¿A quién aviso si hay una avería en el piso?",
+          "translation": "Кому сообщить, если в квартире что-то сломается?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "la mudanza",
+      "meaning": "Переезд",
+      "examples": [
+        {
+          "text": "La mudanza es el sábado.",
+          "translation": "Переезд в субботу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "amueblado",
+      "meaning": "Меблированный",
+      "examples": [
+        {
+          "text": "El piso está amueblado.",
+          "translation": "Квартира меблирована."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "compartir piso",
+      "meaning": "Жить в одной квартире с другими (совместная аренда)",
+      "examples": [
+        {
+          "text": "Comparto piso con dos estudiantes.",
+          "translation": "Я снимаю квартиру вместе с двумя студентами."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-HOME-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "housing_rental"
+      ],
+      "text": "¿El contrato es por un año?",
+      "meaning": "Договор на год?",
+      "examples": [
+        {
+          "text": "¿El contrato es por un año o por seis meses?",
+          "translation": "Договор на год или на полгода?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

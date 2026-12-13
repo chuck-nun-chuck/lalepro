@@ -1,0 +1,112 @@
+name: E4.6 Final Integration
+on:
+  push:
+    branches: [v044e46-final-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-e4-qa
+  cancel-in-progress: false
+jobs:
+  deterministic-fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test qa/e46-fixture.test.mjs
+  offline-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - if: success() || failure()
+        run: python -m pip install -r supabase/requirements-v044e2.txt
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_backup*.py' -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v044d_backup.py' -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v044e1_contract.py' -v
+      - if: success() || failure()
+        run: python test_engine.py
+      - if: success() || failure()
+        run: python -m unittest test_agent_bridge -v
+      - if: success() || failure()
+        run: python -m unittest discover -s supabase -p 'test_v043_agent.py' -v
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: lalepro-qa
+    steps:
+      - name: Validate dedicated QA secret
+        env:
+          QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}
+        run: |
+          if [ -z "$QA_PASSWORD" ]; then
+            echo '::error::Missing QA_SYNC_PASSWORD in GitHub Actions environment lalepro-qa. Configure the dedicated qa-sync account password before retrying.'
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: node --check qa/e4-smoke.mjs
+      - run: node qa/e4-smoke.mjs
+        env:
+          QA_EMAIL: qa-sync@lalepro.example
+          QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}
+  webkit-network-cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps webkit
+      - run: node qa/e46-webkit-network-cut.mjs
+  browser-backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: lalepro-qa
+    needs: [smoke, webkit-authenticated-cut]
+    if: ${{ !cancelled() }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r supabase/requirements-v044e2.txt
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium
+      - run: node qa/e46-browser-backup.mjs
+        env:
+          QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}
+  webkit-authenticated-cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: smoke
+    if: ${{ !cancelled() }}
+    environment: lalepro-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps webkit
+      - run: node qa/e46-webkit-authenticated-cut.mjs
+        env:
+          QA_EMAIL: qa-sync@lalepro.example
+          QA_PASSWORD: ${{ secrets.QA_SYNC_PASSWORD }}

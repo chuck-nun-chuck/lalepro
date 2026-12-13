@@ -1,0 +1,84 @@
+name: v0.5 learning candidate
+on:
+  push:
+    branches: [v050-personal-learning]
+    paths:
+      - personal/learning/**
+      - personal/web/**
+      - personal/rc/sw.template.js
+      - supabase/personal/v050_settings_candidate.sql
+      - qa/v050-*
+      - learning_history_backup.py
+      - learning_backup.py
+      - engine.py
+      - settings.json
+      - content/accepted/f4-v2/**
+      - .github/workflows/v050-candidate.yml
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: laleproqa
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d laleproqa"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: local-ci-only
+      PGDATABASE: laleproqa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          psql -v ON_ERROR_STOP=1 -f qa/v050-mock-auth.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v044f3_schema.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v044f31_seed.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v050_settings_candidate.sql
+          python qa/v050-seed-candidate.py > "$RUNNER_TEMP/qa-seed.sql"
+          psql -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/qa-seed.sql"
+          psql -v ON_ERROR_STOP=1 -f qa/v050-settings-test.sql
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: |
+          node personal/learning/build.mjs dist-learning
+          for f in dist-learning/*.js; do node --check "$f"; done
+          node personal/learning/build.mjs dist-learning-repeat
+          diff -r dist-learning dist-learning-repeat
+          (cd dist-learning && sha256sum --check SHA256SUMS)
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf -- "$work"' EXIT
+          node qa/v050-browser.mjs dist-learning "$work/downloads"
+          python qa/v050-restore-test.py "$work/downloads"
+      - name: Package QA-only candidate
+        run: (cd dist-learning && zip -X ../lalepro-v050-qa.zip *)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lalepro-v050-qa
+          path: lalepro-v050-qa.zip
+          retention-days: 7
+          if-no-files-found: error

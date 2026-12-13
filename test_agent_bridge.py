@@ -50,7 +50,7 @@ class BridgeTests(unittest.TestCase):
     def test_retry_and_conflict(self):
         p = self.apply()
         self.assertEqual(self.apply(p=p), p)
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ValueError):
             self.apply(p=p, events=self.events[:1])
 
     def test_stale_snapshot(self):
@@ -73,7 +73,7 @@ class BridgeTests(unittest.TestCase):
                 self.apply(events=events)
 
     def test_invalid_remedial(self):
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ValueError):
             self.apply(events=[self.events[2]])
 
     def test_protected_output(self):

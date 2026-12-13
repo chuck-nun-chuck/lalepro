@@ -1,0 +1,32 @@
+import nodeAssert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
+const dir=process.argv[2],read=n=>readFileSync(dir+"/"+n,"utf8");
+runInNewContext(["catalog.js","engine.js","features.js"].map(read).join("\n")+`
+const c=ACCEPTED_CATALOG,s={...BASE_SETTINGS,level:"A1",topic_ids:["cafe_restaurant"],direction:"forward",new_cards_percent:100,adaptive_load:true};
+let p={schema_version:1,revision:0,collection_id:c.collection_id,states:{},review_log:[],sessions:[],note:"Synthetic learning QA only"};
+const run=(day,rating)=>{
+ const sid="private-synthetic-"+p.revision,tasks=plan(c,s,p,day,sid).first_pass.slice(0,5);
+ nodeAssert.ok(tasks.length);
+ p=apply(c,s,p,{session_id:sid,date:day,base_revision:p.revision,events:tasks.map(t=>({...t,pass:1,rating}))});
+};
+let a=teacherAssignments(c,s,p,"2026-12-10");
+nodeAssert.equal(a.decision,"insufficient");nodeAssert.equal(a.practice.id,"cafe");nodeAssert.equal(a.practice.reason,"selected_program");
+nodeAssert.equal(a.lesson.first_pass,plan(c,s,p,"2026-12-10","compare").first_pass.length);
+let prompt=teacherHandoff(c,s,p,"2026-12-10");
+nodeAssert.ok(prompt.includes("занятий 0"));nodeAssert.ok(prompt.includes("нулевая выборка"));
+run("2026-12-08","unknown");run("2026-12-09","unknown");run("2026-12-10","unknown");
+const before=JSON.stringify([c,s,p]);
+a=teacherAssignments(c,s,p,"2026-12-10");
+nodeAssert.equal(a.decision,"reduce");nodeAssert.equal(a.practice.reason,"weak_topic");nodeAssert.equal(a.practice.id,"cafe");
+nodeAssert.equal(a.lesson.attempt_cap,plan(c,s,p,"2026-12-10","compare").attempt_cap);
+nodeAssert.equal(teacherAssignments(c,{...s,adaptive_load:false},p,"2026-12-10").practice.reason,"selected_program");
+nodeAssert.equal(teacherAssignments(c,{...s,level:"A2",topic_ids:["work_communication"]},p,"2026-12-10").practice.id,"work2");
+prompt=teacherHandoff(c,s,p,"2026-12-10");
+nodeAssert.ok(prompt.includes("занятий 3"));nodeAssert.ok(prompt.includes("не знаю 15"));
+for(const x of [p.note,p.sessions[0].session_id,p.review_log[0].card_id,"cafe_restaurant","2026-12-10","source_revision","token","revision"])nodeAssert.ok(!prompt.includes(x));
+nodeAssert.equal(JSON.stringify([c,s,p]),before);
+nodeAssert.throws(()=>teacherAssignments(c,s,p,"2026-12-09"));
+nodeAssert.throws(()=>teacherHandoff(c,s,p,"2026-12-09"));
+console.log("PASS local personal assignments, scope, sparse evidence, unchanged engine plan, aggregate-only handoff, no mutation");
+`,{nodeAssert,console});

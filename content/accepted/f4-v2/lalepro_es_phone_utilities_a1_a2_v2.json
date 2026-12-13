@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-UTIL-A1A2",
+  "title": "Телефон и бытовые услуги",
+  "level_note": "A1: 38; A2: 12. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "phone_utilities",
+      "title": "Телефон и бытовые услуги",
+      "parent": "everyday_services"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-UTIL-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el móvil",
+      "meaning": "Мобильный телефон",
+      "examples": [
+        {
+          "text": "No encuentro mi móvil.",
+          "translation": "Я не могу найти свой телефон."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la llamada",
+      "meaning": "Телефонный звонок",
+      "examples": [
+        {
+          "text": "Tengo una llamada a las diez.",
+          "translation": "У меня звонок в десять."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "dejar un recado",
+      "meaning": "Оставить сообщение через кого-либо",
+      "examples": [
+        {
+          "text": "¿Puedo dejar un recado para Alba?",
+          "translation": "Можно передать сообщение Альбе?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Con quién hablo?",
+      "meaning": "С кем я говорю?",
+      "examples": [
+        {
+          "text": "Buenos días. ¿Con quién hablo?",
+          "translation": "Доброе утро. С кем я говорю?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el buzón de voz",
+      "meaning": "Голосовая почта",
+      "examples": [
+        {
+          "text": "La llamada ha saltado al buzón de voz.",
+          "translation": "Вызов переключился на голосовую почту."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Está Marta?",
+      "meaning": "Можно Марту к телефону?",
+      "examples": [
+        {
+          "text": "Hola, soy Leo. ¿Está Marta?",
+          "translation": "Привет, это Лео. Марту можно к телефону?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el altavoz",
+      "meaning": "Динамик",
+      "examples": [
+        {
+          "text": "El altavoz del móvil suena muy bajo.",
+          "translation": "Динамик телефона звучит очень тихо."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el cargador",
+      "meaning": "Зарядное устройство",
+      "examples": [
+        {
+          "text": "He dejado el cargador en casa.",
+          "translation": "Я оставил(а) зарядку дома."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "cargar el móvil",
+      "meaning": "Зарядить телефон",
+      "examples": [
+        {
+          "text": "Voy a cargar el móvil antes de salir.",
+          "translation": "Я заряжу телефон перед выходом."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Me oyes bien?",
+      "meaning": "Ты меня хорошо слышишь?",
+      "examples": [
+        {
+          "text": "Estoy en la calle. ¿Me oyes bien?",
+          "translation": "Я на улице. Ты меня хорошо слышишь?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la tarjeta SIM",
+      "meaning": "Сим-карта",
+      "examples": [
+        {
+          "text": "La tarjeta SIM ya está en el móvil.",
+          "translation": "Сим-карта уже в телефоне."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la cobertura",
+      "meaning": "Покрытие мобильной сети",
+      "examples": [
+        {
+          "text": "En esta zona hay poca cobertura.",
+          "translation": "В этом районе слабый сигнал."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "sin permanencia",
+      "meaning": "Без обязательного срока пользования услугой",
+      "examples": [
+        {
+          "text": "Busco una tarifa sin permanencia.",
+          "translation": "Ищу тариф без обязательного срока пользования."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "No tengo cobertura.",
+      "meaning": "У меня нет мобильной связи.",
+      "examples": [
+        {
+          "text": "No tengo cobertura aquí. Te llamo al salir.",
+          "translation": "Здесь у меня нет связи. Позвоню тебе, когда выйду."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el modo avión",
+      "meaning": "Авиарежим",
+      "examples": [
+        {
+          "text": "Tengo el móvil en modo avión.",
+          "translation": "У меня телефон в авиарежиме."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Me puede llamar más tarde?",
+      "meaning": "Можете позвонить мне позже?",
+      "examples": [
+        {
+          "text": "Ahora no puedo hablar. ¿Me puede llamar más tarde?",
+          "translation": "Сейчас я не могу говорить. Можете позвонить мне позже?"
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "los datos",
+      "meaning": "Мобильный интернет",
+      "examples": [
+        {
+          "text": "Con los datos puedo conectarme fuera de casa.",
+          "translation": "С мобильным интернетом я могу выходить в сеть вне дома."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la tarifa",
+      "meaning": "Тариф",
+      "examples": [
+        {
+          "text": "Mi tarifa incluye llamadas.",
+          "translation": "В мой тариф входят звонки."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la llamada perdida",
+      "meaning": "Пропущенный звонок",
+      "examples": [
+        {
+          "text": "Tengo una llamada perdida de mi hermana.",
+          "translation": "У меня пропущенный звонок от сестры."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "Creo que se ha equivocado de número.",
+      "meaning": "Кажется, вы ошиблись номером.",
+      "examples": [
+        {
+          "text": "Aquí no vive nadie que se llame Pablo. Creo que se ha equivocado de número.",
+          "translation": "Здесь никто по имени Пабло не живёт. Кажется, вы ошиблись номером."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la contraseña",
+      "meaning": "Пароль",
+      "examples": [
+        {
+          "text": "Escribe la contraseña aquí.",
+          "translation": "Введи пароль здесь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la conexión",
+      "meaning": "Подключение к интернету",
+      "examples": [
+        {
+          "text": "La conexión va muy lenta esta mañana.",
+          "translation": "Сегодня утром интернет работает очень медленно."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "conectarse al wifi",
+      "meaning": "Подключиться к Wi-Fi",
+      "examples": [
+        {
+          "text": "Puedes conectarte al wifi desde el salón.",
+          "translation": "К Wi-Fi можно подключиться из гостиной."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "No me funciona internet.",
+      "meaning": "У меня не работает интернет.",
+      "examples": [
+        {
+          "text": "No me funciona internet desde ayer.",
+          "translation": "Со вчерашнего дня у меня не работает интернет."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la fibra óptica",
+      "meaning": "Оптоволокно",
+      "examples": [
+        {
+          "text": "En mi calle hay fibra óptica.",
+          "translation": "На моей улице есть оптоволоконный интернет."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Cuál es la clave del wifi?",
+      "meaning": "Какой пароль от Wi-Fi?",
+      "examples": [
+        {
+          "text": "Perdone, ¿cuál es la clave del wifi?",
+          "translation": "Извините, какой пароль от Wi-Fi?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la red",
+      "meaning": "Сеть (в контексте Wi-Fi)",
+      "examples": [
+        {
+          "text": "En casa usamos una red wifi privada.",
+          "translation": "Дома мы пользуемся закрытой сетью Wi-Fi."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el rúter",
+      "meaning": "Роутер",
+      "examples": [
+        {
+          "text": "El rúter está al lado de la tele.",
+          "translation": "Роутер стоит рядом с телевизором."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "sin señal",
+      "meaning": "Без сигнала",
+      "examples": [
+        {
+          "text": "El televisor se ha quedado sin señal.",
+          "translation": "Телевизор потерял сигнал."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Hay fibra en esta dirección?",
+      "meaning": "По этому адресу есть оптоволоконный интернет?",
+      "examples": [
+        {
+          "text": "Me acabo de mudar. ¿Hay fibra en esta dirección?",
+          "translation": "Я только что переехал(а). По этому адресу есть оптоволоконный интернет?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el enchufe",
+      "meaning": "Розетка",
+      "examples": [
+        {
+          "text": "Hay un enchufe debajo de la mesa.",
+          "translation": "Под столом есть розетка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la bombilla",
+      "meaning": "Лампочка",
+      "examples": [
+        {
+          "text": "Necesito una bombilla nueva para la lámpara.",
+          "translation": "Мне нужна новая лампочка для светильника."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el agua caliente",
+      "meaning": "Горячая вода",
+      "examples": [
+        {
+          "text": "Esta mañana no hay agua caliente.",
+          "translation": "Сегодня утром нет горячей воды."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "El grifo gotea.",
+      "meaning": "Кран капает.",
+      "examples": [
+        {
+          "text": "El grifo de la cocina gotea.",
+          "translation": "Из крана на кухне капает вода."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "cambiar una bombilla",
+      "meaning": "Заменить лампочку",
+      "examples": [
+        {
+          "text": "Voy a cambiar una bombilla del pasillo.",
+          "translation": "Я заменю лампочку в коридоре."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "No sale agua del grifo.",
+      "meaning": "Из крана не идёт вода.",
+      "examples": [
+        {
+          "text": "Desde esta mañana no sale agua del grifo.",
+          "translation": "С утра из крана не идёт вода."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el grifo",
+      "meaning": "Водопроводный кран",
+      "examples": [
+        {
+          "text": "Cierra el grifo, por favor.",
+          "translation": "Закрой кран, пожалуйста."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el mando",
+      "meaning": "Пульт",
+      "examples": [
+        {
+          "text": "El mando de la tele no funciona.",
+          "translation": "Пульт от телевизора не работает."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el corte de luz",
+      "meaning": "Отключение электричества",
+      "examples": [
+        {
+          "text": "Anoche hubo un corte de luz en todo el barrio.",
+          "translation": "Вчера вечером во всём районе отключили электричество."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "No puedo encender la calefacción.",
+      "meaning": "У меня не получается включить отопление.",
+      "examples": [
+        {
+          "text": "No puedo encender la calefacción y hace frío.",
+          "translation": "У меня не получается включить отопление, а дома холодно."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "la incidencia",
+      "meaning": "Заявка о неполадке",
+      "examples": [
+        {
+          "text": "Ya hay una incidencia abierta por el fallo de internet.",
+          "translation": "На сбой интернета уже оформлена заявка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el fontanero",
+      "meaning": "Сантехник",
+      "examples": [
+        {
+          "text": "El fontanero llega esta tarde.",
+          "translation": "Сантехник придёт сегодня после обеда."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "dar de baja un servicio",
+      "meaning": "Отключить услугу",
+      "examples": [
+        {
+          "text": "Quiero dar de baja el servicio de televisión.",
+          "translation": "Я хочу отключить услугу телевидения."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Cuándo puede venir el técnico?",
+      "meaning": "Когда может прийти мастер?",
+      "examples": [
+        {
+          "text": "El rúter no funciona. ¿Cuándo puede venir el técnico?",
+          "translation": "Роутер не работает. Когда может прийти мастер?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el número de cliente",
+      "meaning": "Номер клиента",
+      "examples": [
+        {
+          "text": "El número de cliente está en la primera página.",
+          "translation": "Номер клиента указан на первой странице."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Me puede enviar una copia de la factura?",
+      "meaning": "Можете прислать мне копию счёта?",
+      "examples": [
+        {
+          "text": "No encuentro el correo. ¿Me puede enviar una copia de la factura?",
+          "translation": "Я не могу найти письмо. Можете прислать мне копию счёта?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el contador",
+      "meaning": "Счётчик",
+      "examples": [
+        {
+          "text": "El contador del agua está en un armario del portal.",
+          "translation": "Счётчик воды находится в шкафу в подъезде."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el importe",
+      "meaning": "Сумма к оплате",
+      "examples": [
+        {
+          "text": "El importe de la factura aparece al final.",
+          "translation": "Сумма к оплате указана в конце счёта."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "el servicio técnico",
+      "meaning": "Техническая поддержка",
+      "examples": [
+        {
+          "text": "Voy a llamar al servicio técnico.",
+          "translation": "Я позвоню в техническую поддержку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-UTIL-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "phone_utilities"
+      ],
+      "text": "¿Me avisa antes de venir?",
+      "meaning": "Можете предупредить перед визитом?",
+      "examples": [
+        {
+          "text": "¿Me avisa antes de venir? Así puedo abrirle la puerta.",
+          "translation": "Можете предупредить перед визитом? Тогда я смогу открыть вам дверь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: F4 Content Acceptance
+on:
+  push:
+    branches: [v044f-personal-pilot]
+    paths:
+      - 'content/accepted/f4-v2/**'
+      - 'qa/f4-content-acceptance.py'
+      - 'qa/f4-content-parity.mjs'
+      - '.github/workflows/f4-content-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-content:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline schema, source reconstruction and Python/JS engine parity
+        run: |
+          node --check qa/f4-content-parity.mjs
+          python qa/f4-content-acceptance.py --candidate content/accepted/f4-v2
+          git diff --exit-code
