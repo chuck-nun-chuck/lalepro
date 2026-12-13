@@ -1,0 +1,2 @@
+- Предлагаю: в `docs/specs/2026-12-13-lalepro-mcp-design.md` уточнить, что фильтрация профиля через RLS даёт пустой результат и `NO_PROFILE` в Store, а `lp_commit_session` возвращает `PILOT_ACCESS_DENIED`. Это следует из решения гейта 1 для t8.
+- Предлагаю: в разделе Task 4 файла `docs/specs/2026-12-13-lalepro-mcp-plan.md` добавить `CATALOG_NOT_FOUND` и `UPSTREAM_ERROR`, чтобы перечисление кодов совпадало с контрактом, принятым на гейте 1 для t8.
