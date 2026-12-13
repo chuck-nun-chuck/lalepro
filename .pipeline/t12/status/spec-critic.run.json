@@ -1,0 +1,14 @@
+{
+  "role": "spec-critic",
+  "task": "t12",
+  "rc": 0,
+  "at": "20261213T213944",
+  "output": ".pipeline/t12/runs/spec-critic-20261213T213944.jsonl",
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\n  \"status\": \"DONE\",\n  \"summary\": \"t12, стадия 1b, раунд 2 — PASS. Проверены 25 критериев и решения владельца на гейте 1. F1 и F2 закрыты. Блокирующих замечаний нет. Одно неблокирующее замечание F3 касается пропущенного аргумента t12 в команде гейта 2. Отчёт в .pipeline/t12/spec_review.json.\"\n}",
+  "error": null,
+  "resets": null
+}
