@@ -1,0 +1,1 @@
+{"status":"DONE","summary":"8 видимых тестов AC-1…AC-8 в mcp/engine-host.test.mjs (путь задан в spec.md), 3 heldout в .pipeline/t6/heldout/. Красный прогон: failed 8, passed 0, все — ERR_MODULE_NOT_FOUND на mcp/engine-host.mjs. Heldout не запускались: импорт и корень репо рассчитаны на запуск из mcp/. Линтера и форматтера в проекте не найдено."}

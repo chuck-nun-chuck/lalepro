@@ -1,0 +1,16 @@
+{
+  "task_id": "t6",
+  "round": 1,
+  "verdict": "PASS",
+  "findings": [
+    {
+      "id": "T6-1",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-01",
+      "evidence": "mcp/engine-host.test.mjs::AC-1: loadEngine отдаёт семь функций — «const E = await loadEngine();». Вспомогательная функция «const loadEngine = async (...args) => (await import('./engine-host.mjs')).loadEngine(...args);» дожидается результата экспорта. Тест пропустит async function loadEngine(), которая возвращает Promise с объектом из семи функций. По AC-1 эти функции должны быть доступны сразу у результата E = loadEngine().",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "В AC-1 получить экспорт через const { loadEngine } = await import('./engine-host.mjs') и проверить семь функций у const E = loadEngine() без await."
+    }
+  ]
+}
