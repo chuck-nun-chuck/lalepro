@@ -1,0 +1,95 @@
+name: F7 Personal Release Candidate
+on:
+  push:
+    branches: [v044f-personal-pilot]
+    paths:
+      - 'personal/rc/**'
+      - 'personal/build-rc.mjs'
+      - 'qa/f7-*'
+      - 'supabase/personal/restore_rc.py'
+      - '.github/workflows/f7-release-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lalepro-personal-qa
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r supabase/requirements-v044e2.txt
+      - run: |
+          node personal/build-rc.mjs dist-personal-rc
+          for f in dist-personal-rc/*.js; do node --check "$f"; done
+          node qa/f7-static.mjs dist-personal-rc
+          node personal/build-rc.mjs dist-personal-rc-repeat
+          diff -r dist-personal-rc dist-personal-rc-repeat
+          (cd dist-personal-rc && sha256sum --check SHA256SUMS)
+          python -m unittest discover -s supabase/personal -p test_personal_backup_v2.py -v
+          python qa/f4-content-acceptance.py --candidate content/accepted/f4-v2
+          python qa/f7-catalog-admission.py dist-personal-catalog
+          git diff --exit-code
+      - name: Package exact static RC and separate catalog registry
+        run: |
+          (cd dist-personal-rc && zip -X ../lalepro-personal-f7-rc1.zip SHA256SUMS _headers app.js backup.js core.js engine.js index.html recovery.js release.json style.css sw.js)
+          (cd dist-personal-catalog && zip -X ../lalepro-catalog-f7-candidate.zip registry.json catalog-v1.json catalog-v2.json initial-settings-v0.json)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lalepro-personal-f7-rc1
+          path: lalepro-personal-f7-rc1.zip
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lalepro-catalog-f7-candidate
+          path: lalepro-catalog-f7-candidate.zip
+          retention-days: 7
+          if-no-files-found: error
+  browser:
+    needs: build
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r supabase/requirements-v044e2.txt
+      - run: npm install --prefix qa --no-save --ignore-scripts playwright@1.58.2
+      - run: qa/node_modules/.bin/playwright install --with-deps chromium webkit
+      - run: |
+          node personal/build-rc.mjs dist-personal-rc
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf -- "$work"' EXIT
+          node qa/f7-browser-export.mjs dist-personal-rc "$work/downloads"
+          python qa/f7-browser-restore.py "$work/downloads" dist-personal-rc/release.json
+  auth:
+    needs: build
+    if: github.ref == 'refs/heads/v044f-personal-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: lalepro-personal-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node qa/f7-session-policy.mjs
+        env:
+          PERSONAL_QA_PUBLISHABLE_KEY: ${{ secrets.PERSONAL_QA_PUBLISHABLE_KEY }}
+          PERSONAL_QA_B_PASSWORD: ${{ secrets.PERSONAL_QA_B_PASSWORD }}

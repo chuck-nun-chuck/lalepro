@@ -1,0 +1,31 @@
+import nodeAssert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
+const dir=process.argv[2],read=n=>readFileSync(dir+"/"+n,"utf8");
+runInNewContext(["catalog.js","engine.js","features.js"].map(read).join("\n")+`
+const c=ACCEPTED_CATALOG,s=BASE_SETTINGS;
+let p={schema_version:1,revision:0,collection_id:c.collection_id,states:{},review_log:[],sessions:[],note:"Synthetic learning QA only"};
+const run=(day,rating,repeat)=>{
+ const sid="week-"+p.revision,t=plan(c,s,p,day,sid).first_pass[0];
+ const events=[{...t,pass:1,rating}];if(repeat)events.push({...t,pass:2,rating:repeat});
+ p=apply(c,s,p,{session_id:sid,date:day,base_revision:p.revision,events});
+};
+let w=teacherCalendarWeek(c,s,p,"2026-12-07");
+nodeAssert.equal(w.window_start,"2026-12-07");nodeAssert.equal(w.sessions,0);
+nodeAssert.equal(w.first_pass.known_percent,null);nodeAssert.equal(w.retry.known_percent,null);
+run("2026-12-06","known");run("2026-12-07","unknown","known");run("2026-12-13","known");
+const before=JSON.stringify([c,s,p]);
+w=teacherCalendarWeek(c,s,p,"2026-12-13");
+nodeAssert.equal(w.window_start,"2026-12-07");nodeAssert.equal(w.sessions,2);nodeAssert.equal(w.days,2);
+nodeAssert.equal(w.first_pass.sample,2);nodeAssert.equal(w.first_pass.known_percent,50);
+nodeAssert.equal(w.retry.sample,1);nodeAssert.equal(w.retry.known_percent,100);
+nodeAssert.equal(w.directions["es-ru"].sample+w.directions["ru-es"].sample,2);
+nodeAssert.equal(w.source_revision,3);nodeAssert.equal(JSON.stringify([c,s,p]),before);
+nodeAssert.throws(()=>teacherCalendarWeek(c,s,p,"2026-12-12"));
+w=teacherCalendarWeek(c,s,p,"2026-12-14");
+nodeAssert.equal(w.window_start,"2026-12-14");nodeAssert.equal(w.sessions,0);
+nodeAssert.equal(w.first_pass.known_percent,null);
+w=teacherCalendarWeek(c,s,p,"2027-01-03");nodeAssert.equal(w.window_start,"2026-12-28");
+w=teacherCalendarWeek(c,s,p,"2027-03-28");nodeAssert.equal(w.window_start,"2027-03-22");
+console.log("PASS calendar week: Monday/Sunday, year/DST boundary, separate retry, no mutation");
+`,{nodeAssert,console});

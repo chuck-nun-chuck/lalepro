@@ -1,0 +1,850 @@
+{
+  "schema_version": 1,
+  "stage": "f.4",
+  "candidate_version": 2,
+  "status": "candidate_not_imported",
+  "base_commit": "d5a41f03943ae5583920f53f76a873add18639d2",
+  "source_archive_sha256": "5b76b6dab83f999b2e22042ea48e401108f5ac03ae82ac14f08013ca3f1bbe9d",
+  "source_archive_verified_entries": 14,
+  "base_cards_sha256": "73c070a37346106628f610bb2f524c15554d92d7be97870c8efafb9e4acf4adc",
+  "base_settings_sha256": "0efed3946a796497420093f53a474e514e9c6fe06a8b4462d2b21f5f6da58d7e",
+  "engine_python_git_blob": "58e9521b96540c13940c3396e8f5db7269548e2d",
+  "engine_js_git_blob": "d21addfc24726e45378524140fbbc63a30878032",
+  "modules": [
+    {
+      "file": "lalepro_es_car_service_a1_a2_v2.json",
+      "source_file": "lalepro_es_car_service_a1_a2_v1.json",
+      "source_sha256": "6108a91118a3ad23aef91b5478ecef1b341e269a22db2ecfc64cf2969e863775",
+      "candidate_sha256": "8785f5d68714ed886454b508c5e7f1e225d8d554b132b7bd3cf3227303012eaa",
+      "git_blob": "9e012e1baa2900498ae495b48ecbe72890beb3a5",
+      "collection_id": "ES-CAR-A1A2",
+      "cards": 50,
+      "changed": 2,
+      "level_counts": {
+        "A1": 34,
+        "A2": 16
+      }
+    },
+    {
+      "file": "lalepro_es_city_transport_a1_a2_v2.json",
+      "source_file": "lalepro_es_city_transport_a1_a2_v1.json",
+      "source_sha256": "85988c2f530903cef4e79424f87ff9954b3055a28b53972552db485090ab90a6",
+      "candidate_sha256": "0b3cf0bb19f0b3ece817b31169591fe70479b345ce79d8f41eaf6ae1cc762637",
+      "git_blob": "864a1b6929d4be1bab8990cd17d614f7d9213196",
+      "collection_id": "ES-CITY-A1A2",
+      "cards": 50,
+      "changed": 3,
+      "level_counts": {
+        "A1": 37,
+        "A2": 13
+      }
+    },
+    {
+      "file": "lalepro_es_daily_routine_a1_a2_v2.json",
+      "source_file": "lalepro_es_daily_routine_a1_a2_v1.json",
+      "source_sha256": "13ce5280168af20775daa0e89595ac3d50a3c7f8a6642d757ae0a4cc2388436d",
+      "candidate_sha256": "3ec4056624ae8e305e52aea4176602a54b3f1205397b18962df48431e1df26d6",
+      "git_blob": "c54ec3bd25699f5c1c2b33e347a19fd1e2b8fee4",
+      "collection_id": "ES-DAILY-A1A2",
+      "cards": 50,
+      "changed": 2,
+      "level_counts": {
+        "A1": 37,
+        "A2": 13
+      }
+    },
+    {
+      "file": "lalepro_es_documents_public_offices_a1_a2_v2.json",
+      "source_file": "lalepro_es_documents_public_offices_a1_a2_v1.json",
+      "source_sha256": "5ef6f4728c3d13898667136511ab23c23ed3a2178cf3111e4ef70a60cb43fb59",
+      "candidate_sha256": "8c86cd2cab22d8c975a24ee47765fc3516aa7182cf3250d464ef753ee6c11082",
+      "git_blob": "bfb581d598cd0dad3976c27a838a80d1449a6a64",
+      "collection_id": "ES-ADMIN-A1A2",
+      "cards": 50,
+      "changed": 3,
+      "level_counts": {
+        "A1": 35,
+        "A2": 15
+      }
+    },
+    {
+      "file": "lalepro_es_dog_walks_a1_a2_v2.json",
+      "source_file": "lalepro_es_dog_walks_a1_a2_v1.json",
+      "source_sha256": "c0e881dd631931e541db337f39970b00b91ffeb9ecbb66ef24eff4394c91564e",
+      "candidate_sha256": "41d29251ddf6332f9d62774440b8f8edd963f53efb7d7b500789f41945bdf673",
+      "git_blob": "e182cdd6e7e35a454a80c9977d3497355357c854",
+      "collection_id": "ES-DOG-A1A2",
+      "cards": 50,
+      "changed": 6,
+      "level_counts": {
+        "A1": 37,
+        "A2": 13
+      }
+    },
+    {
+      "file": "lalepro_es_housing_rental_a1_a2_v2.json",
+      "source_file": "lalepro_es_housing_rental_a1_a2_v1.json",
+      "source_sha256": "e234336765e2b54f5d61eb3badd169b3e045c016f3a1ef937ec17a14dd05361b",
+      "candidate_sha256": "1c12d46492b2f2b1dc954b7adff08f51a1bcd0f88112b28e44e50ccd8747f47f",
+      "git_blob": "8f4db2e88eb8cc23a66731b68a4b7bab44c440f4",
+      "collection_id": "ES-HOME-A1A2",
+      "cards": 50,
+      "changed": 4,
+      "level_counts": {
+        "A1": 38,
+        "A2": 12
+      }
+    },
+    {
+      "file": "lalepro_es_intro_a1_a2_v2.json",
+      "source_file": "lalepro_es_intro_a1_a2_v1.json",
+      "source_sha256": "adc69c1a1a8e3a6971991e34c54f6aba58fe8409651850d18e59e540a62ce982",
+      "candidate_sha256": "81e253ba567210ea3e04d77c9ac615d08527663aab9d931fb7b4141b2e789f31",
+      "git_blob": "ce560d396923adc8873a6c89f6f63fdda901a4ac",
+      "collection_id": "ES-INTRO-A1A2",
+      "cards": 50,
+      "changed": 3,
+      "level_counts": {
+        "A1": 41,
+        "A2": 9
+      }
+    },
+    {
+      "file": "lalepro_es_pharmacy_health_a1_a2_v2.json",
+      "source_file": "lalepro_es_pharmacy_health_a1_a2_v1.json",
+      "source_sha256": "6b727401b1b3840e0e8e36e00bb16ed0791ee3c6a220876639057e7b1ecda4db",
+      "candidate_sha256": "f059c82e4c1172680b8150ff3722ef63d82c6fad10411507687fbc8b12474aad",
+      "git_blob": "49e205864dd68dbc11d33cb12c9d4a03de48b0ca",
+      "collection_id": "ES-HEALTH-A1A2",
+      "cards": 50,
+      "changed": 3,
+      "level_counts": {
+        "A1": 38,
+        "A2": 12
+      }
+    },
+    {
+      "file": "lalepro_es_phone_utilities_a1_a2_v2.json",
+      "source_file": "lalepro_es_phone_utilities_a1_a2_v1.json",
+      "source_sha256": "d1c90d52d90f907f2e1a14b492e9e546d51c5090304624f0f6825881b8a3a9dd",
+      "candidate_sha256": "96d65dcc22411eb03237758cf7a67f2f3609c1fee5a37fe16698e092ba05efe2",
+      "git_blob": "f527a5f0d583cc450f03b76067434cf1176cfa09",
+      "collection_id": "ES-UTIL-A1A2",
+      "cards": 50,
+      "changed": 4,
+      "level_counts": {
+        "A1": 38,
+        "A2": 12
+      }
+    },
+    {
+      "file": "lalepro_es_shopping_a1_a2_v2.json",
+      "source_file": "lalepro_es_shopping_a1_a2_v1.json",
+      "source_sha256": "73bf66607bc64f7ca0a169622961783a1f858724f61a865663c759ff896de075",
+      "candidate_sha256": "9fc32db26fb87144c5a9df68e9a637ad73fe51dce6ae36d0a2d32d1f64c9a281",
+      "git_blob": "03b4ceb961cfe78626deb2385f507141f8f259fc",
+      "collection_id": "ES-SHOP-A1A2",
+      "cards": 50,
+      "changed": 3,
+      "level_counts": {
+        "A1": 38,
+        "A2": 12
+      }
+    },
+    {
+      "file": "lalepro_es_work_communication_a1_a2_v2.json",
+      "source_file": "lalepro_es_work_communication_a1_a2_v1.json",
+      "source_sha256": "dd44dce256bb9b7d8315e35a9eba7d11592b308287a619ac1e7968efe0c53918",
+      "candidate_sha256": "668f45ad0ac3a3aebee536c8cba1e373732ca350718c92fd4cf45970d15866fd",
+      "git_blob": "bf89147bb77b830155b918ea63ee3677b82c68a2",
+      "collection_id": "ES-WORK-A1A2",
+      "cards": 50,
+      "changed": 4,
+      "level_counts": {
+        "A1": 37,
+        "A2": 13
+      }
+    }
+  ],
+  "catalog": {
+    "file": "catalog_candidate_v2.json",
+    "sha256": "07f377279698bba18342b2fe029924c72110cafd836ab16965bcac59a00697bd",
+    "git_blob": "169ef87832498876697886b22c1b555a2eaf8073",
+    "collection_id": "ES-CAFE-A1",
+    "cards": 600,
+    "level_counts": {
+      "A1": 460,
+      "A2": 140
+    },
+    "type_counts": {
+      "word": 240,
+      "chunk": 180,
+      "phrase": 180
+    }
+  },
+  "review": {
+    "new_cards_read": 550,
+    "changed_cards": 37,
+    "unchanged_new_cards": 513,
+    "base_cards_unchanged": 50,
+    "normalized_duplicate_ids": 0,
+    "normalized_duplicate_es": 0,
+    "normalized_duplicate_ru": 0,
+    "changes": [
+      {
+        "id": "ES-ADMIN-004",
+        "reason": "Запись на приём, без добавления категоричности «обязательно заранее».",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Обязательно записываться заранее?",
+          "examples": [
+            {
+              "text": "Para hablar con alguien en esta oficina, ¿hace falta pedir cita?",
+              "translation": "Чтобы поговорить с кем-нибудь в этом офисе, нужно записываться заранее?"
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Нужно ли записаться на приём?",
+          "examples": [
+            {
+              "text": "Para hablar con alguien en esta oficina, ¿hace falta pedir cita?",
+              "translation": "Чтобы поговорить с кем-нибудь в этом учреждении, нужно записаться на приём?"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-ADMIN-006",
+        "reason": "Естественная русская формулировка вопроса о свободной записи.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Есть свободное время для записи на этой неделе?"
+        },
+        "after": {
+          "meaning": "Есть ли свободное время для приёма на этой неделе?"
+        }
+      },
+      {
+        "id": "ES-ADMIN-044",
+        "reason": "dato — отдельное сведение; естественная подсказка к исправлению введённых данных.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Как исправить одно из сведений?"
+        },
+        "after": {
+          "meaning": "Как исправить одно из указанных сведений?"
+        }
+      },
+      {
+        "id": "ES-CAR-035",
+        "reason": "revisión в автосервисе — осмотр/плановое обслуживание, не обязательная ITV.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Проверка состояния автомобиля",
+          "examples": [
+            {
+              "text": "La revisión del coche tarda una hora.",
+              "translation": "Проверка состояния машины занимает час."
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Плановая проверка автомобиля",
+          "examples": [
+            {
+              "text": "La revisión del coche tarda una hora.",
+              "translation": "Плановая проверка машины занимает час."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-CAR-046",
+        "reason": "depósito — топливный бак, не обязательно бензиновый.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Где крышка бензобака?",
+          "examples": [
+            {
+              "text": "Es un coche de alquiler. ¿Dónde está el tapón del depósito?",
+              "translation": "Машина арендованная. Где крышка бензобака?"
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Где крышка топливного бака?",
+          "examples": [
+            {
+              "text": "Es un coche de alquiler. ¿Dónde está el tapón del depósito?",
+              "translation": "Это арендованная машина. Где крышка топливного бака?"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-CITY-015",
+        "reason": "queda a mano derecha — находится справа, не обязательно будущее время.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "La oficina de turismo queda a mano derecha.",
+              "translation": "Туристический офис будет справа."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "La oficina de turismo queda a mano derecha.",
+              "translation": "Туристический офис находится справа."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-CITY-033",
+        "reason": "bajarse del metro — выйти из поезда метро; не обязательно покинуть станцию.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Выйти из метро",
+          "examples": [
+            {
+              "text": "Nos bajamos del metro en la última parada.",
+              "translation": "Мы выходим из метро на конечной."
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Выйти из вагона метро",
+          "examples": [
+            {
+              "text": "Nos bajamos del metro en la última parada.",
+              "translation": "Мы выходим из вагона метро на конечной."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-CITY-037",
+        "reason": "Вокзальный контекст: номер платформы, а не порядковый номер по расположению.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "El tren sale del andén dos.",
+              "translation": "Поезд отправляется со второй платформы."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "El tren sale del andén dos.",
+              "translation": "Поезд отправляется с платформы номер два."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-DAILY-017",
+        "reason": "sueño в контексте tener sueño — желание спать, не сновидение.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Сонливость"
+        },
+        "after": {
+          "meaning": "Сонливость (желание спать)"
+        }
+      },
+      {
+        "id": "ES-DAILY-035",
+        "reason": "Пример A1 без ненужного сослагательного наклонения; тот же целевой оборот.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "Abro la ventana para que entre aire fresco.",
+              "translation": "Я открываю окно, чтобы впустить свежий воздух."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "Abro la ventana por la mañana.",
+              "translation": "Я открываю окно утром."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-DOG-006",
+        "reason": "Контекст собаки вынесен в подсказку для однозначного обратного направления.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Сколько ей лет?"
+        },
+        "after": {
+          "meaning": "Сколько ей лет (о собаке)?"
+        }
+      },
+      {
+        "id": "ES-DOG-014",
+        "reason": "Естественная русская формулировка с явным контекстом, согласование с «собака».",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Можно его погладить?"
+        },
+        "after": {
+          "meaning": "Можно погладить собаку?"
+        }
+      },
+      {
+        "id": "ES-DOG-020",
+        "reason": "Грамматический род perro в испанском и собака в русском различается; подсказка контекстна.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Он очень спокойный."
+        },
+        "after": {
+          "meaning": "Он очень спокойный (о псе)."
+        }
+      },
+      {
+        "id": "ES-DOG-023",
+        "reason": "Устранение омографии в русской подсказке «писать».",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Писать"
+        },
+        "after": {
+          "meaning": "Писать (мочиться, разг.)"
+        }
+      },
+      {
+        "id": "ES-DOG-039",
+        "reason": "Нейтральное описание действия с разрешением владельца вместо общего совета подходить к незнакомой собаке.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "Es mejor acercarse despacio a un perro que no conoces.",
+              "translation": "К незнакомой собаке лучше подходить медленно."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "Me acerco despacio cuando el dueño me da permiso.",
+              "translation": "Я подхожу медленно, когда хозяин разрешает."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-DOG-049",
+        "reason": "al otro lado — на другой стороне, не обязательно на дальнем конце.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "La zona canina está al otro lado del parque.",
+              "translation": "Площадка для собак находится на другом конце парка."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "La zona canina está al otro lado del parque.",
+              "translation": "Площадка для собак находится на другой стороне парка."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-HEALTH-009",
+        "reason": "Tarjeta sanitaria — идентификационная карта доступа к медпомощи, не история болезни (Ministerio de Sanidad).",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Медицинская карточка пациента",
+          "examples": [
+            {
+              "text": "No encuentro mi tarjeta sanitaria.",
+              "translation": "Не могу найти свою медицинскую карточку."
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Карта для получения медицинской помощи",
+          "examples": [
+            {
+              "text": "No encuentro mi tarjeta sanitaria.",
+              "translation": "Не могу найти свою карту для получения медицинской помощи."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-HEALTH-016",
+        "reason": "Естественный вопрос о длительности боли.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "С каких пор у вас болит?",
+          "examples": [
+            {
+              "text": "¿Desde cuándo le duele? —Desde anoche.",
+              "translation": "С каких пор у вас болит? — Со вчерашнего вечера."
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Как давно у вас болит?",
+          "examples": [
+            {
+              "text": "¿Desde cuándo le duele? —Desde anoche.",
+              "translation": "Как давно у вас болит? — Со вчерашнего вечера."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-HEALTH-039",
+        "reason": "Естественный русский эквивалент tener fiebre, без кальки «иметь».",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Иметь повышенную температуру"
+        },
+        "after": {
+          "meaning": "Быть с повышенной температурой"
+        }
+      },
+      {
+        "id": "ES-HOME-011",
+        "reason": "Различие нумерации этажей: planta baja обычно уровень улицы; tercera planta обычно четвёртый этаж от улицы (INE).",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "El piso está en la tercera planta.",
+              "translation": "Квартира находится на третьем этаже."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "El piso está en la tercera planta.",
+              "translation": "Квартира на третьем этаже по испанской нумерации (обычно четвёртый от уровня улицы)."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-HOME-013",
+        "reason": "por la tarde — вторая половина дня, а не просто «днём».",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "Es un piso luminoso incluso por la tarde.",
+              "translation": "В квартире светло даже днём."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "Es un piso luminoso incluso por la tarde.",
+              "translation": "В квартире светло даже во второй половине дня."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-HOME-033",
+        "reason": "incluidos означает, что расходы уже включены, а не будут доплачены.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "С учётом дополнительных расходов"
+        },
+        "after": {
+          "meaning": "С включёнными дополнительными расходами"
+        }
+      },
+      {
+        "id": "ES-HOME-049",
+        "reason": "compartir piso — совместное проживание; в модуле аренды это совместная аренда.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Снимать квартиру вместе с другими"
+        },
+        "after": {
+          "meaning": "Жить в одной квартире с другими (совместная аренда)"
+        }
+      },
+      {
+        "id": "ES-INTRO-022",
+        "reason": "Женский род compañera и рабочее значение отражены в обратной подсказке.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Коллега"
+        },
+        "after": {
+          "meaning": "Коллега (женщина)"
+        }
+      },
+      {
+        "id": "ES-INTRO-038",
+        "reason": "Пример относится к телефонному номеру; ограничить значение по контексту.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Номер"
+        },
+        "after": {
+          "meaning": "Номер (телефона)"
+        }
+      },
+      {
+        "id": "ES-INTRO-048",
+        "reason": "deletrear — называть буквы по порядку, не произносить слово послогово.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Произносить по буквам",
+          "examples": [
+            {
+              "text": "Voy a deletrear mi apellido.",
+              "translation": "Я произнесу свою фамилию по буквам."
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Называть по буквам",
+          "examples": [
+            {
+              "text": "Voy a deletrear mi apellido.",
+              "translation": "Я назову свою фамилию по буквам."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-SHOP-009",
+        "reason": "fecha — конкретная дата, а не длительность срока (RAE).",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Срок годности (дата)"
+        },
+        "after": {
+          "meaning": "Дата окончания срока годности"
+        }
+      },
+      {
+        "id": "ES-SHOP-017",
+        "reason": "docena = 12 единиц, пояснение полезно для русскоязычного A1/A2 (RAE).",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Дюжина"
+        },
+        "after": {
+          "meaning": "Дюжина (12 штук)"
+        }
+      },
+      {
+        "id": "ES-SHOP-028",
+        "reason": "Естественный перевод коротких по длине брюк.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "Estos pantalones me quedan cortos.",
+              "translation": "Эти брюки мне коротки."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "Estos pantalones me quedan cortos.",
+              "translation": "Эти брюки мне коротковаты."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-UTIL-006",
+        "reason": "Телефонная реплика: естественная русская подсказка, а не вопрос о нахождении у аппарата.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Марта у телефона?"
+        },
+        "after": {
+          "meaning": "Можно Марту к телефону?"
+        }
+      },
+      {
+        "id": "ES-UTIL-016",
+        "reason": "llamar — позвонить, повторный звонок не обязателен.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Можете перезвонить мне позже?",
+          "examples": [
+            {
+              "text": "Ahora no puedo hablar. ¿Me puede llamar más tarde?",
+              "translation": "Сейчас я не могу говорить. Можете перезвонить мне позже?"
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Можете позвонить мне позже?",
+          "examples": [
+            {
+              "text": "Ahora no puedo hablar. ¿Me puede llamar más tarde?",
+              "translation": "Сейчас я не могу говорить. Можете позвонить мне позже?"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-UTIL-027",
+        "reason": "red — сеть; беспроводная сеть лишь конкретный контекст примера.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Беспроводная сеть"
+        },
+        "after": {
+          "meaning": "Сеть (в контексте Wi-Fi)"
+        }
+      },
+      {
+        "id": "ES-UTIL-034",
+        "reason": "gotea — капает; подсказка ближе к естественной бытовой речи.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Из крана капает вода."
+        },
+        "after": {
+          "meaning": "Кран капает."
+        }
+      },
+      {
+        "id": "ES-WORK-001",
+        "reason": "Различие испанской и русской нумерации этажей (INE).",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "examples": [
+            {
+              "text": "La oficina está en la segunda planta.",
+              "translation": "Офис находится на втором этаже."
+            }
+          ]
+        },
+        "after": {
+          "examples": [
+            {
+              "text": "La oficina está en la segunda planta.",
+              "translation": "Офис на втором этаже по испанской нумерации (обычно третий от уровня улицы)."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-WORK-020",
+        "reason": "compartir la pantalla — поделиться экраном, функция видеосвязи.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Можешь показать свой экран?",
+          "examples": [
+            {
+              "text": "¿Puedes compartir la pantalla? No veo el documento.",
+              "translation": "Можешь показать свой экран? Я не вижу документ."
+            }
+          ]
+        },
+        "after": {
+          "meaning": "Можешь поделиться экраном?",
+          "examples": [
+            {
+              "text": "¿Puedes compartir la pantalla? No veo el documento.",
+              "translation": "Можешь поделиться экраном? Я не вижу документ."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-WORK-029",
+        "reason": "Уточнён канал отправки: correo неоднозначно; электронная почта — исходное целевое значение.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "text": "enviar por correo",
+          "examples": [
+            {
+              "text": "Te lo puedo enviar por correo.",
+              "translation": "Могу отправить тебе это по электронной почте."
+            }
+          ]
+        },
+        "after": {
+          "text": "enviar por correo electrónico",
+          "examples": [
+            {
+              "text": "Te lo puedo enviar por correo electrónico.",
+              "translation": "Могу отправить тебе это по электронной почте."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ES-WORK-033",
+        "reason": "fecha de entrega — конкретная дата сдачи, а не период.",
+        "old_content_version": 1,
+        "new_content_version": 2,
+        "before": {
+          "meaning": "Срок сдачи"
+        },
+        "after": {
+          "meaning": "Дата сдачи"
+        }
+      }
+    ]
+  }
+}

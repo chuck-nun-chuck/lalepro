@@ -1,0 +1,21 @@
+name: v0.6.1 offline teacher
+on:
+  push:
+    branches: [v060-ai-teacher]
+    paths:
+      - teacher_report.py
+      - test_teacher_report.py
+      - qa/V061-TEACHER.md
+      - .github/workflows/v061-teacher.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest -v test_teacher_report test_learning_backup test_engine

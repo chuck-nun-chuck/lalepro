@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-DAILY-A1A2",
+  "title": "Повседневные действия",
+  "level_note": "A1: 37; A2: 13. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "daily_routine",
+      "title": "Повседневные действия",
+      "parent": "daily_life"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-DAILY-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "el despertador",
+      "meaning": "Будильник",
+      "examples": [
+        {
+          "text": "El despertador suena a las siete.",
+          "translation": "Будильник звонит в семь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "la ducha",
+      "meaning": "Душ",
+      "examples": [
+        {
+          "text": "La ducha está libre.",
+          "translation": "Душ свободен."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "hacer la cama",
+      "meaning": "Заправлять кровать",
+      "examples": [
+        {
+          "text": "Hago la cama antes de desayunar.",
+          "translation": "Я заправляю кровать до завтрака."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Me levanto a las siete.",
+      "meaning": "Я встаю в семь.",
+      "examples": [
+        {
+          "text": "Entre semana me levanto a las siete.",
+          "translation": "По будням я встаю в семь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "lavarse la cara",
+      "meaning": "Умываться",
+      "examples": [
+        {
+          "text": "Me lavo la cara con agua fría.",
+          "translation": "Я умываюсь холодной водой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Hoy no madrugo.",
+      "meaning": "Сегодня я не встаю рано.",
+      "examples": [
+        {
+          "text": "Hoy no madrugo, que es domingo.",
+          "translation": "Сегодня я не встаю рано: воскресенье же."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "el jabón",
+      "meaning": "Мыло",
+      "examples": [
+        {
+          "text": "El jabón está al lado del lavabo.",
+          "translation": "Мыло рядом с раковиной."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "el cepillo",
+      "meaning": "Щётка",
+      "examples": [
+        {
+          "text": "Limpio los zapatos con un cepillo.",
+          "translation": "Я чищу обувь щёткой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "cepillarse los dientes",
+      "meaning": "Чистить зубы",
+      "examples": [
+        {
+          "text": "Me cepillo los dientes después de desayunar.",
+          "translation": "Я чищу зубы после завтрака."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "¿Qué hacemos hoy?",
+      "meaning": "Что мы сегодня делаем?",
+      "examples": [
+        {
+          "text": "Tenemos el día libre. ¿Qué hacemos hoy?",
+          "translation": "У нас свободный день. Что мы сегодня делаем?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "la toalla",
+      "meaning": "Полотенце",
+      "examples": [
+        {
+          "text": "Hay una toalla limpia en el baño.",
+          "translation": "В ванной есть чистое полотенце."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "el pijama",
+      "meaning": "Пижама",
+      "examples": [
+        {
+          "text": "Mi pijama está en la cama.",
+          "translation": "Моя пижама на кровати."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "ponerse los zapatos",
+      "meaning": "Обуваться",
+      "examples": [
+        {
+          "text": "Me pongo los zapatos junto a la puerta.",
+          "translation": "Я обуваюсь у двери."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Voy a hacer la cena.",
+      "meaning": "Я пойду готовить ужин.",
+      "examples": [
+        {
+          "text": "Ya son las ocho. Voy a hacer la cena.",
+          "translation": "Уже восемь. Пойду готовить ужин."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "preparar el desayuno",
+      "meaning": "Готовить завтрак",
+      "examples": [
+        {
+          "text": "Preparo el desayuno para los niños.",
+          "translation": "Я готовлю завтрак для детей."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "¿A qué hora comemos?",
+      "meaning": "Во сколько мы обедаем?",
+      "examples": [
+        {
+          "text": "¿A qué hora comemos? A las dos tengo que salir.",
+          "translation": "Во сколько обедаем? В два мне надо уйти."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "el sueño",
+      "meaning": "Сонливость (желание спать)",
+      "examples": [
+        {
+          "text": "Tengo mucho sueño esta mañana.",
+          "translation": "Сегодня утром мне очень хочется спать."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "la siesta",
+      "meaning": "Дневной сон",
+      "examples": [
+        {
+          "text": "Después de comer suelo dormir la siesta.",
+          "translation": "После обеда я обычно немного сплю."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "poner la lavadora",
+      "meaning": "Запускать стиральную машину",
+      "examples": [
+        {
+          "text": "Pongo la lavadora por la tarde.",
+          "translation": "Я запускаю стиральную машину после обеда."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Ahora mismo no puedo.",
+      "meaning": "Прямо сейчас я не могу.",
+      "examples": [
+        {
+          "text": "Ahora mismo no puedo. Estoy en la ducha.",
+          "translation": "Прямо сейчас я не могу. Я в душе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "la escoba",
+      "meaning": "Метла",
+      "examples": [
+        {
+          "text": "Cojo la escoba para limpiar la terraza.",
+          "translation": "Я беру метлу, чтобы подмести террасу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "la esponja",
+      "meaning": "Губка",
+      "examples": [
+        {
+          "text": "Lavo el vaso con una esponja.",
+          "translation": "Я мою стакан губкой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "tender la ropa",
+      "meaning": "Развешивать бельё",
+      "examples": [
+        {
+          "text": "Tiendo la ropa en el balcón.",
+          "translation": "Я развешиваю бельё на балконе."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Ya está todo limpio.",
+      "meaning": "Теперь всё чисто.",
+      "examples": [
+        {
+          "text": "Puedes entrar. Ya está todo limpio.",
+          "translation": "Можешь заходить. Теперь всё чисто."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "doblar la ropa",
+      "meaning": "Складывать одежду",
+      "examples": [
+        {
+          "text": "Doblo la ropa limpia en la cama.",
+          "translation": "Я складываю чистую одежду на кровати."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Te toca a ti.",
+      "meaning": "Теперь твоя очередь.",
+      "examples": [
+        {
+          "text": "Esta semana te toca a ti sacar la basura.",
+          "translation": "На этой неделе твоя очередь выносить мусор."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "el polvo",
+      "meaning": "Пыль",
+      "examples": [
+        {
+          "text": "Hay polvo encima de la estantería.",
+          "translation": "На стеллаже пыль."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "el cubo",
+      "meaning": "Ведро",
+      "examples": [
+        {
+          "text": "El cubo está lleno de agua.",
+          "translation": "Ведро полно воды."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "sacar la basura",
+      "meaning": "Выносить мусор",
+      "examples": [
+        {
+          "text": "Saco la basura antes de cenar.",
+          "translation": "Я выношу мусор до ужина."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Lo hago luego.",
+      "meaning": "Я сделаю это позже.",
+      "examples": [
+        {
+          "text": "Ahora estoy comiendo. Lo hago luego.",
+          "translation": "Я сейчас ем. Сделаю это позже."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "despertarse",
+      "meaning": "Просыпаться",
+      "examples": [
+        {
+          "text": "Normalmente me despierto antes de las ocho.",
+          "translation": "Обычно я просыпаюсь до восьми."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "vestirse",
+      "meaning": "Одеваться",
+      "examples": [
+        {
+          "text": "Me visto después de la ducha.",
+          "translation": "Я одеваюсь после душа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "guardar las llaves",
+      "meaning": "Убирать ключи на место",
+      "examples": [
+        {
+          "text": "Guardo las llaves en un cuenco junto a la puerta.",
+          "translation": "Я кладу ключи в миску у двери."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Se me ha olvidado.",
+      "meaning": "Я забыл(а).",
+      "examples": [
+        {
+          "text": "—¿Has regado las plantas? —Uy, se me ha olvidado.",
+          "translation": "— Ты полил(а) растения? — Ой, я забыл(а)."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "abrir la ventana",
+      "meaning": "Открывать окно",
+      "examples": [
+        {
+          "text": "Abro la ventana por la mañana.",
+          "translation": "Я открываю окно утром."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Tenemos que darnos prisa.",
+      "meaning": "Нам надо поторопиться.",
+      "examples": [
+        {
+          "text": "Son las nueve. Tenemos que darnos prisa.",
+          "translation": "Уже девять. Нам надо поторопиться."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "ducharse",
+      "meaning": "Принимать душ",
+      "examples": [
+        {
+          "text": "Me ducho por la mañana.",
+          "translation": "Я принимаю душ утром."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "descansar",
+      "meaning": "Отдыхать",
+      "examples": [
+        {
+          "text": "Descanso un rato después de comer.",
+          "translation": "После обеда я немного отдыхаю."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "pasar la aspiradora",
+      "meaning": "Пылесосить",
+      "examples": [
+        {
+          "text": "Paso la aspiradora los sábados.",
+          "translation": "По субботам я пылесошу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Hoy me quedo en casa.",
+      "meaning": "Сегодня я остаюсь дома.",
+      "examples": [
+        {
+          "text": "Llueve mucho. Hoy me quedo en casa.",
+          "translation": "Сильный дождь. Сегодня я остаюсь дома."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "ordenar",
+      "meaning": "Наводить порядок",
+      "examples": [
+        {
+          "text": "Ordeno mi habitación los domingos.",
+          "translation": "По воскресеньям я навожу порядок в своей комнате."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "barrer",
+      "meaning": "Подметать",
+      "examples": [
+        {
+          "text": "Barro la cocina después de cenar.",
+          "translation": "После ужина я подметаю на кухне."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "regar las plantas",
+      "meaning": "Поливать растения",
+      "examples": [
+        {
+          "text": "Riego las plantas por la mañana.",
+          "translation": "Я поливаю растения утром."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Ya estoy en casa.",
+      "meaning": "Я уже дома.",
+      "examples": [
+        {
+          "text": "Ya estoy en casa. ¿Y tú dónde estás?",
+          "translation": "Я уже дома. А ты где?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "apagar la luz",
+      "meaning": "Выключать свет",
+      "examples": [
+        {
+          "text": "Apago la luz al salir del baño.",
+          "translation": "Я выключаю свет, когда выхожу из ванной."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "¿Has cerrado la puerta?",
+      "meaning": "Ты закрыл(а) дверь?",
+      "examples": [
+        {
+          "text": "Antes de irnos, dime: ¿has cerrado la puerta?",
+          "translation": "Прежде чем уйдём, скажи: ты закрыл(а) дверь?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "fregar",
+      "meaning": "Мыть посуду",
+      "examples": [
+        {
+          "text": "Hoy friego yo, no te preocupes.",
+          "translation": "Сегодня посуду мою я, не волнуйся."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "planchar",
+      "meaning": "Гладить одежду",
+      "examples": [
+        {
+          "text": "Plancho una camisa para mañana.",
+          "translation": "Я глажу рубашку на завтра."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "poner la alarma",
+      "meaning": "Ставить будильник",
+      "examples": [
+        {
+          "text": "Pongo la alarma para las seis.",
+          "translation": "Ставлю будильник на шесть."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-DAILY-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "daily_routine"
+      ],
+      "text": "Me voy a la cama.",
+      "meaning": "Я иду спать.",
+      "examples": [
+        {
+          "text": "Estoy cansado. Me voy a la cama.",
+          "translation": "Я устал. Иду спать."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

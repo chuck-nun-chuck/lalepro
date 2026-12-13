@@ -1,0 +1,22 @@
+PASS 600 schema/ID/normalization, 11 module digests, 37 exact reversible edits, unchanged baseline; synthetic fixture comparisons 0
+{
+  "status": "PASS",
+  "scenarios": 75,
+  "synthetic_sessions_per_engine": 126,
+  "synthetic_events_per_engine": 5780,
+  "negative_checks_per_engine": 296,
+  "distinct_catalog_pairs": 1200,
+  "new_module_pairs": 1100,
+  "fixture_cards_checked": 0,
+  "default_plan_unchanged": true,
+  "python_git_blob": "58e9521b96540c13940c3396e8f5db7269548e2d",
+  "js_git_blob": "d21addfc24726e45378524140fbbc63a30878032",
+  "js_result": {
+    "scenarios": 75,
+    "sessions": 126,
+    "events": 5780,
+    "negative": 296,
+    "engine": "js",
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-CITY-A1A2",
+  "title": "Город и транспорт",
+  "level_note": "A1: 37; A2: 13. Уровень A2 включается отдельно после приёмки.",
+  "topics": [
+    {
+      "id": "city_transport",
+      "title": "Город и транспорт",
+      "parent": "everyday_travel"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-CITY-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la calle",
+      "meaning": "Улица",
+      "examples": [
+        {
+          "text": "La parada está en esta calle.",
+          "translation": "Остановка на этой улице."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la avenida",
+      "meaning": "Проспект",
+      "examples": [
+        {
+          "text": "La avenida es muy ancha.",
+          "translation": "Проспект очень широкий."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el paso de peatones",
+      "meaning": "Пешеходный переход",
+      "examples": [
+        {
+          "text": "Cruza por el paso de peatones.",
+          "translation": "Переходи дорогу по пешеходному переходу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Cómo llego a la estación?",
+      "meaning": "Как добраться до станции?",
+      "examples": [
+        {
+          "text": "Perdone, ¿cómo llego a la estación desde aquí?",
+          "translation": "Извините, как отсюда добраться до станции?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el centro histórico",
+      "meaning": "Исторический центр",
+      "examples": [
+        {
+          "text": "Vamos al centro histórico en metro.",
+          "translation": "Мы едем в исторический центр на метро."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Está lejos el centro?",
+      "meaning": "Центр далеко?",
+      "examples": [
+        {
+          "text": "¿Está lejos el centro o podemos ir a pie?",
+          "translation": "Центр далеко или можно дойти пешком?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la plaza",
+      "meaning": "Площадь",
+      "examples": [
+        {
+          "text": "Hay una fuente en la plaza.",
+          "translation": "На площади есть фонтан."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la esquina",
+      "meaning": "Угол улицы",
+      "examples": [
+        {
+          "text": "La estación está en la esquina.",
+          "translation": "Вокзал на углу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "seguir todo recto",
+      "meaning": "Идти прямо",
+      "examples": [
+        {
+          "text": "Para ir a la plaza, tienes que seguir todo recto.",
+          "translation": "Чтобы попасть на площадь, нужно идти прямо."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Hay una parada cerca de aquí?",
+      "meaning": "Здесь рядом есть остановка?",
+      "examples": [
+        {
+          "text": "Perdone, ¿hay una parada cerca de aquí?",
+          "translation": "Извините, здесь рядом есть остановка?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la acera",
+      "meaning": "Тротуар",
+      "examples": [
+        {
+          "text": "La acera es muy estrecha.",
+          "translation": "Тротуар очень узкий."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el semáforo",
+      "meaning": "Светофор",
+      "examples": [
+        {
+          "text": "El semáforo está en verde.",
+          "translation": "Горит зелёный свет."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "girar a la izquierda",
+      "meaning": "Повернуть налево",
+      "examples": [
+        {
+          "text": "En la próxima calle hay que girar a la izquierda.",
+          "translation": "На следующей улице нужно повернуть налево."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Este autobús va al centro?",
+      "meaning": "Этот автобус идёт в центр?",
+      "examples": [
+        {
+          "text": "Disculpe, ¿este autobús va al centro?",
+          "translation": "Извините, этот автобус идёт в центр?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "a mano derecha",
+      "meaning": "По правую руку",
+      "examples": [
+        {
+          "text": "La oficina de turismo queda a mano derecha.",
+          "translation": "Туристический офис находится справа."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Cuál es la próxima parada?",
+      "meaning": "Какая следующая остановка?",
+      "examples": [
+        {
+          "text": "Perdone, ¿cuál es la próxima parada?",
+          "translation": "Извините, какая следующая остановка?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el puente",
+      "meaning": "Мост",
+      "examples": [
+        {
+          "text": "El autobús pasa por el puente.",
+          "translation": "Автобус проезжает по мосту."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la estación",
+      "meaning": "Станция",
+      "examples": [
+        {
+          "text": "La estación está cerca del río.",
+          "translation": "Станция находится рядом с рекой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "al final de la calle",
+      "meaning": "В конце улицы",
+      "examples": [
+        {
+          "text": "Hay una parada al final de la calle.",
+          "translation": "В конце улицы есть остановка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Dónde me tengo que bajar?",
+      "meaning": "Где мне выходить?",
+      "examples": [
+        {
+          "text": "Voy al museo. ¿Dónde me tengo que bajar?",
+          "translation": "Я еду в музей. Где мне выходить?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la parada",
+      "meaning": "Остановка",
+      "examples": [
+        {
+          "text": "La parada del autobús está aquí.",
+          "translation": "Автобусная остановка здесь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el autobús",
+      "meaning": "Автобус",
+      "examples": [
+        {
+          "text": "El autobús sale a las ocho.",
+          "translation": "Автобус отправляется в восемь."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "enfrente de la estación",
+      "meaning": "Напротив станции",
+      "examples": [
+        {
+          "text": "El autobús para enfrente de la estación.",
+          "translation": "Автобус останавливается напротив станции."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Dónde se compran los billetes?",
+      "meaning": "Где купить билеты?",
+      "examples": [
+        {
+          "text": "Perdone, ¿dónde se compran los billetes del tranvía?",
+          "translation": "Извините, где купить билеты на трамвай?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "ir a pie",
+      "meaning": "Идти пешком",
+      "examples": [
+        {
+          "text": "Vamos a pie porque está cerca.",
+          "translation": "Пойдём пешком, здесь недалеко."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Cuánto cuesta el viaje?",
+      "meaning": "Сколько стоит поездка?",
+      "examples": [
+        {
+          "text": "¿Cuánto cuesta el viaje en autobús hasta el aeropuerto?",
+          "translation": "Сколько стоит поездка на автобусе до аэропорта?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el tren",
+      "meaning": "Поезд",
+      "examples": [
+        {
+          "text": "El tren llega a las nueve.",
+          "translation": "Поезд прибывает в девять."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el metro",
+      "meaning": "Метро",
+      "examples": [
+        {
+          "text": "El metro va hasta el centro.",
+          "translation": "Метро идёт до центра."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "coger el autobús",
+      "meaning": "Сесть на автобус",
+      "examples": [
+        {
+          "text": "Cogemos el autobús en la plaza.",
+          "translation": "Садимся на автобус на площади."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿A qué hora sale el próximo tren?",
+      "meaning": "Во сколько отправляется следующий поезд?",
+      "examples": [
+        {
+          "text": "Perdone, ¿a qué hora sale el próximo tren a Bilbao?",
+          "translation": "Извините, во сколько отправляется следующий поезд до Бильбао?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el tranvía",
+      "meaning": "Трамвай",
+      "examples": [
+        {
+          "text": "El tranvía para delante de la universidad.",
+          "translation": "Трамвай останавливается перед университетом."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el billete",
+      "meaning": "Билет на транспорт",
+      "examples": [
+        {
+          "text": "Compro el billete en la máquina.",
+          "translation": "Я покупаю билет в автомате."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "bajarse del metro",
+      "meaning": "Выйти из вагона метро",
+      "examples": [
+        {
+          "text": "Nos bajamos del metro en la última parada.",
+          "translation": "Мы выходим из вагона метро на конечной."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿De qué andén sale el tren?",
+      "meaning": "С какой платформы отправляется поезд?",
+      "examples": [
+        {
+          "text": "¿De qué andén sale el tren a Madrid?",
+          "translation": "С какой платформы отправляется поезд до Мадрида?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "hacer transbordo",
+      "meaning": "Сделать пересадку",
+      "examples": [
+        {
+          "text": "Hay que hacer transbordo en Sol.",
+          "translation": "На станции Соль нужно сделать пересадку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Cada cuánto pasa el autobús?",
+      "meaning": "Как часто ходит автобус?",
+      "examples": [
+        {
+          "text": "¿Cada cuánto pasa el autobús los domingos?",
+          "translation": "Как часто ходит автобус по воскресеньям?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el andén",
+      "meaning": "Платформа",
+      "examples": [
+        {
+          "text": "El tren sale del andén dos.",
+          "translation": "Поезд отправляется с платформы номер два."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el horario",
+      "meaning": "Расписание",
+      "examples": [
+        {
+          "text": "El horario está en la puerta de la estación.",
+          "translation": "Расписание висит на двери станции."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "un billete de ida",
+      "meaning": "Билет в одну сторону",
+      "examples": [
+        {
+          "text": "Solo necesito un billete de ida.",
+          "translation": "Мне нужен только билет в одну сторону."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Hay un ascensor para bajar al andén?",
+      "meaning": "Есть ли лифт, чтобы спуститься на платформу?",
+      "examples": [
+        {
+          "text": "Llevo una maleta. ¿Hay un ascensor para bajar al andén?",
+          "translation": "У меня чемодан. Есть ли лифт, чтобы спуститься на платформу?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la salida",
+      "meaning": "Выход",
+      "examples": [
+        {
+          "text": "La salida está al final del pasillo.",
+          "translation": "Выход в конце коридора."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el retraso",
+      "meaning": "Задержка",
+      "examples": [
+        {
+          "text": "El tren lleva diez minutos de retraso.",
+          "translation": "Поезд опаздывает на десять минут."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "un billete de ida y vuelta",
+      "meaning": "Билет туда и обратно",
+      "examples": [
+        {
+          "text": "Quiero un billete de ida y vuelta para mañana.",
+          "translation": "Мне нужен билет туда и обратно на завтра."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Me avisa cuando lleguemos a la estación?",
+      "meaning": "Скажите мне, пожалуйста, когда мы приедем на станцию.",
+      "examples": [
+        {
+          "text": "No conozco el barrio. ¿Me avisa cuando lleguemos a la estación?",
+          "translation": "Я не знаю этот район. Скажите мне, пожалуйста, когда мы приедем на станцию."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el tren de cercanías",
+      "meaning": "Пригородный поезд",
+      "examples": [
+        {
+          "text": "El tren de cercanías sale cada media hora.",
+          "translation": "Пригородный поезд отправляется каждые полчаса."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "¿Hay que validar el billete antes de subir?",
+      "meaning": "Нужно ли отметить билет в валидаторе перед посадкой?",
+      "examples": [
+        {
+          "text": "¿Hay que validar el billete antes de subir al tranvía?",
+          "translation": "Нужно ли отметить билет в валидаторе перед посадкой в трамвай?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "la línea",
+      "meaning": "Линия транспорта",
+      "examples": [
+        {
+          "text": "La línea uno llega al centro.",
+          "translation": "Первая линия идёт до центра."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el trayecto",
+      "meaning": "Поездка по маршруту",
+      "examples": [
+        {
+          "text": "El trayecto dura veinte minutos.",
+          "translation": "Поездка занимает двадцать минут."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "el abono de transporte",
+      "meaning": "Проездной",
+      "examples": [
+        {
+          "text": "Uso el abono de transporte todos los días.",
+          "translation": "Я пользуюсь проездным каждый день."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-CITY-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "city_transport"
+      ],
+      "text": "Me he pasado de parada.",
+      "meaning": "Я проехал(а) свою остановку.",
+      "examples": [
+        {
+          "text": "Me he pasado de parada. Me bajo en la siguiente.",
+          "translation": "Я проехал(а) свою остановку. Выхожу на следующей."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}

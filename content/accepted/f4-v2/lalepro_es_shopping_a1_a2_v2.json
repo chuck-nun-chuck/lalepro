@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "collection_id": "ES-SHOP-A1A2",
+  "title": "Магазины и покупки",
+  "level_note": "A1: 38 карточек. A2: 12 карточек, отдельное включение уровня после приёмки.",
+  "topics": [
+    {
+      "id": "shopping",
+      "title": "Магазины и покупки",
+      "parent": "everyday_services"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ES-SHOP-001",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el supermercado",
+      "meaning": "Супермаркет",
+      "examples": [
+        {
+          "text": "Hay un supermercado cerca de casa.",
+          "translation": "Рядом с домом есть супермаркет."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-002",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el precio",
+      "meaning": "Цена",
+      "examples": [
+        {
+          "text": "El precio está en la etiqueta.",
+          "translation": "Цена указана на этикетке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-003",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "ir de compras",
+      "meaning": "Ходить за покупками",
+      "examples": [
+        {
+          "text": "El sábado vamos de compras.",
+          "translation": "В субботу мы идём за покупками."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-004",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Cuánto cuesta esto?",
+      "meaning": "Сколько это стоит?",
+      "examples": [
+        {
+          "text": "Perdone, ¿cuánto cuesta esto? No veo el precio.",
+          "translation": "Извините, сколько это стоит? Я не вижу цену."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-005",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la lista de la compra",
+      "meaning": "Список покупок",
+      "examples": [
+        {
+          "text": "El pan está en la lista de la compra.",
+          "translation": "Хлеб есть в списке покупок."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-006",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Dónde están los yogures?",
+      "meaning": "Где йогурты?",
+      "examples": [
+        {
+          "text": "Perdone, ¿dónde están los yogures? —Al fondo, a la derecha.",
+          "translation": "Извините, где йогурты? — В глубине магазина, справа."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-007",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el carrito",
+      "meaning": "Тележка для покупок",
+      "examples": [
+        {
+          "text": "Pon la leche en el carrito.",
+          "translation": "Положи молоко в тележку."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-008",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la cesta",
+      "meaning": "Корзина для покупок",
+      "examples": [
+        {
+          "text": "Solo necesito una cesta.",
+          "translation": "Мне нужна только корзина."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-009",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la fecha de caducidad",
+      "meaning": "Дата окончания срока годности",
+      "examples": [
+        {
+          "text": "Mira la fecha de caducidad del yogur.",
+          "translation": "Посмотри, до какого числа годен йогурт."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-010",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "Solo estoy mirando.",
+      "meaning": "Я просто смотрю.",
+      "examples": [
+        {
+          "text": "¿Necesita ayuda? —Gracias, solo estoy mirando.",
+          "translation": "Вам помочь? — Спасибо, я просто смотрю."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-011",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el kilo",
+      "meaning": "Килограмм",
+      "examples": [
+        {
+          "text": "Un kilo de naranjas cuesta dos euros.",
+          "translation": "Килограмм апельсинов стоит два евро."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-012",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el paquete",
+      "meaning": "Пачка",
+      "examples": [
+        {
+          "text": "Necesito un paquete de arroz.",
+          "translation": "Мне нужна пачка риса."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-013",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "medio kilo de",
+      "meaning": "Полкило чего-либо",
+      "examples": [
+        {
+          "text": "Quiero medio kilo de tomates.",
+          "translation": "Мне полкило помидоров."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-014",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Me pone doscientos gramos de queso?",
+      "meaning": "Можно мне двести граммов сыра?",
+      "examples": [
+        {
+          "text": "¿Me pone doscientos gramos de queso, por favor? Es para un bocadillo.",
+          "translation": "Дайте, пожалуйста, двести граммов сыра. Это для бутерброда."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-015",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "a granel",
+      "meaning": "На развес",
+      "examples": [
+        {
+          "text": "Aquí venden arroz a granel.",
+          "translation": "Здесь продают рис на развес."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-016",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Lo puede cortar en lonchas?",
+      "meaning": "Вы можете нарезать это ломтиками?",
+      "examples": [
+        {
+          "text": "Me llevo el queso. ¿Lo puede cortar en lonchas?",
+          "translation": "Я возьму сыр. Вы можете нарезать его ломтиками?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-017",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la docena",
+      "meaning": "Дюжина (12 штук)",
+      "examples": [
+        {
+          "text": "He comprado una docena de huevos.",
+          "translation": "Я купил(а) дюжину яиц."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-018",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la balanza",
+      "meaning": "Весы",
+      "examples": [
+        {
+          "text": "Pon la fruta en la balanza.",
+          "translation": "Положи фрукты на весы."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-019",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el precio por kilo",
+      "meaning": "Цена за килограмм",
+      "examples": [
+        {
+          "text": "El precio por kilo está en el cartel.",
+          "translation": "Цена за килограмм указана на табличке."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-020",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Tiene menos azúcar?",
+      "meaning": "В нём меньше сахара?",
+      "examples": [
+        {
+          "text": "¿Tiene menos azúcar que el otro yogur?",
+          "translation": "В нём меньше сахара, чем в другом йогурте?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-021",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la talla",
+      "meaning": "Размер одежды",
+      "examples": [
+        {
+          "text": "No sé qué talla uso.",
+          "translation": "Я не знаю, какой размер ношу."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-022",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el probador",
+      "meaning": "Примерочная",
+      "examples": [
+        {
+          "text": "El probador está al fondo.",
+          "translation": "Примерочная в глубине магазина."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-023",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la talla M",
+      "meaning": "Средний размер (M)",
+      "examples": [
+        {
+          "text": "Normalmente uso la talla M.",
+          "translation": "Обычно я ношу средний размер."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-024",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Me lo puedo probar?",
+      "meaning": "Можно это примерить?",
+      "examples": [
+        {
+          "text": "Me gusta este abrigo. ¿Me lo puedo probar?",
+          "translation": "Мне нравится это пальто. Можно его примерить?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-025",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "quedar bien",
+      "meaning": "Хорошо сидеть (об одежде)",
+      "examples": [
+        {
+          "text": "La chaqueta te queda bien.",
+          "translation": "Куртка на тебе хорошо сидит."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-026",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Tiene una talla más grande?",
+      "meaning": "У вас есть размер побольше?",
+      "examples": [
+        {
+          "text": "Esta me queda pequeña. ¿Tiene una talla más grande?",
+          "translation": "Эта мне мала. У вас есть размер побольше?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-027",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la camiseta",
+      "meaning": "Футболка",
+      "examples": [
+        {
+          "text": "Esta camiseta es de algodón.",
+          "translation": "Эта футболка из хлопка."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-028",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "los pantalones",
+      "meaning": "Брюки",
+      "examples": [
+        {
+          "text": "Estos pantalones me quedan cortos.",
+          "translation": "Эти брюки мне коротковаты."
+        }
+      ],
+      "content_version": 2,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-029",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "en otro color",
+      "meaning": "В другом цвете",
+      "examples": [
+        {
+          "text": "Busco este modelo en otro color.",
+          "translation": "Я ищу эту модель в другом цвете."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-030",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "Me lo llevo.",
+      "meaning": "Я это беру.",
+      "examples": [
+        {
+          "text": "El abrigo me queda bien. Me lo llevo.",
+          "translation": "Пальто на мне хорошо сидит. Я его беру."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-031",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la caja",
+      "meaning": "Касса",
+      "examples": [
+        {
+          "text": "La caja número tres está abierta.",
+          "translation": "Третья касса открыта."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-032",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la bolsa",
+      "meaning": "Пакет",
+      "examples": [
+        {
+          "text": "Traigo mi propia bolsa.",
+          "translation": "Я принёс(ла) свой пакет."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-033",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "pagar en efectivo",
+      "meaning": "Платить наличными",
+      "examples": [
+        {
+          "text": "Prefiero pagar en efectivo.",
+          "translation": "Я предпочитаю платить наличными."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-034",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Puedo pagar con tarjeta?",
+      "meaning": "Можно оплатить картой?",
+      "examples": [
+        {
+          "text": "No llevo efectivo. ¿Puedo pagar con tarjeta?",
+          "translation": "У меня нет с собой наличных. Можно оплатить картой?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-035",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el pago sin contacto",
+      "meaning": "Бесконтактная оплата",
+      "examples": [
+        {
+          "text": "Esta caja admite el pago sin contacto.",
+          "translation": "На этой кассе можно оплатить бесконтактно."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-036",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "No necesito bolsa.",
+      "meaning": "Мне не нужен пакет.",
+      "examples": [
+        {
+          "text": "No necesito bolsa, gracias. Traigo una.",
+          "translation": "Мне не нужен пакет, спасибо. У меня есть свой."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-037",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "la tarjeta",
+      "meaning": "Банковская карта",
+      "examples": [
+        {
+          "text": "Mi tarjeta no funciona.",
+          "translation": "Моя карта не работает."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-038",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el cambio",
+      "meaning": "Сдача",
+      "examples": [
+        {
+          "text": "Son ocho euros. Aquí tiene el cambio.",
+          "translation": "Восемь евро. Вот ваша сдача."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-039",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "hacer cola",
+      "meaning": "Стоять в очереди",
+      "examples": [
+        {
+          "text": "Tenemos que hacer cola para pagar.",
+          "translation": "Нам нужно постоять в очереди, чтобы расплатиться."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-040",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Me da el tique, por favor?",
+      "meaning": "Дайте, пожалуйста, чек.",
+      "examples": [
+        {
+          "text": "Ya he pagado. ¿Me da el tique, por favor?",
+          "translation": "Я уже оплатил(а). Дайте, пожалуйста, чек."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-041",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el tique",
+      "meaning": "Кассовый чек",
+      "examples": [
+        {
+          "text": "Guarda el tique por si tienes que devolver algo.",
+          "translation": "Сохрани чек на случай, если придётся что-то вернуть."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-042",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el descuento",
+      "meaning": "Скидка",
+      "examples": [
+        {
+          "text": "Hay un descuento del diez por ciento.",
+          "translation": "Действует скидка десять процентов."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-043",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "estar de oferta",
+      "meaning": "Продаваться по акции",
+      "examples": [
+        {
+          "text": "El aceite está de oferta esta semana.",
+          "translation": "На этой неделе масло продаётся по акции."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-044",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A1",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Es para regalo?",
+      "meaning": "Это в подарок?",
+      "examples": [
+        {
+          "text": "¿Es para regalo? —Sí, es para mi hermana.",
+          "translation": "Это в подарок? — Да, для моей сестры."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-045",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "el plazo de devolución",
+      "meaning": "Срок возврата",
+      "examples": [
+        {
+          "text": "¿Cuál es el plazo de devolución?",
+          "translation": "Какой срок возврата?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-046",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿Me devuelven el dinero?",
+      "meaning": "Мне вернут деньги?",
+      "examples": [
+        {
+          "text": "Tengo el tique. ¿Me devuelven el dinero?",
+          "translation": "У меня есть чек. Мне вернут деньги?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-047",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "devolver",
+      "meaning": "Возвращать покупку",
+      "examples": [
+        {
+          "text": "Voy a devolver estos zapatos.",
+          "translation": "Я верну эти туфли."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-048",
+      "type": "word",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "las rebajas",
+      "meaning": "Распродажа",
+      "examples": [
+        {
+          "text": "Las rebajas empiezan el lunes.",
+          "translation": "Распродажа начинается в понедельник."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-049",
+      "type": "chunk",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "cambiar por otra talla",
+      "meaning": "Обменять на другой размер",
+      "examples": [
+        {
+          "text": "Quiero cambiar estos pantalones por otra talla.",
+          "translation": "Я хочу обменять эти брюки на другой размер."
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    },
+    {
+      "id": "ES-SHOP-050",
+      "type": "phrase",
+      "language": "es",
+      "translation_language": "ru",
+      "level": "A2",
+      "region": "ES",
+      "register": "neutral_colloquial",
+      "topics": [
+        "shopping"
+      ],
+      "text": "¿El descuento ya está incluido?",
+      "meaning": "Скидка уже учтена?",
+      "examples": [
+        {
+          "text": "¿El descuento ya está incluido en el precio final?",
+          "translation": "Скидка уже учтена в итоговой цене?"
+        }
+      ],
+      "content_version": 1,
+      "source": "lalepro_content_development_candidate"
+    }
+  ]
+}
