@@ -41,6 +41,7 @@ node supabase/test_v042_web.js
 node supabase/test_v044c_recovery.js
 node --test supabase/test_v044c1_shell.js supabase/test_v044c_app_mock.js sites/reader-v044b3/reader.test.mjs sites/pilot-v044b2/test.mjs sites/identity-probe-v044b31/test.mjs
 node --test google-bridge/export-core.test.mjs google-bridge/google-transport.test.mjs oauth-consent-dev/guards.test.mjs supabase/functions/lalepro-al1-probe/probe.test.mjs supabase/functions/lalepro-al2-auth/auth.test.mjs qa/e46-fixture.test.mjs
+node --test mcp/*.test.mjs mcp/widget/*.test.mjs personal/oauth/*.test.mjs   # когда появятся (эпик MCP)
 python -m unittest tests/<задача>/test_*.py       # приёмочные тесты задач, если есть
 node --test tests/<задача>/*.test.mjs
 ```

@@ -58,6 +58,8 @@ test('lalepro: команды проверки из корня', () => {
     'python -m unittest discover -s supabase -p "test_backup*.py"',
     'python -m unittest discover -s supabase/personal -p test_personal_backup_v2.py',
     'node --test google-bridge/export-core.test.mjs supabase/functions/lalepro-al2-auth/auth.test.mjs qa/e46-fixture.test.mjs',
+    'node --test mcp/*.test.mjs mcp/widget/*.test.mjs',
+    'node --test personal/oauth/consent.test.mjs',
   ]) {
     assert.equal(decide(call('Bash', { command }), env('test-runner')).ok, true, command);
   }
@@ -71,9 +73,13 @@ test('lalepro: docs/ — код, Markdown — документация, рели
   assert.equal(writeAllowed('implementer', 't1', 'engine.py').ok, true);
   assert.equal(writeAllowed('implementer', 't1', 'personal/learning/app.js').ok, true);
   assert.equal(writeAllowed('implementer', 't1', 'teacher_report.py').ok, true);
+  assert.equal(writeAllowed('implementer', 't1', 'mcp/server.mjs').ok, true);
+  assert.equal(writeAllowed('implementer', 't1', 'personal/oauth/guards.js').ok, true);
+  assert.equal(writeAllowed('implementer', 't1', 'supabase/personal/v080_agent_access.sql').ok, true);
   for (const p of ['test_engine.py', 'test_teacher_report.py', 'supabase/v041_fixture.json', 'sites/reader-v044b3/reader.test.mjs', 'tests/t1/test_x.py',
     'supabase/personal/test_personal_backup_v2.py', 'supabase/functions/lalepro-al2-auth/auth.test.mjs', 'google-bridge/export-core.test.mjs',
-    'oauth-consent-dev/guards.test.mjs', 'qa/v062-teacher.mjs', 'qa/v050-restore-test.py', 'qa/v055-owner-admission-test.sql']) {
+    'oauth-consent-dev/guards.test.mjs', 'mcp/server.test.mjs', 'mcp/widget/flow.test.mjs', 'personal/oauth/consent.test.mjs',
+    'supabase/personal/v080_agent_access_test.sql', 'qa/v062-teacher.mjs', 'qa/v050-restore-test.py', 'qa/v055-owner-admission-test.sql']) {
     assert.equal(writeAllowed('implementer', 't1', p).ok, false, p);
   }
   for (const p of ['methodology.md', 'supabase/README-v041.md', 'qa/V065-RELEASE.md', 'oauth-issuer-spike/README.md']) {
