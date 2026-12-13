@@ -1,0 +1,14 @@
+{
+  "role": "spec-critic",
+  "task": "t5",
+  "rc": 0,
+  "at": "20261213T213645",
+  "output": ".pipeline/t5/runs/spec-critic-20261213T213645.jsonl",
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\n  \"status\": \"DONE\",\n  \"summary\": \"PASS. Раунд 2. Блокирующих замечаний 0, неблокирующих 0. Решения владельца на гейте 1 учтены. F-1 и F-2 закрыты в AC-3 и AC-14.\"\n}",
+  "error": null,
+  "resets": null
+}
