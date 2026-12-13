@@ -12,7 +12,7 @@ export const BASE_BRANCH = 'master';
 
 /**
  * Тестовые файлы проекта: их меняет только test-author. Старые тесты лежат в корне,
- * supabase/, sites/, qa/ и рядом с модулями; приёмочные тесты задач — в tests/<задача>/.
+ * supabase/, sites/, qa/, mcp/, personal/ и рядом с модулями; приёмочные тесты задач — в tests/<задача>/.
  */
 export const TEST_FILES = [
   'tests/**',
@@ -27,6 +27,8 @@ export const TEST_FILES = [
   'sites/**/*test.mjs',
   'google-bridge/*.test.mjs',
   'oauth-*/*.test.mjs',
+  'mcp/**/*.test.mjs',
+  'personal/**/*.test.mjs',
   'qa/**/*.mjs',
   'qa/**/*.py',
   'qa/**/*.sql',
@@ -46,7 +48,7 @@ export const CHECKS = [
   /^python -m unittest( -v)?( (test_\w+|(tests|supabase)\/[\w./-]+\.py))+$/,
   /^python -m unittest discover -s (supabase|supabase\/personal|tests)( -p "?[\w*.]+"?)?( -v)?$/,
   /^node (test_agent_voice\.js|supabase\/test_\w+\.js)$/,
-  /^node --test( "?(tests|supabase|sites|google-bridge|oauth-consent-dev|qa)\/[\w./*-]+"?)+$/,
+  /^node --test( "?(tests|supabase|sites|google-bridge|oauth-consent-dev|qa|mcp|personal)\/[\w./*-]+"?)+$/,
 ];
 
 /** Папки, в которые можно сделать cd перед командой проверки: проверки идут из корня. */
@@ -82,6 +84,8 @@ export function gate2() {
   if (posix && !py('import cryptography')) problems.push('нет cryptography: python -m pip install -r supabase/requirements-v044e2.txt');
   const pyAcceptance = files('tests', /^test_\w+\.py$/);
   const jsAcceptance = files('tests', /\.test\.m?js$/);
+  // Тесты MCP-сервера и страницы согласия OAuth (эпик MCP) — когда папки появятся
+  const jsModules = [...files('mcp', /\.test\.mjs$/), ...files('personal', /\.test\.mjs$/)];
   const checks = [
     ['.', 'python -m unittest test_engine test_agent_bridge test_learning_backup test_teacher_report'],
     ['.', 'python -m unittest supabase/test_v041_fixture.py supabase/test_v043_agent.py'],
@@ -95,6 +99,7 @@ export function gate2() {
     ['.', 'node supabase/test_v044c_recovery.js'],
     ['.', 'node --test supabase/test_v044c1_shell.js supabase/test_v044c_app_mock.js sites/reader-v044b3/reader.test.mjs sites/pilot-v044b2/test.mjs sites/identity-probe-v044b31/test.mjs'],
     ['.', 'node --test google-bridge/export-core.test.mjs google-bridge/google-transport.test.mjs oauth-consent-dev/guards.test.mjs supabase/functions/lalepro-al1-probe/probe.test.mjs supabase/functions/lalepro-al2-auth/auth.test.mjs qa/e46-fixture.test.mjs'],
+    ...(jsModules.length ? [['.', `node --test ${jsModules.join(' ')}`]] : []),
     ...(pyAcceptance.length ? [['.', `python -m unittest ${pyAcceptance.join(' ')}`]] : []),
     ...(jsAcceptance.length ? [['.', `node --test ${jsAcceptance.join(' ')}`]] : []),
   ];

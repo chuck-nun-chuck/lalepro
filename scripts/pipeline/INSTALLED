@@ -1,2 +1,2 @@
-Установлено из home/pipeline, коммит a3f9f36.
+Установлено из home/pipeline, коммит 71032de.
 Правьте конвейер в home и ставьте заново: node <home>/pipeline/install.mjs <репозиторий>
