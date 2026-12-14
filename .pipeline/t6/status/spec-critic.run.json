@@ -1,0 +1,14 @@
+{
+  "role": "spec-critic",
+  "task": "t6",
+  "rc": 0,
+  "at": "20261213T214834",
+  "output": ".pipeline/t6/runs/spec-critic-20261213T214834.jsonl",
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\n  \"status\": \"DONE\",\n  \"summary\": \"PASS. Стадия 2b, раунд 1. Статическая проверка по TEST-01…TEST-07 завершена. Все ссылки манифеста для AC-1…AC-8 совпали с именами 8 видимых и 3 отложенных тестов. Блокирующих замечаний нет. Одно неблокирующее замечание по TEST-01 — AC-1 пропускает асинхронный loadEngine().\"\n}",
+  "error": null,
+  "resets": null
+}
