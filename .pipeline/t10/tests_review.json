@@ -1,0 +1,34 @@
+{
+  "task_id": "t10",
+  "round": 2,
+  "verdict": "PASS",
+  "findings": [
+    {
+      "id": "F-3",
+      "severity": "non_blocking",
+      "rule_ref": "AC-28",
+      "evidence": "mcp/server.test.mjs::AC-28: в логе нет токена, sub и тел; другого вывода нет (строки 488–496, 514–516). Под подменой вывода есть «rpc(msg('initialize', { protocolVersion: '2025-03-26' }))», но нет поддерживаемых версий 2025-06-18 и 2025-11-25 из AC-7. Для start_session также пропущен Basic из AC-4. Если обработчик пишет тело в console.debug только при согласовании версии 2025-06-18, AC-7 проверит ответ, а AC-28 пропустит вывод. В первом раунде отсутствовали и случаи AC-11 и AC-23, теперь они добавлены.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Переиспользовать наборы входов AC-4 и AC-7 в AC-28, сохранив дополнительные варианты с метками."
+    },
+    {
+      "id": "F-7",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-01",
+      "evidence": "mcp/server.test.mjs::AC-21: прочие исключения становятся INTERNAL без текста исключения (строки 374–381). Проверка «assert.deepEqual(JSON.parse(text).result, {» обходит исправленную функцию answer. Если при неожиданном исключении сервер вернёт HTTP 200 и только объект с ожидаемым полем result, без jsonrpc и id, тест пройдёт. Такой ответ нельзя сопоставить с запросом по правилам §2.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Применить к JSON.parse(text) ту же проверку jsonrpc, id и взаимоисключения result и error, что и в answer. Сохранить поиск текста исключения в исходном теле."
+    },
+    {
+      "id": "F-8",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-03",
+      "evidence": "mcp/main.test.mjs::AC-30: SUPABASE_URL не задана (строка 66) и .pipeline/t10/heldout/main.heldout.test.mjs::AC-30: названы все недостающие переменные (строка 62). Проверка «run.stderr.includes(name)» засчитывает имя другой переменной MY_SUPABASE_URL вместо SUPABASE_URL. При такой опечатке сообщение не укажет пользователю нужную переменную.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Проверять имя целиком с границами идентификатора с обеих сторон, без требований к пунктуации и порядку имён."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "role": "reviewer",
+  "task": "t10",
+  "rc": 0,
+  "at": "20261214T094830",
+  "output": ".pipeline/t10/runs/reviewer-20261214T094830.json",
+  "engine": "claude",
+  "model": "claude-opus-5-5",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": null,
+  "error": null,
+  "resets": null
+}

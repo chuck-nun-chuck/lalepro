@@ -1,0 +1,14 @@
+{
+  "role": "test-author",
+  "task": "t10",
+  "rc": 0,
+  "at": "20261214T093800",
+  "output": ".pipeline/t10/runs/test-author-20261214T093800.json",
+  "engine": "claude",
+  "model": "sonnet",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\"status\":\"DONE\",\"summary\":\"Попытка 2: F-1 (порядок записей параллельных запросов) и неблокирующие F-2…F-6 закрыты. 34 AC: mcp/server.test.mjs (45 тестов), mcp/main.test.mjs (8), heldout — 2 файла в .pipeline/t10/heldout/. Красный прогон: 53 failed, 0 passed — нет mcp/server.mjs и mcp/main.mjs. Heldout не запускались (страж не пускает .pipeline/), проверены только чтением. Манифест: .pipeline/t10/tests_manifest.json.\"}",
+  "error": null,
+  "resets": null
+}
