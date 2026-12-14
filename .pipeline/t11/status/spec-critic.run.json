@@ -1,0 +1,14 @@
+{
+  "role": "spec-critic",
+  "task": "t11",
+  "rc": 0,
+  "at": "20261214T100125",
+  "output": ".pipeline/t11/runs/spec-critic-20261214T100125.jsonl",
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\n  \"status\": \"DONE\",\n  \"summary\": \"PASS. Раунд 2 завершён без замечаний. Ручной план P3 согласован со счётчиками и пятью событиями. Замечания по AC-M10 и AC-14 учтены.\"\n}",
+  "error": null,
+  "resets": null
+}
