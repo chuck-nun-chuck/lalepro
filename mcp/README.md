@@ -8,7 +8,7 @@
 
 Используйте тот же VPS, того же пользователя выкладки и существующий вход в `ghcr.io`, что и у re-dish. Проверьте, что этот пользователь может запускать Docker Compose и скачивать образ `ghcr.io/chuck-nun-chuck/lalepro-mcp`. Создайте `/opt/lalepro` с правом записи для пользователя выкладки. Compose создаст для проекта отдельную сеть `lalepro_default`.
 
-По шаблону [`mcp/.env.example`](.env.example) создайте `/opt/lalepro/.env` с правами `0600`. Заполните четыре переменные.
+По шаблону [`mcp/.env.example`](.env.example) создайте `/opt/lalepro/.env` от имени пользователя выкладки с правами `0600`. Заполните четыре переменные.
 
 - `MCP_PUBLIC_URL` — `https://lalepro-mcp.re-dish.com`.
 - `SUPABASE_URL` — URL личного проекта Supabase.
