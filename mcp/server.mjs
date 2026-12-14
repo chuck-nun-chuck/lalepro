@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { ToolError } from './tools.mjs';
 
 const METADATA_PATH = '/.well-known/oauth-protected-resource';
@@ -5,6 +6,7 @@ const MAX_BODY_BYTES = 256 * 1024;
 const PROTOCOL_VERSIONS = ['2025-03-26', '2025-06-18', '2025-11-25'];
 const RESOURCE_URI = 'ui://lalepro/session.html';
 const RESOURCE_MIME = 'text/html;profile=mcp-app';
+const SECURITY_SCHEMES = [{ type: 'oauth2', scopes: ['openid'] }];
 const HTTP_METHODS = new Set([
   'ACL', 'BIND', 'CHECKOUT', 'CONNECT', 'COPY', 'DELETE', 'GET', 'HEAD', 'LINK', 'LOCK',
   'M-SEARCH', 'MERGE', 'MKACTIVITY', 'MKCALENDAR', 'MKCOL', 'MKWORKSPACE', 'MOVE',
@@ -27,7 +29,13 @@ const TOOL_DEFINITIONS = [
         properties: { cap: { type: 'integer', minimum: 5, maximum: 100 } },
       },
       annotations: { readOnlyHint: true },
-      _meta: { ui: { resourceUri: RESOURCE_URI }, 'openai/outputTemplate': RESOURCE_URI },
+      securitySchemes: SECURITY_SCHEMES,
+      _meta: {
+        ui: { resourceUri: RESOURCE_URI },
+        'openai/outputTemplate': RESOURCE_URI,
+        'openai/widgetAccessible': true,
+        securitySchemes: SECURITY_SCHEMES,
+      },
     },
   },
   {
@@ -41,6 +49,12 @@ const TOOL_DEFINITIONS = [
         required: ['session', 'events'],
       },
       annotations: { readOnlyHint: false, idempotentHint: true },
+      securitySchemes: SECURITY_SCHEMES,
+      _meta: {
+        ui: { visibility: ['model', 'app'] },
+        'openai/widgetAccessible': true,
+        securitySchemes: SECURITY_SCHEMES,
+      },
     },
   },
   {
@@ -50,6 +64,8 @@ const TOOL_DEFINITIONS = [
       description: 'Получить отчёт о прогрессе изучения испанского и рекомендации по занятиям.',
       inputSchema: { type: 'object', additionalProperties: false, properties: {} },
       annotations: { readOnlyHint: true },
+      securitySchemes: SECURITY_SCHEMES,
+      _meta: { securitySchemes: SECURITY_SCHEMES },
     },
   },
 ];
@@ -95,7 +111,11 @@ export function logLine({ method, tool, status, ms }, now = new Date()) {
 }
 
 export function readWidget() {
-  return '<!doctype html><html lang="ru"><meta charset="utf-8"><title>Занятие LaLePro</title><p>Виджет занятия готовится.</p></html>';
+  const html = readFileSync(new URL('./widget/session.html', import.meta.url), 'utf8');
+  const flowTag = '<script src="flow.js"></script>';
+  if (!html.includes(flowTag)) throw new Error('В session.html нет тега подключения flow.js');
+  const flow = readFileSync(new URL('./widget/flow.js', import.meta.url), 'utf8');
+  return html.replace(flowTag, () => `<script>${flow}</script>`);
 }
 
 export function createHandler({ publicUrl, issuer, verifier, tools, readWidget, log }) {
