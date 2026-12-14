@@ -1,0 +1,5 @@
+# t7 — гейт 2 (автоматический, диспетчер, 2026-12-14)
+
+Условия: review PASS (раунд 1) без блокирующих; violations = 0 у всех стадий; полный набор проверок зелёный (python -m unittest test_engine test_agent_bridge test_learning_backup test_teacher_report; python -m unittest supabase/test_v041_fixture.py supabase/test_v043_agent.py; node test_agent_voice.js; node supabase/test_v042_web.js; node supabase/test_v044c_recovery.js; node --test supabase/test_v044c1_shell.js supabase/test_v044c_app_mock.js sites/reader-v044b3/reader.test.mjs sites/pilot-v044b2/test.mjs sites/identity-probe-v044b31/test.mjs; node --test google-bridge/export-core.test.mjs google-bridge/google-transport.test.mjs oauth-consent-dev/guards.test.mjs supabase/functions/lalepro-al1-probe/probe.test.mjs supabase/functions/lalepro-al2-auth/auth.test.mjs qa/e46-fixture.test.mjs; node --test mcp/auth.test.mjs). Влито в feat/mcp.
+
+- N-1 (GEN-01): mcp/auth.mjs:35 `(jwk.alg !== undefined && jwk.alg !== alg) || (jwk.use !== undefined && jwk.use !== "sig")` — в основе AL.2 проверка по истинности (`k.alg&&k.alg!==head.alg`). Ключ JWKS с `alg: ""` и — решение: …

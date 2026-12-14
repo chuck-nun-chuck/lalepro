@@ -1,0 +1,28 @@
+{
+  "ac": {
+    "AC-1": {"visible": ["mcp/auth.test.mjs::AC-1 верный токен ES256"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-1, AC-16…AC-21 кеш, сбои JWKS и значения по умолчанию (D-5…D-8)"]},
+    "AC-2": {"visible": ["mcp/auth.test.mjs::AC-2 верный токен RS256"], "heldout": []},
+    "AC-3": {"visible": ["mcp/auth.test.mjs::AC-3 заголовка нет"], "heldout": []},
+    "AC-4": {"visible": ["mcp/auth.test.mjs::AC-4 схема не Bearer или не три сегмента"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-4, AC-6, AC-8, AC-22 правила заголовка и ключа JWKS (D-1)"]},
+    "AC-5": {"visible": ["mcp/auth.test.mjs::AC-5 чужая подпись"], "heldout": []},
+    "AC-6": {"visible": ["mcp/auth.test.mjs::AC-6 alg none"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-4, AC-6, AC-8, AC-22 правила заголовка и ключа JWKS (D-1)"]},
+    "AC-7": {"visible": ["mcp/auth.test.mjs::AC-7 HS256 с публичным ключом как секретом"], "heldout": []},
+    "AC-8": {"visible": ["mcp/auth.test.mjs::AC-8 подмена алгоритма: RS256 с EC-ключом"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-4, AC-6, AC-8, AC-22 правила заголовка и ключа JWKS (D-1)"]},
+    "AC-9": {"visible": ["mcp/auth.test.mjs::AC-9 чужой iss"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-9…AC-15 границы claims на других значениях"]},
+    "AC-10": {"visible": ["mcp/auth.test.mjs::AC-10 aud не равен строке authenticated"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-9…AC-15 границы claims на других значениях"]},
+    "AC-11": {"visible": ["mcp/auth.test.mjs::AC-11 нет непустого строкового client_id"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-9…AC-15 границы claims на других значениях"]},
+    "AC-12": {"visible": ["mcp/auth.test.mjs::AC-12 role не authenticated"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-9…AC-15 границы claims на других значениях"]},
+    "AC-13": {"visible": ["mcp/auth.test.mjs::AC-13 is_anonymous не false"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-9…AC-15 границы claims на других значениях"]},
+    "AC-14": {"visible": ["mcp/auth.test.mjs::AC-14 exp и iat"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-9…AC-15 границы claims на других значениях"]},
+    "AC-15": {"visible": ["mcp/auth.test.mjs::AC-15 sub, session_id, nbf"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-9…AC-15 границы claims на других значениях"]},
+    "AC-16": {"visible": ["mcp/auth.test.mjs::AC-16 неизвестный kid при тёплом кеше: одно перечитывание"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-1, AC-16…AC-21 кеш, сбои JWKS и значения по умолчанию (D-5…D-8)"]},
+    "AC-17": {"visible": ["mcp/auth.test.mjs::AC-17 неизвестный kid при пустом кеше: одно чтение"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-1, AC-16…AC-21 кеш, сбои JWKS и значения по умолчанию (D-5…D-8)"]},
+    "AC-18": {"visible": ["mcp/auth.test.mjs::AC-18 смена ключей"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-1, AC-16…AC-21 кеш, сбои JWKS и значения по умолчанию (D-5…D-8)"]},
+    "AC-19": {"visible": ["mcp/auth.test.mjs::AC-19 TTL по умолчанию 600 с"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-1, AC-16…AC-21 кеш, сбои JWKS и значения по умолчанию (D-5…D-8)"]},
+    "AC-20": {"visible": ["mcp/auth.test.mjs::AC-20 заданный jwksTtlSec"], "heldout": []},
+    "AC-21": {"visible": ["mcp/auth.test.mjs::AC-21 JWKS недоступен: null и неудача не кешируется"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-1, AC-16…AC-21 кеш, сбои JWKS и значения по умолчанию (D-5…D-8)"]},
+    "AC-22": {"visible": ["mcp/auth.test.mjs::AC-22 мусор на входе"], "heldout": [".pipeline/t7/heldout/auth_heldout.test.mjs::AC-4, AC-6, AC-8, AC-22 правила заголовка и ключа JWKS (D-1)"]},
+    "AC-23": {"visible": ["mcp/auth.test.mjs::AC-23 verify ничего не пишет в console и не отклоняет промисы"], "heldout": []}
+  },
+  "red_run": [{"command": "node --test mcp/auth.test.mjs", "failed": 23, "passed": 0}]
+}
