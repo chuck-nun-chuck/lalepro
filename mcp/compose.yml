@@ -1,0 +1,14 @@
+name: lalepro
+
+services:
+  mcp:
+    image: ghcr.io/chuck-nun-chuck/lalepro-mcp:${TAG:-master}
+    restart: unless-stopped
+    env_file: .env
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env}

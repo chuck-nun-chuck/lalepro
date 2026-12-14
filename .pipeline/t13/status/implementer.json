@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED",
+  "summary": "Подготовлены Dockerfile, .dockerignore, Compose, README и workflow в impl_log.md. pipeline-guard запретил создание mcp/.env.example. Шаблон для диспетчера дан в impl_log.md. Два теста AC-10 и AC-16 падают с ENOENT этого файла.",
+  "checks": {
+    "node --test tests/t13/*.test.mjs": { "passed": 34, "failed": 2 },
+    "node --test mcp/*.test.mjs mcp/widget/*.test.mjs": { "passed": 166, "failed": 0 },
+    "gate2() Windows": { "passed_commands": 9, "failed_commands": 1 }
+  },
+  "pending": ["mcp/.env.example и .github/workflows/mcp.yml (диспетчер)", "Docker и PR-прогон (диспетчер)", "Выкладка и проверка на проде (владелец)"]
+}

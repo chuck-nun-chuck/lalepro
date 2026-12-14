@@ -1,0 +1,7 @@
+**
+!mcp/**
+!personal/web/engine.js
+!personal/learning/features.js
+**/.env
+**/.env.*
+**/*.test.mjs
