@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { ToolError } from './tools.mjs';
 
 const PUB = 'https://mcp.test';
@@ -617,5 +619,85 @@ test('раздел 3: ответы JSON — application/json и no-store', async
     const type = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
     assert.equal(type, 'application/json');
     assert.equal(response.headers.get('cache-control'), 'no-store');
+  }
+});
+
+// Приёмка t11 (.pipeline/t11/spec.md): настоящий виджет и _meta инструментов.
+const SCHEMES = [{ type: 'oauth2', scopes: ['openid'] }];
+const widgetFlow = () => readFileSync(new URL('./widget/flow.js', import.meta.url), 'utf8').trim();
+
+test('t11 AC-14: readWidget — один HTML со встроенным flow.js и без внешних адресов', async () => {
+  const { readWidget } = await import('./server.mjs');
+  const flow = widgetFlow();
+  const html = readWidget();
+  assert.match(html, /^<!doctype html>/i);
+  assert.ok(html.includes(flow), 'flow.js встроен целиком, без изменений');
+  // Теги и атрибуты внутри HTML-комментариев не действуют. «<!--» внутри script или style — не комментарий.
+  const parts = /<!--[\s\S]*?(?:-->|$)|<(script|style)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>[\s\S]*?(?:<\/\1\s*>|$)/gi;
+  const live = html.replace(parts, (part) => (part.startsWith('<!--') ? '' : part));
+  assert.doesNotMatch(live, /(?<![\w.$-])(?:src|href)\s*=\s*["']?(?:https?:|\/\/)/i);
+  assert.doesNotMatch(html, /url\(\s*["']?(?:https?:|\/\/)/i);
+  assert.doesNotMatch(html, /@import\s*["']?(?:https?:|\/\/)/i);
+  for (const [, name, attributes] of html.matchAll(parts)) {
+    if (name?.toLowerCase() !== 'script') continue;
+    // Значения атрибутов убраны: «src=» внутри значения — не атрибут src.
+    assert.doesNotMatch(attributes.replace(/"[^"]*"|'[^']*'/g, '""'), /[\s"'/]src\s*=/i);
+  }
+});
+
+test('t11 AC-15: readWidget читает файлы относительно модуля, а не рабочей папки', async () => {
+  const { readWidget } = await import('./server.mjs');
+  const flow = widgetFlow();
+  const cwd = process.cwd();
+  try {
+    process.chdir(fileURLToPath(new URL('..', import.meta.url)));
+    const fromRoot = readWidget();
+    process.chdir(tmpdir());
+    // Свежий экземпляр модуля: результат, запомненный до смены папки, не скроет ошибку.
+    const fresh = await import('./server.mjs?t11-cwd');
+    const elsewhere = fresh.readWidget();
+    assert.ok(elsewhere.includes(flow), 'вне корня репозитория виджет тоже со встроенным flow.js');
+    assert.equal(elsewhere, fromRoot);
+  } finally {
+    process.chdir(cwd);
+  }
+});
+
+test('t11 AC-16: resources/read отдаёт настоящий виджет', async () => {
+  const h = await setup();
+  const { server } = h;
+  const H = server.createHandler({
+    publicUrl: PUB,
+    issuer: ISS,
+    verifier: { verify: async () => ({ sub: SUB, clientId: 'client-1' }) },
+    tools: {},
+    readWidget: server.readWidget,
+    log: () => {},
+  });
+  const { result } = await answer(H, rpc(msg('resources/read', { uri: URI })));
+  assert.deepEqual(result.contents, [{ uri: URI, mimeType: MIME, text: server.readWidget() }]);
+  assert.ok(result.contents[0].text.includes(widgetFlow()), 'в ресурсе настоящий виджет, а не заглушка');
+});
+
+test('t11 AC-17: finish_session доступен виджету', async () => {
+  const { finish_session: tool } = await toolList();
+  assert.deepEqual(tool._meta?.ui?.visibility, ['model', 'app']);
+  assert.equal(tool._meta?.['openai/widgetAccessible'], true);
+  assert.equal(tool._meta?.ui?.resourceUri, undefined);
+  assert.equal(tool._meta?.['openai/outputTemplate'], undefined);
+});
+
+test('t11 AC-18: start_session разрешает вызовы из виджета', async () => {
+  const { start_session: tool } = await toolList();
+  assert.equal(tool._meta?.['openai/widgetAccessible'], true);
+  assert.equal(tool._meta?.ui?.resourceUri, URI);
+  assert.equal(tool._meta?.['openai/outputTemplate'], URI);
+});
+
+test('t11 AC-19: securitySchemes у всех трёх инструментов', async () => {
+  const tools = await toolList();
+  for (const name of Object.keys(TOOLS)) {
+    assert.deepEqual(tools[name].securitySchemes, SCHEMES, name);
+    assert.deepEqual(tools[name]._meta?.securitySchemes, SCHEMES, name);
   }
 });
