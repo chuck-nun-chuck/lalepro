@@ -183,7 +183,7 @@
   `lp_commit_session`. Ключа service_role у сервера нет.
 - **Нужна миграция `lalepro_private.pilot_access()`.** Сейчас она пускает только сессии приложения:
   отклоняет токен с claim `client_id` и сессию с `auth.sessions.oauth_client_id`. Токены ChatGPT и
-  Claude несут оба признака и получат `PILOT_ACCESS_DENIED` и на чтение, и на `lp_commit_session`.
+  Claude несут оба признака и получат `PILOT_ACCESS_DENIED` на `lp_commit_session`; чтение под RLS просто вернёт пустой результат (в MCP — `NO_PROFILE`, гейт 1, t8).
   Токен с `aud=authenticated` годится и для прямых запросов в PostgREST в обход MCP, поэтому
   настоящая граница доступа — в базе, а не в списке клиентов в окружении MCP.
 - **Решение владельца: пускать только клиентов из списка в базе, с записью.** Новая таблица
