@@ -1,0 +1,43 @@
+{
+  "task_id": "t13",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    { "ac": "AC-1", "implemented_at": "mcp/Dockerfile:1; .github/workflows/mcp.yml:41-48 (сборка на PR)", "tested_by": "tests/t13/image.test.mjs::AC-1: mcp/Dockerfile начинается с FROM node:22-alpine; диспетчер, Docker (сборка код 0)" },
+    { "ac": "AC-2", "implemented_at": "mcp/Dockerfile:8-10 (USER node, HEALTHCHECK wget http://127.0.0.1:8080/health, CMD [\"node\",\"mcp/main.mjs\"])", "tested_by": "tests/t13/image.test.mjs::AC-2 (оба теста); диспетчер, docker inspect" },
+    { "ac": "AC-3", "implemented_at": "mcp/Dockerfile:3-6; .dockerignore:1-4", "tested_by": "tests/t13/image.test.mjs::AC-3, AC-4: .dockerignore не отсекает файлы, нужные образу; диспетчер, Docker" },
+    { "ac": "AC-4", "implemented_at": ".dockerignore:5-6 (**/.env, **/.env.*)", "tested_by": "tests/t13/image.test.mjs::AC-4: корневой .dockerignore не пускает .env в контекст сборки; диспетчер, Docker (в образе нет .env)" },
+    { "ac": "AC-5", "implemented_at": "mcp/Dockerfile:9 (HEALTHCHECK); mcp/main.mjs без изменений", "tested_by": "диспетчер, Docker: GET /health → 200 {\"ok\":true}, healthy" },
+    { "ac": "AC-6", "implemented_at": "mcp/compose.yml:1-14 (name: lalepro, сервисы mcp и cloudflared, ports нет)", "tested_by": "tests/t13/compose.test.mjs::AC-6 (оба теста); диспетчер, docker compose config" },
+    { "ac": "AC-7", "implemented_at": "mcp/compose.yml:5-7 (${TAG:-master}, restart: unless-stopped, env_file: .env)", "tested_by": "tests/t13/compose.test.mjs::AC-7 (оба теста); .pipeline/t13/heldout/heldout.test.mjs::AC-7; диспетчер, docker compose config" },
+    { "ac": "AC-8", "implemented_at": "mcp/compose.yml:9-14", "tested_by": "tests/t13/compose.test.mjs::AC-8 и AC-8, AC-9; диспетчер, docker compose config" },
+    { "ac": "AC-9", "implemented_at": "mcp/compose.yml:14 (${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env})", "tested_by": "tests/t13/compose.test.mjs::AC-8, AC-9; диспетчер: пустой токен → ошибка" },
+    { "ac": "AC-10", "implemented_at": "mcp/.env.example:1-4", "tested_by": "tests/t13/compose.test.mjs::AC-10: mcp/.env.example — ровно четыре имени с пустыми значениями" },
+    { "ac": "AC-11", "implemented_at": ".github/workflows/mcp.yml:27-34 (тесты на Node 22), 36-59 (smoke только на pull_request: build load:true без login/push, docker run с тестовым окружением, curl /health с повтором); publish/deploy с if: github.event_name == 'push'", "tested_by": "tests/t13/workflow.test.mjs::AC-11 и AC-11, AC-12; ревьюер по тексту; PR-прогон — диспетчер" },
+    { "ac": "AC-12", "implemented_at": ".github/workflows/mcp.yml:3-17 (push в master и pull_request, оба с четырьмя paths), 19-20 (contents: read глобально), 64-66 (packages: write только у publish, if push), 86 (deploy needs [test, publish], без if по секретам), 96-99 (только DEPLOY_* и GITHUB_TOKEN), uses — только checkout@v4, setup-node@v4, login-action@v3, build-push-action@v6", "tested_by": "tests/t13/workflow.test.mjs::AC-12 (триггеры, секреты, Actions), AC-12, AC-16; ревьюер по тексту" },
+    { "ac": "AC-13", "implemented_at": ".github/workflows/mcp.yml:75-82 (теги master и sha-${GITHUB_SHA:0:7}, push), 100 (${VAR:?} — пустой секрет → красное), 102 (compose.yml коммита → /opt/lalepro/compose.yml, test -f .env), 104 (в .env заменяется только строка TAG), 106 (unset TAG; pull; up -d), 108 (ожидание running healthy до 60 с, иначе exit 1 и docker logs), 88-90 (concurrency без cancel-in-progress)", "tested_by": "tests/t13/workflow.test.mjs::AC-13; ревьюер по тексту; владелец после слияния (Task 10)" },
+    { "ac": "AC-14", "implemented_at": "mcp/README.md:3-66 (## 1. … ## 9. по порядку; шаг 4 — Authorization Path /oauth-consent от корня личного сайта, без .html, включить DCR; шаг 7 — enabled = true; шаг 8 — выключить DCR после регистрации обоих коннекторов)", "tested_by": "tests/t13/readme.test.mjs::AC-14 (12 тестов); ревьюер — смысл шагов 4, 7, 8 соответствует дизайну" },
+    { "ac": "AC-15", "implemented_at": "mcp/README.md:57-66 (8 пунктов - [ ], по одному на каждый пункт «Приёмки владельцем на проде» дизайна, стр. 238-243)", "tested_by": "tests/t13/readme.test.mjs::AC-15: чек-лист приёмки в шаге 9; ревьюер — сверено с дизайном" },
+    { "ac": "AC-16", "implemented_at": "mcp/README.md, mcp/.env.example, mcp/compose.yml, mcp/Dockerfile, .github/workflows/mcp.yml — только имена переменных и секретов; service_role нигде не упомянут; в mcp.yml нет e-mail (все @ — версии Actions)", "tested_by": "tests/t13/readme.test.mjs::AC-16 (4 теста); tests/t13/workflow.test.mjs::AC-12, AC-16; ревьюер по тексту mcp.yml" }
+  ],
+  "findings": [
+    {
+      "id": "N1",
+      "severity": "non_blocking",
+      "rule_ref": "AC-11",
+      "evidence": ".github/workflows/mcp.yml:53: `curl --fail ... --retry 30 --retry-connrefused --retry-delay 2 --retry-max-time 58 ...`. --retry повторяет только тайм-ауты и 408/429/5xx, --retry-connrefused добавляет ECONNREFUSED. При -p 127.0.0.1:8080:8080 соединение принимает docker-proxy, и пока node ещё не слушает порт, он закрывает соединение — curl получает код 52 (Empty reply) или 56 (Connection reset) и выходит без повтора. Сервер стартует быстро (mcp/main.mjs, без сетевых вызовов при старте), поэтому на практике это вероятная, но редкая гонка, а не стабильное падение. Не воспроизведено: в роли нет Docker.",
+      "status": "suspected",
+      "confidence": 0.5,
+      "suggestion": "Заменить --retry-connrefused на --retry-all-errors (curl ≥ 7.71, на ubuntu-latest есть) или обернуть проверку в цикл до 60 с, как в разделе 8 спецификации."
+    },
+    {
+      "id": "N2",
+      "severity": "non_blocking",
+      "rule_ref": "AC-13",
+      "evidence": ".github/workflows/mcp.yml:88-90: `concurrency: group: lalepro-mcp-production, cancel-in-progress: false`. Две выкладки идут друг за другом, как требует AC-13. Но GitHub держит в группе только одно ожидающее задание: при трёх быстрых push средняя выкладка будет отменена (cancelled) в пользу последней. Это совпадает с поведением re-dish и в результате всё равно выкладывается последний коммит.",
+      "status": "suspected",
+      "confidence": 0.6,
+      "suggestion": "Ничего не менять; при желании упомянуть в README, что отменённая промежуточная выкладка — это ожидаемо."
+    }
+  ]
+}
