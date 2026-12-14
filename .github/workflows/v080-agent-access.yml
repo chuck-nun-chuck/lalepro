@@ -1,0 +1,42 @@
+name: v080-agent-access
+on:
+  push:
+    branches: ['feat/mcp*']
+  pull_request:
+    paths:
+      - supabase/personal/**
+      - qa/v050-mock-auth.sql
+      - .github/workflows/v080-agent-access.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: laleproqa
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d laleproqa"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: local-ci-only
+      PGDATABASE: laleproqa
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -f qa/v050-mock-auth.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v044f3_schema.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v044f31_seed.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v050_settings_candidate.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v080_agent_access.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/personal/v080_agent_access_test.sql

@@ -1,0 +1,1 @@
+{"status":"DONE","summary":"SQL-тест supabase/personal/v080_agent_access_test.sql (AC-1…AC-14; AC-15 — тот же файл без миграции) и heldout (H-AC-3…7, 11). AC-16 проверяет GitHub Actions. Красный прогон не выполнялся: нет базы, Docker и psql; тесты проверены чтением, прогон делает диспетчер в Docker."}

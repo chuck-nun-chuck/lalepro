@@ -1,0 +1,14 @@
+{
+  "role": "spec-critic",
+  "task": "t5",
+  "rc": 0,
+  "at": "20261213T214604",
+  "output": ".pipeline/t5/runs/spec-critic-20261213T214604.jsonl",
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\n  \"status\": \"DONE\",\n  \"summary\": \"PASS. Стадия 2b, раунд 1. Блокирующих замечаний 0, неблокирующих 3. Манифест и оба SQL-файла проверены по TEST-01–TEST-07 без запуска PostgreSQL. Отчёт в .pipeline/t5/tests_review.json.\"\n}",
+  "error": null,
+  "resets": null
+}

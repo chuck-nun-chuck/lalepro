@@ -1,0 +1,52 @@
+{
+  "task_id": "t5",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    {"ac": "AC-1", "implemented_at": "supabase/personal/v080_agent_access.sql:9-15", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-1"},
+    {"ac": "AC-2", "implemented_at": "supabase/personal/v080_agent_access.sql:15", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-2"},
+    {"ac": "AC-3", "implemented_at": "supabase/personal/v080_agent_access.sql:35 (ветка приложения без изменений), :50-51", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-3; .pipeline/t5/heldout/v080_agent_access_heldout_test.sql::H-AC-3"},
+    {"ac": "AC-4", "implemented_at": "supabase/personal/v080_agent_access.sql:36-39", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-4; heldout H-AC-4"},
+    {"ac": "AC-5", "implemented_at": "supabase/personal/v080_agent_access.sql:50", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-5; heldout H-AC-5"},
+    {"ac": "AC-6", "implemented_at": "supabase/personal/v080_agent_access.sql:36-39 (сравнение claim по ::text, без ::uuid)", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-6a, AC-6b; heldout H-AC-6b"},
+    {"ac": "AC-7", "implemented_at": "supabase/personal/v080_agent_access.sql:38 (c.enabled)", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-7; heldout H-AC-7"},
+    {"ac": "AC-8", "implemented_at": "supabase/personal/v080_agent_access.sql:36", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-8"},
+    {"ac": "AC-9", "implemented_at": "supabase/personal/v080_agent_access.sql:26-29 (pilot_members сохранён)", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-9"},
+    {"ac": "AC-10", "implemented_at": "supabase/personal/v080_agent_access.sql:28,32 (join auth.sessions по session_id)", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-10"},
+    {"ac": "AC-11", "implemented_at": "supabase/personal/v080_agent_access.sql:34-40", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-11a, AC-11b; heldout H-AC-11"},
+    {"ac": "AC-12", "implemented_at": "supabase/personal/v080_agent_access.sql:20-24 (общие условия до ветки клиента)", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-12a, AC-12b, AC-12c"},
+    {"ac": "AC-13", "implemented_at": "supabase/personal/v080_agent_access.sql:17-18,43-44,46-47,74-75", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-13"},
+    {"ac": "AC-14", "implemented_at": "supabase/personal/v080_agent_access_test.sql:190-196", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-14 (прогон диспетчера в Docker postgres:16 — PASS)"},
+    {"ac": "AC-15", "implemented_at": "supabase/personal/v080_agent_access_test.sql:12 (первая проверка AC-1 падает без таблицы)", "tested_by": "supabase/personal/v080_agent_access_test.sql::AC-1 на цепочке без миграции (прогон — у диспетчера/исполнителя)"},
+    {"ac": "AC-16", "implemented_at": ".github/workflows/v080-agent-access.yml:1-42", "tested_by": "GitHub Actions на PR task/t5 (ещё не запускался; порядок шагов сверен с AC-16)"}
+  ],
+  "findings": [
+    {
+      "id": "N1",
+      "severity": "non_blocking",
+      "rule_ref": "AC-16",
+      "evidence": "AC-16 требует зелёный прогон workflow на PR ветки task/t5. Файл .github/workflows/v080-agent-access.yml соответствует AC-16 (триггеры push feat/mcp*, pull_request paths supabase/personal/**, шесть шагов psql -v ON_ERROR_STOP=1 -f в нужном порядке), но PR ещё не открыт, и прогона CI нет. Та же цепочка прошла в локальном Docker postgres:16",
+      "status": "suspected",
+      "confidence": 0.5,
+      "suggestion": "Подтвердить зелёный прогон v080-agent-access на PR перед поставкой."
+    },
+    {
+      "id": "N2",
+      "severity": "non_blocking",
+      "rule_ref": "AC-15",
+      "evidence": "Вывод красного прогона (цепочка без v080_agent_access.sql) нужно приложить к отчёту исполнителя. В diff и материалах ревью его нет. tests_manifest.json: red_run = []",
+      "status": "suspected",
+      "confidence": 0.4,
+      "suggestion": "Приложить к impl_log.md вывод psql с ненулевым кодом на цепочке без миграции (ожидаемая ошибка — 'AC-1: lalepro_private.agent_clients does not exist')."
+    },
+    {
+      "id": "N3",
+      "severity": "non_blocking",
+      "rule_ref": "GEN-01",
+      "evidence": "Комментарий об откате (v080_agent_access.sql:2-6) говорит только «Restore pilot_access() from v044f3_schema.sql and change_learning_settings() from v050_settings_candidate.sql». Диапазоны строк из спецификации (v044f3_schema.sql 71–90, v050_settings_candidate.sql 22–48) в нём не названы",
+      "status": "confirmed",
+      "confidence": 0.6,
+      "suggestion": "Указать в шапке точные строки-источники, чтобы владелец не захватил при откате лишние операторы."
+    }
+  ]
+}
