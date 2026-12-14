@@ -1,0 +1,14 @@
+{
+  "role": "spec-author",
+  "task": "t12",
+  "rc": 0,
+  "at": "20261213T213821",
+  "output": ".pipeline/t12/runs/spec-author-20261213T213821.json",
+  "engine": "claude",
+  "model": "opus",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\"status\":\"DONE\",\"summary\":\"t12 spec обновлена после гейта 1: решения по умолчанию и бывшие открытые вопросы 1–4 приняты (раздел 6), путь /oauth-consent; F1 (vm-контекст: URL/URLSearchParams, ALLOWED_CALLBACKS через vm.runInContext) и F2 (ZIP по абсолютному пути $T/release.zip) учтены; 25 AC; открытых вопросов нет.\"}",
+  "error": null,
+  "resets": null
+}

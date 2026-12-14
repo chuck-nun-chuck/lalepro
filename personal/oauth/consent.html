@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Подключение ассистента к LaLePro</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/oauth-guards.js"></script>
+  <script defer src="/oauth-consent.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Подключение ассистента к LaLePro</h1>
+    <p id="status" role="status">Проверка запроса…</p>
+    <form id="login" method="post" hidden>
+      <label>Почта личного аккаунта<input type="email" name="email" required autocomplete="username" autocapitalize="none"></label>
+      <label>Пароль<input type="password" name="password" required autocomplete="current-password"></label>
+      <button id="login-button" type="submit">Войти</button>
+    </form>
+    <section id="consent" hidden>
+      <h2 id="consent-title">Запрос на подключение</h2>
+      <dl>
+        <div id="client-details">
+          <dt>Клиент</dt>
+          <dd id="client"></dd>
+          <dt>Разрешения</dt>
+          <dd id="scope"></dd>
+        </div>
+        <div>
+          <dt>Адрес возврата</dt>
+          <dd id="redirect"></dd>
+        </div>
+      </dl>
+      <div class="toolbar">
+        <button id="approve" type="button">Разрешить</button>
+        <button id="deny" type="button" class="secondary">Отклонить</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
