@@ -28,7 +28,7 @@ Issue: #13. Эпик: #4 (mcp).
   `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`; на PR — только тесты и сборка образа.
 - `mcp/README.md` — шаги владельца по порядку: туннель `lalepro-mcp` в Cloudflare Zero Trust
   (hostname `lalepro-mcp.re-dish.com` → `http://mcp:8080`); `.env` на сервере; секреты GitHub;
-  Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent.html` личного сайта,
+  Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent` (без `.html`: Pages отвечает 308 на `.html`) личного сайта,
   включить DCR; применить `v080_agent_access.sql`; подключить коннектор в ChatGPT и Claude;
   добавить их `client_id` в `agent_clients` (`enabled = true`); выключить DCR; чек-лист приёмки из
   дизайна («Проверка»).
