@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Занятие LaLePro</title>
+  <style>
+    body {
+      margin: 0;
+      color: #242a24;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      box-sizing: border-box;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid #d5dfd3;
+      border-radius: 1rem;
+      background: #f7faf6;
+      overflow-wrap: anywhere;
+    }
+
+    p { margin: 0; }
+
+    #progress {
+      color: #495e4e;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #front {
+      margin-top: 0.5rem;
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      font-weight: 650;
+      line-height: 1.2;
+    }
+
+    #back { font-size: 1.25rem; }
+
+    #answer {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #d5dfd3;
+    }
+
+    #examples {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      color: #495e4e;
+    }
+
+    #ratings, #reveal, #retry { margin-top: 1rem; }
+    #ratings:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    button {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid #7d9783;
+      border-radius: 0.5rem;
+      background: #fff;
+      color: #233e2a;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover:enabled { background: #e5eee4; }
+    button:focus-visible { outline: 2px solid #305d3e; outline-offset: 2px; }
+    button:disabled { opacity: 0.65; cursor: default; }
+
+    #reveal, #retry {
+      border-color: #305d3e;
+      background: #305d3e;
+      color: #fff;
+    }
+
+    #reveal:hover:enabled, #retry:hover:enabled { background: #244b30; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="status-screen">
+      <p id="status-text" role="status">Загрузка занятия…</p>
+      <button id="retry" type="button" hidden>Отправить ещё раз</button>
+    </section>
+    <section id="card-screen" aria-label="Карточка" hidden>
+      <p id="progress"></p>
+      <p id="front"></p>
+      <button id="reveal" type="button">Показать ответ</button>
+      <section id="answer" aria-label="Ответ" hidden>
+        <p id="back"></p>
+        <ul id="examples" hidden></ul>
+        <div id="ratings" hidden>
+          <button type="button" data-rating="known">Знаю</button>
+          <button type="button" data-rating="hard">С трудом</button>
+          <button type="button" data-rating="unknown">Не знаю</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="flow.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const byId = (id) => document.getElementById(id);
+      const main = document.querySelector('main');
+      const statusScreen = byId('status-screen');
+      const statusText = byId('status-text');
+      const retryButton = byId('retry');
+      const cardScreen = byId('card-screen');
+      const revealButton = byId('reveal');
+      const examples = byId('examples');
+      const host = window.parent;
+      const timedOutFinishes = new Set();
+      let nextId = 1;
+      let planReceived = false;
+      let initialized = false;
+      let flow;
+      let session;
+      let finishArguments;
+      let pendingFinish;
+      let saved = false;
+
+      function send(message) {
+        host.postMessage({ jsonrpc: '2.0', ...message }, '*');
+      }
+
+      function request(method, params) {
+        const id = nextId++;
+        send({ id, method, params });
+        return id;
+      }
+
+      function notifySize() {
+        const height = Math.ceil(main.getBoundingClientRect().height);
+        send({ method: 'ui/notifications/size-changed', params: { height } });
+      }
+
+      function showStatus(text, showRetry = false) {
+        statusText.textContent = text;
+        statusScreen.hidden = false;
+        cardScreen.hidden = true;
+        retryButton.hidden = !showRetry;
+        retryButton.disabled = Boolean(pendingFinish);
+        notifySize();
+      }
+
+      function showCard() {
+        const card = flow.current();
+        statusScreen.hidden = true;
+        cardScreen.hidden = false;
+        const prefix = card.pass === 2 ? 'Повтор · ' : '';
+        byId('progress').textContent = `${prefix}${card.position} / ${card.total}`;
+        byId('front').textContent = card.front;
+        revealButton.hidden = card.revealed;
+        byId('answer').hidden = !card.revealed;
+        byId('ratings').hidden = !card.revealed;
+        byId('back').textContent = card.revealed ? card.back : '';
+        const items = card.revealed ? card.examples ?? [] : [];
+        examples.replaceChildren(...items.map(({ text, translation }) => {
+          const item = document.createElement('li');
+          item.textContent = `${text} — ${translation}`;
+          return item;
+        }));
+        examples.hidden = items.length === 0;
+        notifySize();
+      }
+
+      function startSession(result) {
+        planReceived = true;
+        const plan = result?.structuredContent;
+        if (result?.isError === true || !Array.isArray(plan?.cards)) {
+          showStatus(result?.content?.[0]?.text ?? 'Не удалось загрузить занятие.');
+          return;
+        }
+        session = plan.session;
+        flow = createFlow(plan);
+        if (flow.done()) showStatus('На сегодня карточек нет');
+        else showCard();
+      }
+
+      function finishSession(retry = false) {
+        if (!finishArguments || pendingFinish || saved) return;
+        const id = request('tools/call', { name: 'finish_session', arguments: finishArguments });
+        const timeout = setTimeout(() => {
+          timedOutFinishes.add(id);
+          pendingFinish = undefined;
+          showStatus('Клиент не ответил. Ответы сохранены в виджете.', true);
+        }, 30_000);
+        pendingFinish = { id, timeout };
+        showStatus('Отправка…', retry);
+      }
+
+      function finishResponse(message) {
+        const isCurrent = pendingFinish && message.id === pendingFinish.id;
+        const wasTimedOut = timedOutFinishes.delete(message.id);
+        if (!isCurrent && !wasTimedOut) return;
+
+        const { result, error } = message;
+        const success = !error && result != null && result.isError !== true;
+        if (!isCurrent && !success) return;
+
+        // A late success can confirm the same submission while a retry is in flight.
+        clearTimeout(pendingFinish?.timeout);
+        pendingFinish = undefined;
+        timedOutFinishes.clear();
+        if (!success) {
+          showStatus(error?.message ?? result?.content?.[0]?.text ?? 'Не удалось записать занятие.', true);
+          return;
+        }
+        saved = true;
+        const { known, hard, unknown } = flow.summary();
+        showStatus(`Знаю ${known}, с трудом ${hard}, не знаю ${unknown}`);
+        request('ui/message', {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: `Занятие записано: знаю ${known}, с трудом ${hard}, не знаю ${unknown}.`,
+          },
+        });
+      }
+
+      function receive(event) {
+        if (event.source !== host || event.data?.jsonrpc !== '2.0') return;
+        const message = event.data;
+
+        if (typeof message.method === 'string') {
+          if (Object.hasOwn(message, 'id')) {
+            if (message.method === 'ui/resource-teardown') {
+              send({ id: message.id, result: {} });
+              window.removeEventListener('message', receive);
+              clearTimeout(pendingFinish?.timeout);
+            } else {
+              send({ id: message.id, error: { code: -32601, message: 'Method not found' } });
+            }
+          } else if (message.method === 'ui/notifications/tool-result' && !planReceived) {
+            startSession(message.params);
+          }
+        } else if (Object.hasOwn(message, 'id')) {
+          if (message.id === initializationId) {
+            if (!initialized && !message.error && message.result != null) {
+              initialized = true;
+              send({ method: 'ui/notifications/initialized' });
+              notifySize();
+            }
+          } else {
+            finishResponse(message);
+          }
+        }
+      }
+
+      revealButton.addEventListener('click', () => {
+        flow.reveal();
+        showCard();
+      });
+      for (const button of cardScreen.querySelectorAll('[data-rating]')) {
+        button.addEventListener('click', () => {
+          flow.rate(button.dataset.rating);
+          if (flow.done()) {
+            if (finishArguments) return;
+            finishArguments = { session, events: flow.events() };
+            finishSession();
+          } else {
+            showCard();
+          }
+        });
+      }
+      retryButton.addEventListener('click', () => finishSession(true));
+
+      window.addEventListener('message', receive);
+      const initializationId = request('ui/initialize', {
+        protocolVersion: '2026-01-26',
+        appInfo: { name: 'lalepro-session', version: '0.1.0' },
+        appCapabilities: {},
+      });
+    })();
+  </script>
+</body>
+</html>

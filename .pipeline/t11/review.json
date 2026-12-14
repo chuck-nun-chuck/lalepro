@@ -1,0 +1,27 @@
+{
+  "task_id": "t11",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    { "ac": "AC-1", "implemented_at": "mcp/widget/flow.js:1-3 (скрипт без import/export, глобальная function createFlow)", "tested_by": "mcp/widget/flow.test.mjs::AC-1: flow.js — скрипт без модулей, объявляет createFlow без объектов браузера" },
+    { "ac": "AC-2", "implemented_at": "mcp/widget/flow.js:15-24 (current: копия карточки + pass, revealed, position, total)", "tested_by": "mcp/widget/flow.test.mjs::AC-2: начальное состояние; heldout flow.heldout.test.mjs (AC-2, AC-3, AC-10, AC-12)" },
+    { "ac": "AC-3", "implemented_at": "mcp/widget/flow.js:26-31 (reveal; rate выходит при !revealed)", "tested_by": "mcp/widget/flow.test.mjs::AC-3: rate до reveal игнорируется, reveal открывает ту же карточку" },
+    { "ac": "AC-4", "implemented_at": "mcp/widget/flow.js:38-43 (очередь повтора — filter по порядку cards, rating !== 'known')", "tested_by": "mcp/widget/flow.test.mjs::AC-4: повтор hard и unknown в порядке cards; heldout AC-4…AC-7" },
+    { "ac": "AC-5", "implemented_at": "mcp/widget/flow.js:32-36, 11-13, 51 (событие ровно card_id, direction, rating, pass; done по концу очереди)", "tested_by": "mcp/widget/flow.test.mjs::AC-5: события обоих проходов и конец занятия" },
+    { "ac": "AC-6", "implemented_at": "mcp/widget/flow.js:34, 52 (counts только при pass === 1)", "tested_by": "mcp/widget/flow.test.mjs::AC-6: summary считает только первый проход" },
+    { "ac": "AC-7", "implemented_at": "mcp/widget/flow.js:39-40 (remaining = attempt_cap - recorded.length, slice)", "tested_by": "mcp/widget/flow.test.mjs::AC-7: attempt_cap ограничивает повтор; heldout AC-4…AC-7 (пять карточек)" },
+    { "ac": "AC-8", "implemented_at": "mcp/widget/flow.js:31, 36 (после rate revealed = false, второе нажатие отбрасывается)", "tested_by": "mcp/widget/flow.test.mjs::AC-8: двойное нажатие даёт одно событие" },
+    { "ac": "AC-9", "implemented_at": "mcp/widget/flow.js:26-27, 31 (reveal после done ничего не делает)", "tested_by": "mcp/widget/flow.test.mjs::AC-9: повтор единственной карточки и вызовы после конца" },
+    { "ac": "AC-10", "implemented_at": "mcp/widget/flow.js:31 (список допустимых оценок)", "tested_by": "mcp/widget/flow.test.mjs::AC-10: неизвестная оценка игнорируется" },
+    { "ac": "AC-11", "implemented_at": "mcp/widget/flow.js:11-13, 16", "tested_by": "mcp/widget/flow.test.mjs::AC-11: пустой план" },
+    { "ac": "AC-12", "implemented_at": "mcp/widget/flow.js:51 (events — копии объектов)", "tested_by": "mcp/widget/flow.test.mjs::AC-12: events() возвращает копию" },
+    { "ac": "AC-13", "implemented_at": "mcp/widget/flow.js:3-53", "tested_by": "mcp/widget/flow.test.mjs::AC-13: events() на плане фикстуры проходят engine.apply" },
+    { "ac": "AC-14", "implemented_at": "mcp/server.mjs:113-119 (readWidget: замена тега функцией-заменителем, исключение без тега); mcp/widget/session.html:102 (<script src=\"flow.js\"></script>)", "tested_by": "mcp/server.test.mjs::t11 AC-14: readWidget — один HTML со встроенным flow.js и без внешних адресов; heldout server.heldout.test.mjs AC-14" },
+    { "ac": "AC-15", "implemented_at": "mcp/server.mjs:114, 117 (new URL(..., import.meta.url))", "tested_by": "mcp/server.test.mjs::t11 AC-15: readWidget читает файлы относительно модуля, а не рабочей папки" },
+    { "ac": "AC-16", "implemented_at": "mcp/server.mjs:113-119 (resources/read t10 отдаёт результат readWidget)", "tested_by": "mcp/server.test.mjs::t11 AC-16: resources/read отдаёт настоящий виджет" },
+    { "ac": "AC-17", "implemented_at": "mcp/server.mjs:53-57 (_meta finish_session: ui.visibility, openai/widgetAccessible)", "tested_by": "mcp/server.test.mjs::t11 AC-17: finish_session доступен виджету" },
+    { "ac": "AC-18", "implemented_at": "mcp/server.mjs:33-38 (_meta start_session: resourceUri, outputTemplate, widgetAccessible)", "tested_by": "mcp/server.test.mjs::t11 AC-18: start_session разрешает вызовы из виджета" },
+    { "ac": "AC-19", "implemented_at": "mcp/server.mjs:9, 32, 37, 52, 56, 67-68 (SECURITY_SCHEMES на верхнем уровне и в _meta)", "tested_by": "mcp/server.test.mjs::t11 AC-19: securitySchemes у всех трёх инструментов" }
+  ],
+  "findings": []
+}

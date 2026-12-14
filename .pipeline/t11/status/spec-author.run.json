@@ -1,0 +1,14 @@
+{
+  "role": "spec-author",
+  "task": "t11",
+  "rc": 0,
+  "at": "20261214T100019",
+  "output": ".pipeline/t11/runs/spec-author-20261214T100019.json",
+  "engine": "claude",
+  "model": "opus",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\"status\":\"DONE\",\"summary\":\"Повтор после гейта 1: F1 (блок.) — ручной сценарий на JSON P3 = R([A,B,C0],10), события AC-M4 заданы точно; F2 — AC-M10 проверяет чужое окно до первого плана; F3 — AC-14 запрещает только внешние адреса в src/href, url(), @import. 19 AC + 13 ручных.\"}",
+  "error": null,
+  "resets": null
+}
