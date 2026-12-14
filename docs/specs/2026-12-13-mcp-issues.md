@@ -80,7 +80,7 @@ T7 — после T6. T9 — последней, после T1, T6, T7, T8.
 1. Применить `supabase/personal/v080_agent_access.sql` к личному проекту — только после зелёного
    SQL-теста T1.
 2. Опубликовать личное приложение со страницей согласия (`/oauth-consent.html`).
-3. Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent.html`, включить DCR.
+3. Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent` (без `.html`: Pages отвечает 308 на `.html`), включить DCR.
 4. Туннель `lalepro-mcp` в Cloudflare, `.env` на сервере, секреты GitHub; дождаться выкладки,
    `https://lalepro-mcp.re-dish.com/health` → 200.
 5. Подключить коннектор в ChatGPT и в Claude; добавить их `client_id` в `agent_clients`
@@ -548,7 +548,7 @@ jwksTtlSec = 600 }) → { verify(authorizationHeader) → Promise<{ sub, clientI
   `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`; на PR — только тесты и сборка образа.
 - `mcp/README.md` — шаги владельца по порядку: туннель `lalepro-mcp` в Cloudflare Zero Trust
   (hostname `lalepro-mcp.re-dish.com` → `http://mcp:8080`); `.env` на сервере; секреты GitHub;
-  Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent.html` личного сайта,
+  Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent` (без `.html`: Pages отвечает 308 на `.html`) личного сайта,
   включить DCR; применить `v080_agent_access.sql`; подключить коннектор в ChatGPT и Claude;
   добавить их `client_id` в `agent_clients` (`enabled = true`); выключить DCR; чек-лист приёмки из
   дизайна («Проверка»).

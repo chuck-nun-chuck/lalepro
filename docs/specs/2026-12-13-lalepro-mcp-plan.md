@@ -153,7 +153,7 @@ cloudflared, GHCR, GitHub Actions.
     `POST /rest/v1/rpc/lp_commit_session` с `p_collection, p_catalog_version, p_settings_revision, p_session, p_cap`.
   - Ошибки — `StoreError` с `code`: `AUTH_REQUIRED` (401/403 без кода), `PILOT_ACCESS_DENIED`, `STALE_REVISION`, `SNAPSHOT_CONFLICT`,
     `SESSION_ID_CONFLICT`, `LOAD_EXCEEDED`, `INVALID_EVENT` (и прочие коды из `commit_session` — по `message` ответа PostgREST),
-    `NO_PROFILE` (пустой `lp_learning`), `UPSTREAM_UNAVAILABLE` (сеть, 5xx, таймаут 15 с).
+    `NO_PROFILE` (пустой `lp_learning`; так же выглядит отказ RLS при чтении), `CATALOG_NOT_FOUND` (нет каталога нужной версии), `UPSTREAM_ERROR` (4xx с неизвестным кодом), `UPSTREAM_UNAVAILABLE` (сеть, 5xx, таймаут 15 с). Последние три и пояснение к `NO_PROFILE` — гейт 1, t8.
   - Заголовки: `apikey`, `Authorization: Bearer <token>`, `Accept-Profile`/`Content-Profile` не нужны; `cache: 'no-store'`, `redirect: 'error'`.
 
 - [ ] **Step 1: Тест** с подделанным `fetch`: точные URL, заголовки и тело RPC; каждое отображение ошибок; токен не попадает
@@ -278,7 +278,7 @@ cloudflared, GHCR, GitHub Actions.
   `node --test mcp/*.test.mjs`, сборка и push образа в GHCR, выкладка по SSH (`docker compose pull && up -d` в `/opt/lalepro`)
   с секретами репозитория `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`; на PR — только тесты и сборка образа.
 - `README.md` — шаги владельца по порядку: туннель `lalepro-mcp` в Cloudflare Zero Trust с hostname `lalepro-mcp.re-dish.com` → `http://mcp:8080`;
-  `.env` на сервере; секреты GitHub; Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent.html` личного сайта, включить DCR;
+  `.env` на сервере; секреты GitHub; Supabase: включить OAuth 2.1-сервер, путь авторизации `/oauth-consent` (без `.html`: Pages отвечает 308 на `.html`) личного сайта, включить DCR;
   применить `v080_agent_access.sql`; подключить коннектор в ChatGPT и Claude; добавить их `client_id` в `agent_clients` (`enabled = true`);
   выключить DCR; чек-лист приёмки из спецификации («Проверка»).
 - [ ] **Step 1:** `docker build -f mcp/Dockerfile .` и `docker run` с тестовым окружением: `/health` → 200 (если Docker недоступен — в CI).
