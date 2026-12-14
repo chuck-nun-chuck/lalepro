@@ -1,0 +1,16 @@
+{
+  "task_id": "t6",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    {"ac": "AC-1", "implemented_at": "mcp/engine-host.mjs:14-29", "tested_by": "mcp/engine-host.test.mjs::AC-1: loadEngine отдаёт семь функций"},
+    {"ac": "AC-2", "implemented_at": "mcp/engine-host.mjs:16-18,22", "tested_by": "mcp/engine-host.test.mjs::AC-2: plan на фикстуре даёт шесть новых карточек es-ru"},
+    {"ac": "AC-3", "implemented_at": "mcp/engine-host.mjs:22", "tested_by": "mcp/engine-host.test.mjs::AC-3: plan принимает cards_per_session = 5"},
+    {"ac": "AC-4", "implemented_at": "mcp/engine-host.mjs:23", "tested_by": "mcp/engine-host.test.mjs::AC-4: apply записывает занятие и не меняет исходный прогресс"},
+    {"ac": "AC-5", "implemented_at": "mcp/engine-host.mjs:23 (исключения не перехватываются)", "tested_by": "mcp/engine-host.test.mjs::AC-5: ошибка движка Stale progress доходит до вызывающего"},
+    {"ac": "AC-6", "implemented_at": "mcp/engine-host.mjs:24-28", "tested_by": "mcp/engine-host.test.mjs::AC-6: аналитика и validate работают на фикстуре"},
+    {"ac": "AC-7", "implemented_at": "mcp/engine-host.mjs:12,14-18 (root по умолчанию от import.meta.url, чтение при каждом вызове)", "tested_by": "mcp/engine-host.test.mjs::AC-7: engine.js читается из переданного root"},
+    {"ac": "AC-8", "implemented_at": "mcp/engine-host.mjs:15 (createContext() без глобалов)", "tested_by": "mcp/engine-host.test.mjs::AC-8: контекст не получает объектов браузера и Node"}
+  ],
+  "findings": []
+}
