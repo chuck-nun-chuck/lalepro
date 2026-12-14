@@ -1,0 +1,107 @@
+{
+  "ac": {
+    "AC-1": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-1 guards.js загружается в пустом контексте"],
+      "heldout": []
+    },
+    "AC-2": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-2 ALLOWED_CALLBACKS: три callback, заморожен"],
+      "heldout": []
+    },
+    "AC-3": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-3 authId принимает только один корректный authorization_id"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-3/AC-5/AC-6 границы authorization_id и деталей"]
+    },
+    "AC-4": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-4 allowedScope"],
+      "heldout": []
+    },
+    "AC-5": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-5 checkDetails принимает каждый разрешённый callback"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-3/AC-5/AC-6 границы authorization_id и деталей"]
+    },
+    "AC-6": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-6 checkDetails отклоняет чужие callback, клиента, scope, пользователя и запрос"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-3/AC-5/AC-6 границы authorization_id и деталей"]
+    },
+    "AC-7": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-7 safeRedirect пропускает ответ на разрешённый callback"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-7/AC-8/AC-10/AC-11 другие ответы callback"]
+    },
+    "AC-8": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-8 safeRedirect отклоняет всё остальное"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-7/AC-8/AC-10/AC-11 другие ответы callback"]
+    },
+    "AC-9": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-9 safeRedirect не принимает callback вне списка"],
+      "heldout": []
+    },
+    "AC-10": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-10 existingConsentRedirect возвращает разрешённый redirect_url"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-7/AC-8/AC-10/AC-11 другие ответы callback"]
+    },
+    "AC-11": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-11 existingConsentRedirect отклоняет чужой ответ"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-7/AC-8/AC-10/AC-11 другие ответы callback"]
+    },
+    "AC-12": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-12 emailAllowed запрещает тестовый домен и не-строки"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-12/AC-13/AC-14 границы почты и сессии"]
+    },
+    "AC-13": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-13 sessionAllowed принимает подтверждённого владельца"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-12/AC-13/AC-14 границы почты и сессии"]
+    },
+    "AC-14": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-14 sessionAllowed отклоняет каждую порченую сессию"],
+      "heldout": [".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-12/AC-13/AC-14 границы почты и сессии"]
+    },
+    "AC-15": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-15 consent.html работает под CSP script-src/style-src 'self'"],
+      "heldout": []
+    },
+    "AC-16": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-16 consent.js настроен на личный проект"],
+      "heldout": []
+    },
+    "AC-17": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-17 личная сборка: 16 файлов"],
+      "heldout": []
+    },
+    "AC-18": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-18 OAuth-файлы скопированы побайтно и учтены в SHA256SUMS и release.json"],
+      "heldout": []
+    },
+    "AC-19": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-19 service worker не предзагружает OAuth-файлы"],
+      "heldout": []
+    },
+    "AC-20": {
+      "visible": ["personal/oauth/consent.test.mjs::AC-20 QA-сборка без OAuth-файлов"],
+      "heldout": [],
+      "already_satisfied": "QA-сборка уже сейчас состоит из прежних 13 файлов; тест — защита от того, что OAuth-файлы добавят и без --personal."
+    },
+    "AC-21": {
+      "visible": ["tests/t12/test_release.py::ReleaseZipTest.test_ac21_personal_release_accepted"],
+      "heldout": []
+    },
+    "AC-22": {
+      "visible": [
+        "tests/t12/test_release.py::ReleaseZipTest.test_ac22_release_without_consent_script_rejected",
+        "tests/t12/test_release.py::ReleaseZipTest.test_ac22_old_13_file_release_rejected"
+      ],
+      "heldout": []
+    }
+  },
+  "review_only": {
+    "AC-23": "spec.md: ревью и гейт 2 (git diff master пуст для названных путей)",
+    "AC-24": "spec.md: ревью кода и ручной сценарий раздела 8; автотест DOM-потока вне рамок (раздел 4)",
+    "AC-25": "spec.md: ревью кода; полный поток — на поставке эпика"
+  },
+  "changed_existing_tests": ["qa/v065-release.py"],
+  "red_run": [
+    { "command": "node --test personal/oauth/consent.test.mjs", "failed": 19, "passed": 1 },
+    { "command": "python -m unittest tests/t12/test_release.py", "failed": 3, "passed": 0 }
+  ],
+  "heldout_red_run": "не запускался: pipeline-guard не даёт test-runner запускать файлы из .pipeline/t12/heldout"
+}

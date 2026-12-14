@@ -1,0 +1,52 @@
+{
+  "task_id": "t12",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    {"ac": "AC-1", "implemented_at": "personal/oauth/guards.js:1-75 (классический скрипт, при загрузке нет обращений к DOM/URL)", "tested_by": "personal/oauth/consent.test.mjs::AC-1 guards.js загружается в пустом контексте"},
+    {"ac": "AC-2", "implemented_at": "personal/oauth/guards.js:3-7", "tested_by": "personal/oauth/consent.test.mjs::AC-2 ALLOWED_CALLBACKS: три callback, заморожен"},
+    {"ac": "AC-3", "implemented_at": "personal/oauth/guards.js:8,11-14", "tested_by": "personal/oauth/consent.test.mjs::AC-3 …; heldout AC-3/AC-5/AC-6"},
+    {"ac": "AC-4", "implemented_at": "personal/oauth/guards.js:16-21", "tested_by": "personal/oauth/consent.test.mjs::AC-4 allowedScope"},
+    {"ac": "AC-5", "implemented_at": "personal/oauth/guards.js:27-31", "tested_by": "personal/oauth/consent.test.mjs::AC-5 …; heldout AC-3/AC-5/AC-6"},
+    {"ac": "AC-6", "implemented_at": "personal/oauth/guards.js:27-31", "tested_by": "personal/oauth/consent.test.mjs::AC-6 …; heldout AC-3/AC-5/AC-6"},
+    {"ac": "AC-7", "implemented_at": "personal/oauth/guards.js:33-51", "tested_by": "personal/oauth/consent.test.mjs::AC-7 …; heldout AC-7/AC-8/AC-10/AC-11"},
+    {"ac": "AC-8", "implemented_at": "personal/oauth/guards.js:33-51", "tested_by": "personal/oauth/consent.test.mjs::AC-8 …; heldout AC-7/AC-8/AC-10/AC-11"},
+    {"ac": "AC-9", "implemented_at": "personal/oauth/guards.js:34", "tested_by": "personal/oauth/consent.test.mjs::AC-9 safeRedirect не принимает callback вне списка"},
+    {"ac": "AC-10", "implemented_at": "personal/oauth/guards.js:53-60", "tested_by": "personal/oauth/consent.test.mjs::AC-10 …; heldout AC-7/AC-8/AC-10/AC-11"},
+    {"ac": "AC-11", "implemented_at": "personal/oauth/guards.js:53-60", "tested_by": "personal/oauth/consent.test.mjs::AC-11 …; heldout AC-7/AC-8/AC-10/AC-11"},
+    {"ac": "AC-12", "implemented_at": "personal/oauth/guards.js:62-66", "tested_by": "personal/oauth/consent.test.mjs::AC-12 …; heldout AC-12/AC-13/AC-14"},
+    {"ac": "AC-13", "implemented_at": "personal/oauth/guards.js:68-75", "tested_by": "personal/oauth/consent.test.mjs::AC-13 …; heldout AC-12/AC-13/AC-14"},
+    {"ac": "AC-14", "implemented_at": "personal/oauth/guards.js:68-75", "tested_by": "personal/oauth/consent.test.mjs::AC-14 …; heldout AC-12/AC-13/AC-14"},
+    {"ac": "AC-15", "implemented_at": "personal/oauth/consent.html:9-11 (только /style.css, /oauth-guards.js, /oauth-consent.js; inline-кода и style нет)", "tested_by": "personal/oauth/consent.test.mjs::AC-15 consent.html работает под CSP script-src/style-src 'self'"},
+    {"ac": "AC-16", "implemented_at": "personal/oauth/consent.js:4-5 (совпадает с personal/learning/app.js:6)", "tested_by": "personal/oauth/consent.test.mjs::AC-16 consent.js настроен на личный проект"},
+    {"ac": "AC-17", "implemented_at": "personal/learning/build.mjs:50-54,61", "tested_by": "personal/oauth/consent.test.mjs::AC-17 личная сборка: 16 файлов"},
+    {"ac": "AC-18", "implemented_at": "personal/learning/build.mjs:61,63-64 (файлы добавлены до release.json и SHA256SUMS, expand к ним не применяется)", "tested_by": "personal/oauth/consent.test.mjs::AC-18 OAuth-файлы скопированы побайтно и учтены в SHA256SUMS и release.json"},
+    {"ac": "AC-19", "implemented_at": "personal/learning/build.mjs:59-61 (HASHES считаются до Object.assign(files,oauth))", "tested_by": "personal/oauth/consent.test.mjs::AC-19 service worker не предзагружает OAuth-файлы"},
+    {"ac": "AC-20", "implemented_at": "personal/learning/build.mjs:50-54 (oauth = {} без --personal)", "tested_by": "personal/oauth/consent.test.mjs::AC-20 QA-сборка без OAuth-файлов"},
+    {"ac": "AC-21", "implemented_at": "qa/v065-release.py:14-16,39 (изменён test-author); build.mjs:50-64", "tested_by": "tests/t12/test_release.py::ReleaseZipTest.test_ac21_personal_release_accepted"},
+    {"ac": "AC-22", "implemented_at": "qa/v065-release.py:14-17", "tested_by": "tests/t12/test_release.py::ReleaseZipTest.test_ac22_release_without_consent_script_rejected, test_ac22_old_13_file_release_rejected"},
+    {"ac": "AC-23", "implemented_at": "git diff --stat master -- personal/learning/app.js personal/learning/index.html personal/web/ personal/rc/ oauth-consent-dev/ — пусто (запущено ревьюером)", "tested_by": "ревью (review_only)"},
+    {"ac": "AC-24", "implemented_at": "personal/oauth/consent.js:40-58 (apikey KEY, cache no-store, redirect error, credentials omit, AbortSignal.timeout(15000)); :91-93 (пароль стирается, emailAllowed до запроса); :98-104 (CALLBACK_DENIED: reset, без POST consent, текст «Адрес возврата не разрешён: <redirect_uri>»); хранилищ и /logout в файле нет", "tested_by": "ревью кода (review_only); ручной сценарий раздела 8"},
+    {"ac": "AC-25", "implemented_at": "personal/oauth/consent.js:65-82 (textContent для client.name, scope, redirect); :121-144 (POST …/consent {action}, safeRedirect(data.redirect_url, callback), иначе REDIRECT_DENIED без перехода)", "tested_by": "ревью кода (review_only); полный поток — поставка эпика"}
+  ],
+  "findings": [
+    {
+      "id": "R-1",
+      "severity": "non_blocking",
+      "rule_ref": "GEN-01",
+      "evidence": "personal/learning/build.mjs:56: `const build=sha(JSON.stringify({version,origin,files:{...files,...oauth},worker}))` — в личной сборке идентификатор build теперь зависит и от OAuth-файлов. Спецификация этого явно не называет. Для QA-сборки oauth = {}, сериализация та же, build прежний; для личной — изменение OAuth-страницы меняет BUILD, что согласуется с выпуском новой версии и не затрагивает HASHES.",
+      "status": "confirmed",
+      "confidence": 0.6,
+      "suggestion": "Допустимо оставить; отметить на гейте 2, что BUILD личной сборки учитывает OAuth-файлы."
+    },
+    {
+      "id": "R-2",
+      "severity": "non_blocking",
+      "rule_ref": "AC-24",
+      "evidence": "personal/oauth/consent.js:126-127: в ветке «ранее выданное согласие» при «Отменить» показывается «Повторная авторизация отменена.», а при pagehide (:149) — «Начните новый запрос авторизации из ChatGPT или Claude.». Этих текстов нет в списке раздела 6 «Тексты страницы»; список не объявлен исчерпывающим, тексты по-русски и без упоминаний DEV.",
+      "status": "confirmed",
+      "confidence": 0.4,
+      "suggestion": "Ничего не менять или согласовать тексты на гейте 2."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "t12",
+  "round": 2,
+  "verdict": "PASS",
+  "findings": [
+    {
+      "id": "F3",
+      "severity": "non_blocking",
+      "rule_ref": "SPEC-06",
+      "evidence": "В разделе 8 указано «node scripts/pipeline/gate2.mjs». Скрипт scripts/pipeline/gate2.mjs в строках 20–24 читает идентификатор задачи из process.argv[2] и без него завершается с кодом 64 до запуска проверок. Команды для тестов, сборок и проверки ZIP от этого не зависят.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Для гейта 2 указать команду `node scripts/pipeline/gate2.mjs t12`."
+    }
+  ]
+}

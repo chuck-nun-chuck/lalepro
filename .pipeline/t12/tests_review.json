@@ -1,0 +1,34 @@
+{
+  "task_id": "t12",
+  "round": 2,
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "id": "F7",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": "personal/oauth/consent.test.mjs::AC-16 consent.js настроен на личный проект (строки 96–99, 314–315). Проверка «assert.equal(literal(consent, \"API\"), api, \"API не личного проекта\")» требует, чтобы между знаком равенства и кавычкой были только пробельные символы. Объявление «const API = /* личный проект */ \"https://dlnvoxuvsrhbpygixhsa.supabase.co\"» содержит требуемый литерал и задаёт значение из app.js по AC-16 и разделу 6. На этом примере literal возвращает undefined. Кроме того, строка «// const API = \"https://example.test\"» перед правильным объявлением даёт ложное значение из комментария. Та же зависимость есть у KEY.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Учитывать комментарии вне строк при чтении объявлений API и KEY. Если статическая проверка не распознаёт объявление, проверять наличие полных строковых литералов по AC-16 и сверять их привязку к константам при ревью AC-24."
+    },
+    {
+      "id": "F8",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-01",
+      "evidence": ".pipeline/t12/heldout/consent-heldout.test.mjs::heldout AC-7/AC-8/AC-10/AC-11 другие ответы callback (строки 61–91). Манифест относит тест к AC-10, но единственная проверка этой функции — «assert.equal(G.existingConsentRedirect(js(d)), null, JSON.stringify(d))». Это отрицательные случаи AC-11. Положительные ответы AC-10 проверены в открытом тесте.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Убрать ссылку на этот скрытый тест из AC-10 в манифесте или проверить в нём возврат корректного redirect_url."
+    },
+    {
+      "id": "F9",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-01",
+      "evidence": "personal/oauth/consent.test.mjs::AC-15 consent.html работает под CSP script-src/style-src 'self' (строки 290–292). Условие «path.startsWith(\"/\") && !path.startsWith(\"//\")» пропускает href=\"/\\example.test/style.css\". При разрешении относительно HTTPS-адреса страницы браузер трактует обратную косую черту как вторую прямую и получает https://example.test/style.css. AC-15 требует путь от корня своего сайта.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "В дополнение к проверке начального слеша разрешать путь через new URL относительно тестового HTTPS-адреса и сверять origin."
+    }
+  ]
+}
