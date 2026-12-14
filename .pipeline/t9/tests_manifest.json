@@ -1,0 +1,130 @@
+{
+  "ac": {
+    "AC-1": {
+      "visible": ["mcp/tools.test.mjs::AC-1: start_session читает снимок один раз и отдаёт session, речь и правила"],
+      "heldout": []
+    },
+    "AC-2": {
+      "visible": ["mcp/tools.test.mjs::AC-2: карточки и счётчики совпадают с планом движка"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-2 AC-3 AC-10 heldout: повторения ru-es и новые es-ru в одном плане"]
+    },
+    "AC-3": {
+      "visible": ["mcp/tools.test.mjs::AC-3: es-ru — на лицевой стороне text, на обороте meaning, тип и примеры из каталога"],
+      "heldout": [
+        ".pipeline/t9/heldout/tools_heldout.test.mjs::AC-2 AC-3 AC-10 heldout: повторения ru-es и новые es-ru в одном плане",
+        ".pipeline/t9/heldout/tools_heldout.test.mjs::AC-3 AC-6 heldout: у карточки без examples — пустой список"
+      ]
+    },
+    "AC-4": {
+      "visible": ["mcp/tools.test.mjs::AC-4: cap ограничивает план, cap = 100 принимается"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-4 AC-5 heldout: cap undefined — без cap; другие неверные значения"]
+    },
+    "AC-5": {
+      "visible": ["mcp/tools.test.mjs::AC-5: неверный cap -> INVALID_ARGUMENTS без чтения снимка"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-4 AC-5 heldout: cap undefined — без cap; другие неверные значения"]
+    },
+    "AC-6": {
+      "visible": ["mcp/tools.test.mjs::AC-6: reverse без примеров — front по-русски, back по-испански, examples пуст"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-3 AC-6 heldout: у карточки без examples — пустой список"]
+    },
+    "AC-7": {
+      "visible": ["mcp/tools.test.mjs::AC-7: пустой план — нет карточек, в тексте «карточек нет»"],
+      "heldout": []
+    },
+    "AC-8": {
+      "visible": ["mcp/tools.test.mjs::AC-8: дата занятия — сегодня в часовом поясе из настроек"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-8 heldout: другие пояса и граница года"]
+    },
+    "AC-9": {
+      "visible": ["mcp/tools.test.mjs::AC-9: newId по умолчанию — mcp- и UUID"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-9 heldout: два занятия получают разные идентификаторы"]
+    },
+    "AC-10": {
+      "visible": ["mcp/tools.test.mjs::AC-10: text содержит session в JSON и все карточки"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-2 AC-3 AC-10 heldout: повторения ru-es и новые es-ru в одном плане"]
+    },
+    "AC-11": {
+      "visible": ["mcp/tools.test.mjs::AC-11: finish_session проверяет и записывает занятие"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-11 heldout: оценки hard, повтор не входит в счёт, cap уходит в commit"]
+    },
+    "AC-12": {
+      "visible": ["mcp/tools.test.mjs::AC-12: due_tomorrow и due_week считаются по прогрессу из ответа RPC"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-12 AC-13 heldout: сроки через границу года"]
+    },
+    "AC-13": {
+      "visible": ["mcp/tools.test.mjs::AC-13: смена дня — занятие пишется и считается датой старта"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-12 AC-13 heldout: сроки через границу года"]
+    },
+    "AC-14": {
+      "visible": ["mcp/tools.test.mjs::AC-14: ответ already_applied передаётся в status"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-14 AC-15 heldout: записанное занятие уходит в RPC и после смены настроек"]
+    },
+    "AC-15": {
+      "visible": ["mcp/tools.test.mjs::AC-15: повторная отправка записанного занятия доходит до RPC"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-14 AC-15 heldout: записанное занятие уходит в RPC и после смены настроек"]
+    },
+    "AC-16": {
+      "visible": ["mcp/tools.test.mjs::AC-16: STALE_REVISION из commit — начните новое занятие"],
+      "heldout": []
+    },
+    "AC-17": {
+      "visible": ["mcp/tools.test.mjs::AC-17: приложение записало своё занятие — STALE_REVISION без RPC"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-17 AC-18 heldout: сменились и настройки, и прогресс — сначала SNAPSHOT_CONFLICT"]
+    },
+    "AC-18": {
+      "visible": ["mcp/tools.test.mjs::AC-18: смена настроек или каталога после старта -> SNAPSHOT_CONFLICT"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-17 AC-18 heldout: сменились и настройки, и прогресс — сначала SNAPSHOT_CONFLICT"]
+    },
+    "AC-19": {
+      "visible": ["mcp/tools.test.mjs::AC-19: карточка вне плана -> INVALID_EVENTS с текстом движка"],
+      "heldout": [
+        ".pipeline/t9/heldout/tools_heldout.test.mjs::AC-19 heldout: прочие отказы движка -> INVALID_EVENTS с его текстом",
+        ".pipeline/t9/heldout/tools_heldout.test.mjs::AC-19 heldout: тот же session_id с другими событиями -> INVALID_EVENTS"
+      ]
+    },
+    "AC-20": {
+      "visible": ["mcp/tools.test.mjs::AC-20: занятие проверяется с тем же cap, что и план"],
+      "heldout": []
+    },
+    "AC-21": {
+      "visible": ["mcp/tools.test.mjs::AC-21: неверная форма аргументов -> INVALID_ARGUMENTS без обращения к store"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-21 heldout: другие неверные формы и наибольшая допустимая ревизия"]
+    },
+    "AC-22": {
+      "visible": ["mcp/tools.test.mjs::AC-22: отчёт отдаёт агрегаты четырёх функций на сегодня"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-22 AC-23 heldout: отчёт по другому прогрессу, день по Мадриду, аргументы не читаются"]
+    },
+    "AC-23": {
+      "visible": ["mcp/tools.test.mjs::AC-23: в отчёте нет сырых событий"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-22 AC-23 heldout: отчёт по другому прогрессу, день по Мадриду, аргументы не читаются"]
+    },
+    "AC-24": {
+      "visible": [
+        "mcp/tools.test.mjs::AC-24: StoreError из loadSnapshot в start_session -> ToolError с тем же кодом",
+        "mcp/tools.test.mjs::AC-24: StoreError из loadSnapshot в finish_session -> ToolError с тем же кодом",
+        "mcp/tools.test.mjs::AC-24: StoreError из loadSnapshot в get_learning_report -> ToolError с тем же кодом",
+        "mcp/tools.test.mjs::AC-24: StoreError из commit -> ToolError с тем же кодом"
+      ],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-24 AC-25 heldout: тот же код через commit, токен не виден"]
+    },
+    "AC-25": {
+      "visible": ["mcp/tools.test.mjs::AC-25: тексты ошибок объясняют, что делать"],
+      "heldout": [".pipeline/t9/heldout/tools_heldout.test.mjs::AC-24 AC-25 heldout: тот же код через commit, токен не виден"]
+    },
+    "AC-26": {
+      "visible": [
+        "mcp/tools.test.mjs::AC-26: чужое исключение из loadSnapshot в start_session -> INTERNAL",
+        "mcp/tools.test.mjs::AC-26: чужое исключение из loadSnapshot в finish_session -> INTERNAL",
+        "mcp/tools.test.mjs::AC-26: чужое исключение из loadSnapshot в get_learning_report -> INTERNAL",
+        "mcp/tools.test.mjs::AC-26: ошибка движка в start_session -> INTERNAL",
+        "mcp/tools.test.mjs::AC-26: ошибка движка в get_learning_report -> INTERNAL",
+        "mcp/tools.test.mjs::AC-26: чужое исключение из commit -> INTERNAL"
+      ],
+      "heldout": [
+        ".pipeline/t9/heldout/tools_heldout.test.mjs::AC-26 heldout: не StoreError с полем code и не Error -> INTERNAL",
+        ".pipeline/t9/heldout/tools_heldout.test.mjs::AC-26 heldout: дата отчёта раньше истории -> INTERNAL"
+      ]
+    }
+  },
+  "red_run": [{ "command": "node --test mcp/tools.test.mjs", "failed": 34, "passed": 0 }]
+}
