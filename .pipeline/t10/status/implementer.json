@@ -1,0 +1,4 @@
+{
+  "status": "DONE",
+  "summary": "Реализованы AC-1–AC-34 в mcp/server.mjs и mcp/main.mjs. Приёмка 53/53. Полный набор gate2() для Windows — 9/9 команд. Блокирующих проблем нет."
+}
