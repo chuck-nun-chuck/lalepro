@@ -1,0 +1,4 @@
+{
+  "status": "DONE",
+  "summary": "Реализованы AC-1–AC-17 в mcp/store.mjs. Приёмочные тесты node --test mcp/store.test.mjs прошли 29 из 29, команды gate2() для Windows прошли 8 из 8. Блокирующих проблем нет."
+}

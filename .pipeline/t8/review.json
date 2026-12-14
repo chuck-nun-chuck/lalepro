@@ -1,0 +1,35 @@
+{
+  "task_id": "t8",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    { "ac": "AC-1", "implemented_at": "mcp/store.mjs:81,88 (URL через COLLECTION_FILTER :2, origin/rest/v1 :47)", "tested_by": "mcp/store.test.mjs::AC-1 loadSnapshot: два запроса по точным URL; heldout store_heldout.test.mjs::AC-1 AC-2 AC-3" },
+    { "ac": "AC-2", "implemented_at": "mcp/store.mjs:50-64 (headers apikey/Authorization, method GET, cache, redirect, signal)", "tested_by": "mcp/store.test.mjs::AC-2 loadSnapshot: GET, заголовки, cache, redirect, signal; токен только в authorization" },
+    { "ac": "AC-3", "implemented_at": "mcp/store.mjs:82,89,92", "tested_by": "mcp/store.test.mjs::AC-3 loadSnapshot: возвращает снимок, cards — весь document" },
+    { "ac": "AC-4", "implemented_at": "mcp/store.mjs:38 (singleRow → missingCode), :82 'NO_PROFILE'", "tested_by": "mcp/store.test.mjs::AC-4 loadSnapshot: пустой lp_learning -> NO_PROFILE без второго запроса" },
+    { "ac": "AC-5", "implemented_at": "mcp/store.mjs:89 'CATALOG_NOT_FOUND'", "tested_by": "mcp/store.test.mjs::AC-5 loadSnapshot: нет каталога нужной версии -> CATALOG_NOT_FOUND" },
+    { "ac": "AC-6", "implemented_at": "mcp/store.mjs:95-105, :51 Content-Type, :57-64", "tested_by": "mcp/store.test.mjs::AC-6 commit: один POST на RPC с точным телом и заголовками" },
+    { "ac": "AC-7", "implemented_at": "mcp/store.mjs:103 (p_cap: cap ?? null)", "tested_by": "mcp/store.test.mjs::AC-7 commit: без cap или с cap: undefined в теле p_cap: null" },
+    { "ac": "AC-8", "implemented_at": "mcp/store.mjs:106-109", "tested_by": "mcp/store.test.mjs::AC-8 commit: возвращает тело ответа RPC" },
+    { "ac": "AC-9", "implemented_at": "mcp/store.mjs:6-24 (COMMIT_CODES), :74", "tested_by": "mcp/store.test.mjs::AC-9 loadSnapshot/commit: код из message ответа не 2xx" },
+    { "ac": "AC-10", "implemented_at": "mcp/store.mjs:74 (проверка message до статуса :75-76)", "tested_by": "mcp/store.test.mjs::AC-10 loadSnapshot/commit: код из message важнее статуса 5xx" },
+    { "ac": "AC-11", "implemented_at": "mcp/store.mjs:6-24 (все 17 кодов совпадают с raise exception в supabase/personal/v044f3_schema.sql:176-222)", "tested_by": "mcp/store.test.mjs::AC-11 commit: остальные коды commit_session" },
+    { "ac": "AC-12", "implemented_at": "mcp/store.mjs:75", "tested_by": "mcp/store.test.mjs::AC-12 loadSnapshot/commit: 401 и 403 без кода -> AUTH_REQUIRED" },
+    { "ac": "AC-13", "implemented_at": "mcp/store.mjs:66-67 (catch сбоя fetch), :76 (>=500)", "tested_by": "mcp/store.test.mjs::AC-13 loadSnapshot/commit: сбой сети и 5xx -> UPSTREAM_UNAVAILABLE" },
+    { "ac": "AC-14", "implemented_at": "mcp/store.mjs:53-54 (AbortController + глобальный setTimeout 15000), :65 чтение тела внутри try, :69 clearTimeout в finally, :72 проверка aborted", "tested_by": "mcp/store.test.mjs::AC-14 loadSnapshot/commit: зависли заголовки / зависло тело; heldout AC-14 у второго запроса свои 15 с" },
+    { "ac": "AC-15", "implemented_at": "mcp/store.mjs:77", "tested_by": "mcp/store.test.mjs::AC-15 commit: 400/404 с message не из списка -> UPSTREAM_ERROR" },
+    { "ac": "AC-16", "implemented_at": "mcp/store.mjs:34-44 (singleRow), :65 (не JSON → null), :106-108 (status commit)", "tested_by": "mcp/store.test.mjs::AC-16 commit / loadSnapshot первый ответ / loadSnapshot второй ответ" },
+    { "ac": "AC-17", "implemented_at": "mcp/store.mjs:26-32 (message = code), :66-67 (catch без копирования исключения), :74 (копируется только message из белого списка)", "tested_by": "mcp/store.test.mjs::AC-17 loadSnapshot/commit: токен в исключении fetch / в message ответа 401; checkStoreError во всех тестах ошибок" }
+  ],
+  "findings": [
+    {
+      "id": "R-1",
+      "severity": "non_blocking",
+      "rule_ref": "GEN-01",
+      "evidence": "mcp/store.mjs:83-85 и :90: строка lp_learning с catalog_version/settings/progress/revision = null (или без поля) и document = null дают UPSTREAM_UNAVAILABLE. AC-16 перечисляет только «не массив / больше одной строки / второй ответ не массив». Это проверка формы, она не противоречит разделу 4 и укладывается в его логику, но в AC отдельно не названа и тестами не покрыта.",
+      "status": "confirmed",
+      "confidence": 0.6,
+      "suggestion": "Ничего менять не нужно. Task 5 (t9) стоит учесть, что UPSTREAM_UNAVAILABLE возникает и при пустых полях снимка."
+    }
+  ]
+}
