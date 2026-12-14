@@ -1,0 +1,14 @@
+{
+  "role": "test-author",
+  "task": "t9",
+  "rc": 0,
+  "at": "20261214T090448",
+  "output": ".pipeline/t9/runs/test-author-20261214T090448.json",
+  "engine": "claude",
+  "model": "sonnet",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\"status\":\"DONE\",\"summary\":\"Раунд 2. F-1: heldout AC-22/AC-23 проверяет ключи рекурсивным обходом structuredContent, в structuredContent и text запрещены только r1:1 и r1:2. F-2: видимый AC-25 применяет таблицу фрагментов ко всем вызовам из AC-24 (loadSnapshot в трёх инструментах и commit). Красный прогон node --test mcp/tools.test.mjs: 34 failed, 0 passed, 0 skipped; в видимой части вывода все падения — ERR_MODULE_NOT_FOUND на mcp/tools.mjs. Heldout не запускались и синтаксис после правки не проверен машиной: страж не пускает команды по .pipeline. Линтера и форматтера для mcp/ в проекте нет.\"}",
+  "error": null,
+  "resets": null
+}
