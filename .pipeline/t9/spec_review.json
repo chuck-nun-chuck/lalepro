@@ -1,0 +1,16 @@
+{
+  "task_id": "t9",
+  "round": 2,
+  "verdict": "PASS",
+  "findings": [
+    {
+      "id": "F-7",
+      "severity": "non_blocking",
+      "rule_ref": "SPEC-01",
+      "evidence": "В §3 для base_revision, catalog_version и settings_revision задано «`Number.isSafeInteger(x) && x >= 0`». В AC-21 перечислены «`'0'`, `-1`, `1.5` или `null`». Проверка через Number.isInteger(x) && x >= 0 отвергнет все эти значения, но пропустит 2 ** 53 и вызовет loadSnapshot вопреки п. 3 гейта 1 и §3.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "В AC-21 добавить 2 ** 53 для каждого из трёх полей по отдельности. Ожидается INVALID_ARGUMENTS до вызова loadSnapshot."
+    }
+  ]
+}
