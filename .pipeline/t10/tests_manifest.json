@@ -1,0 +1,69 @@
+{
+  "ac": {
+    "AC-1": {"visible": ["mcp/server.test.mjs::AC-1: GET /health отвечает без токена и зависимостей"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-1: query и чужой хост не меняют маршрут"]},
+    "AC-2": {"visible": ["mcp/server.test.mjs::AC-2: метаданные защищённого ресурса по обоим путям"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-2: resource и issuer берутся из параметров, а не из адреса запроса"]},
+    "AC-3": {"visible": ["mcp/server.test.mjs::AC-3: 405 для не-POST /mcp и 404 для прочих путей без проверки токена"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-3: прочие методы на /mcp — 405, соседние пути — 404"]},
+    "AC-4": {"visible": ["mcp/server.test.mjs::AC-4: без валидного токена любой POST /mcp получает 401"], "heldout": []},
+    "AC-5": {"visible": ["mcp/server.test.mjs::AC-5: токен проверяется один раз и уходит в инструмент без префикса Bearer"], "heldout": []},
+    "AC-6": {"visible": ["mcp/server.test.mjs::AC-6: без токена тело не читается"], "heldout": []},
+    "AC-7": {"visible": ["mcp/server.test.mjs::AC-7: initialize возвращает запрошенную поддерживаемую версию"], "heldout": []},
+    "AC-8": {"visible": ["mcp/server.test.mjs::AC-8: неизвестная версия и initialize без params дают 2025-11-25"], "heldout": []},
+    "AC-9": {"visible": ["mcp/server.test.mjs::AC-9: ping"], "heldout": []},
+    "AC-10": {"visible": ["mcp/server.test.mjs::AC-10: уведомления получают 202 с пустым телом"], "heldout": []},
+    "AC-11": {"visible": ["mcp/server.test.mjs::AC-11: ошибки разбора и неверные запросы"], "heldout": []},
+    "AC-12": {"visible": ["mcp/server.test.mjs::AC-12: неподдерживаемый метод"], "heldout": []},
+    "AC-13": {"visible": ["mcp/server.test.mjs::AC-13: тело ровно 262 144 байт принимается"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-13: символы, разрезанные границами чанков, читаются целиком"]},
+    "AC-14": {"visible": ["mcp/server.test.mjs::AC-14: тело больше 262 144 байт получает 413"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-14: на большом потоке чтение прерывается"]},
+    "AC-15": {"visible": ["mcp/server.test.mjs::AC-15: tools/list отдаёт ровно три инструмента с описаниями"], "heldout": []},
+    "AC-16": {"visible": ["mcp/server.test.mjs::AC-16: start_session связан с виджетом"], "heldout": []},
+    "AC-17": {"visible": ["mcp/server.test.mjs::AC-17: подсказки finish_session и get_learning_report"], "heldout": []},
+    "AC-18": {"visible": ["mcp/server.test.mjs::AC-18: схемы входа инструментов"], "heldout": []},
+    "AC-19": {"visible": ["mcp/server.test.mjs::AC-19: tools/call вызывает нужный метод и оборачивает результат"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-19: пустые arguments и start_session без cap"]},
+    "AC-20": {"visible": ["mcp/server.test.mjs::AC-20: ToolError становится результатом isError"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-20: другой код ToolError у start_session"]},
+    "AC-21": {"visible": ["mcp/server.test.mjs::AC-21: прочие исключения становятся INTERNAL без текста исключения"], "heldout": []},
+    "AC-22": {"visible": ["mcp/server.test.mjs::AC-22: неизвестное имя инструмента — -32602"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-22: имена из прототипа и имена методов — не инструменты"]},
+    "AC-23": {"visible": ["mcp/server.test.mjs::AC-23: неверные arguments не доходят до инструмента"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-23: лишние ключи у finish_session и ключи из прототипа отклоняются"]},
+    "AC-24": {"visible": ["mcp/server.test.mjs::AC-24: ресурс виджета в resources/list и resources/read"], "heldout": []},
+    "AC-25": {"visible": ["mcp/server.test.mjs::AC-25: чужой ресурс — -32002, без params — -32602"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-25: uri не строка, отсутствует или отличается на символ"]},
+    "AC-26": {"visible": ["mcp/server.test.mjs::AC-26: заглушка readWidget — HTML без внешних ссылок"], "heldout": []},
+    "AC-27": {"visible": [
+      "mcp/server.test.mjs::AC-27: запись лога — health",
+      "mcp/server.test.mjs::AC-27: запись лога — метаданные",
+      "mcp/server.test.mjs::AC-27: запись лога — метаданные /mcp",
+      "mcp/server.test.mjs::AC-27: запись лога — чужой путь",
+      "mcp/server.test.mjs::AC-27: запись лога — без токена",
+      "mcp/server.test.mjs::AC-27: запись лога — большое тело",
+      "mcp/server.test.mjs::AC-27: запись лога — tools/list",
+      "mcp/server.test.mjs::AC-27: запись лога — start_session",
+      "mcp/server.test.mjs::AC-27: запись лога — ToolError",
+      "mcp/server.test.mjs::AC-27: запись лога — INTERNAL",
+      "mcp/server.test.mjs::AC-27: запись лога — неизвестный инструмент",
+      "mcp/server.test.mjs::AC-27: запись лога — уведомление",
+      "mcp/server.test.mjs::AC-27: запись лога — неизвестный метод",
+      "mcp/server.test.mjs::AC-27: запись лога — невалидный JSON"
+    ], "heldout": [
+      ".pipeline/t10/heldout/server.heldout.test.mjs::AC-27: записи лога для остальных маршрутов и методов",
+      ".pipeline/t10/heldout/server.heldout.test.mjs::AC-27: параллельные запросы не смешивают записи, ms — длительность"
+    ]},
+    "AC-28": {"visible": ["mcp/server.test.mjs::AC-28: в логе нет токена, sub и тел; другого вывода нет"], "heldout": []},
+    "AC-29": {"visible": ["mcp/server.test.mjs::AC-29: адреса не зашиты в исходники"], "heldout": []},
+    "AC-30": {"visible": [
+      "mcp/main.test.mjs::AC-30: MCP_PUBLIC_URL не задана",
+      "mcp/main.test.mjs::AC-30: MCP_PUBLIC_URL пуста",
+      "mcp/main.test.mjs::AC-30: SUPABASE_URL не задана",
+      "mcp/main.test.mjs::AC-30: SUPABASE_URL пуста",
+      "mcp/main.test.mjs::AC-30: SUPABASE_PUBLISHABLE_KEY не задана",
+      "mcp/main.test.mjs::AC-30: SUPABASE_PUBLISHABLE_KEY пуста"
+    ], "heldout": [".pipeline/t10/heldout/main.heldout.test.mjs::AC-30: названы все недостающие переменные"]},
+    "AC-31": {"visible": ["mcp/main.test.mjs::AC-31: сервер поднимается и отвечает"], "heldout": [
+      ".pipeline/t10/heldout/main.heldout.test.mjs::AC-31: завершающие слэши в адресах отбрасываются",
+      ".pipeline/t10/heldout/main.heldout.test.mjs::AC-31: 401 приходит, не дожидаясь конца тела"
+    ]},
+    "AC-32": {"visible": ["mcp/main.test.mjs::AC-32: в stdout ровно две строки лога без секретов"], "heldout": []},
+    "AC-33": {"visible": ["mcp/server.test.mjs::AC-33: logLine — одна строка JSON без вывода"], "heldout": [".pipeline/t10/heldout/server.heldout.test.mjs::AC-33: logLine не пропускает лишние поля и переводы строк"]},
+    "AC-34": {"visible": ["mcp/server.test.mjs::AC-34: ровно одна безопасная строка лога на каждый запрос"], "heldout": []}
+  },
+  "extra": {"mcp/server.test.mjs::раздел 3: ответы JSON — application/json и no-store": "раздел 3 spec.md, без своего AC"},
+  "red_run": [{"command": "node --test mcp/server.test.mjs mcp/main.test.mjs", "failed": 53, "passed": 0}],
+  "notes": "Тесты лежат в mcp/, а не в tests/t10/: так требуют разделы 2 и 3 spec.md. Heldout перед прогоном положить в mcp/; они не запускались (страж не пускает команды по .pipeline/). Раунд 2: закрыты F-1…F-6 из tests_review.json; имена тестов не менялись, красный прогон повторён."
+}

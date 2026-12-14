@@ -1,0 +1,130 @@
+{
+  "ac": {
+    "AC-1": {
+      "visible": ["tests/t13/image.test.mjs::AC-1: mcp/Dockerfile начинается с FROM node:22-alpine"],
+      "heldout": [],
+      "manual": "диспетчер: docker build (код 0); CI: прогон workflow на PR (сборка)"
+    },
+    "AC-2": {
+      "visible": [
+        "tests/t13/image.test.mjs::AC-2: Dockerfile называет точку входа mcp/main.mjs",
+        "tests/t13/image.test.mjs::AC-2: в Dockerfile есть HEALTHCHECK и адрес /health"
+      ],
+      "heldout": [],
+      "manual": "диспетчер: docker inspect — .Config.User = node, .Config.Cmd = [\"node\",\"mcp/main.mjs\"], .Config.Healthcheck.Test содержит /health"
+    },
+    "AC-3": {
+      "visible": ["tests/t13/image.test.mjs::AC-3, AC-4: .dockerignore не отсекает файлы, нужные образу"],
+      "heldout": [],
+      "manual": "диспетчер: docker run — нужные файлы есть, find personal выводит ровно два, SHA-256 совпадают"
+    },
+    "AC-4": {
+      "visible": [
+        "tests/t13/image.test.mjs::AC-4: корневой .dockerignore не пускает .env в контекст сборки",
+        "tests/t13/image.test.mjs::AC-3, AC-4: .dockerignore не отсекает файлы, нужные образу"
+      ],
+      "heldout": [],
+      "manual": "диспетчер: docker build + docker run — test ! -e mcp/.env"
+    },
+    "AC-5": {
+      "visible": [
+        "tests/t13/image.test.mjs::AC-2: в Dockerfile есть HEALTHCHECK и адрес /health",
+        "tests/t13/workflow.test.mjs::AC-11, AC-12: образ из mcp/Dockerfile, docker run, /health и тестовое окружение"
+      ],
+      "heldout": [],
+      "manual": "диспетчер: docker run + curl /health (200, {\"ok\":true}) и docker inspect Health.Status = healthy не позже 60 с"
+    },
+    "AC-6": {
+      "visible": [
+        "tests/t13/compose.test.mjs::AC-6: проект называется lalepro, есть сервисы mcp и cloudflared",
+        "tests/t13/compose.test.mjs::AC-6: в mcp/compose.yml нет ключа ports"
+      ],
+      "heldout": [],
+      "manual": "диспетчер: docker compose config — name lalepro, сервисов ровно два, нет ports, сеть lalepro_default"
+    },
+    "AC-7": {
+      "visible": [
+        "tests/t13/compose.test.mjs::AC-7: образ mcp — из GHCR с тегом ${TAG:-master}",
+        "tests/t13/compose.test.mjs::AC-7: env_file .env и restart unless-stopped"
+      ],
+      "heldout": [".pipeline/t13/heldout/heldout.test.mjs::AC-7: другой TAG и пустой TAG дают нужный образ"],
+      "manual": "диспетчер: docker compose config — image при TAG и без него, restart и environment сервиса mcp"
+    },
+    "AC-8": {
+      "visible": [
+        "tests/t13/compose.test.mjs::AC-8: образ cloudflared и --no-autoupdate",
+        "tests/t13/compose.test.mjs::AC-8, AC-9: TUNNEL_TOKEN и CLOUDFLARE_TUNNEL_TOKEN"
+      ],
+      "heldout": [],
+      "manual": "диспетчер: docker compose config — image, command = tunnel --no-autoupdate run, TUNNEL_TOKEN = synthetic-token, restart у cloudflared"
+    },
+    "AC-9": {
+      "visible": ["tests/t13/compose.test.mjs::AC-8, AC-9: TUNNEL_TOKEN и CLOUDFLARE_TUNNEL_TOKEN"],
+      "heldout": [],
+      "manual": "диспетчер: docker compose config без CLOUDFLARE_TUNNEL_TOKEN — код не 0, имя в stderr (статически :? не проверяется)"
+    },
+    "AC-10": {
+      "visible": ["tests/t13/compose.test.mjs::AC-10: mcp/.env.example — ровно четыре имени с пустыми значениями"],
+      "heldout": []
+    },
+    "AC-11": {
+      "visible": [
+        "tests/t13/workflow.test.mjs::AC-11: тесты mcp и виджета через node --test",
+        "tests/t13/workflow.test.mjs::AC-11, AC-12: образ из mcp/Dockerfile, docker run, /health и тестовое окружение"
+      ],
+      "heldout": [],
+      "manual": "CI: прогон workflow на PR — все задания зелёные, Node 22 (по логу), сборка, запуск образа, /health 200 с ожиданием до 60 с; нет входа в GHCR, push и выкладки"
+    },
+    "AC-12": {
+      "visible": [
+        "tests/t13/workflow.test.mjs::AC-12: триггеры push в master и pull_request с нужными paths",
+        "tests/t13/workflow.test.mjs::AC-11, AC-12: образ из mcp/Dockerfile, docker run, /health и тестовое окружение",
+        "tests/t13/workflow.test.mjs::AC-12: только разрешённые секреты",
+        "tests/t13/workflow.test.mjs::AC-12, AC-16: в workflow нет ключей, токенов, UUID и адресов",
+        "tests/t13/workflow.test.mjs::AC-12: внешние Actions — только версии из раздела 3 спецификации"
+      ],
+      "heldout": [],
+      "manual": "ревьюер: paths у обоих триггеров и ветка master; docker run и повтор /health в задании PR; packages: write только у задания на push; needs от тестов и push образа; нет условия, пропускающего выкладку при пустых секретах; нет литерального хоста. CI: прогон workflow на PR"
+    },
+    "AC-13": {
+      "visible": ["tests/t13/workflow.test.mjs::AC-13: GHCR, compose.yml и TAG в /opt/lalepro, pull, up -d, ожидание healthy"],
+      "heldout": [],
+      "manual": "ревьюер: теги master и sha-<7>, compose.yml того же коммита, .env не перезаписан кроме TAG, красное задание при unhealthy, тайм-ауте и пустых секретах, concurrency без отмены (или равная блокировка). Владелец после слияния (Task 10)"
+    },
+    "AC-14": {
+      "visible": [
+        "tests/t13/readme.test.mjs::AC-14: шаги — заголовки «## 1.» … «## 9.» по порядку",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 1",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 2",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 3",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 4",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 5",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 6",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 7",
+        "tests/t13/readme.test.mjs::AC-14: обязательные метки шага 8",
+        "tests/t13/readme.test.mjs::AC-14: шаг 4 — путь /oauth-consent без .html и включение DCR",
+        "tests/t13/readme.test.mjs::AC-14: шаг 7 — enabled = true",
+        "tests/t13/readme.test.mjs::AC-14: шаг 8 — выключить DCR"
+      ],
+      "heldout": [],
+      "manual": "ревьюер: смысл шагов 4, 7, 8"
+    },
+    "AC-15": {
+      "visible": ["tests/t13/readme.test.mjs::AC-15: чек-лист приёмки в шаге 9"],
+      "heldout": [],
+      "manual": "ревьюер: соответствие пунктам дизайна"
+    },
+    "AC-16": {
+      "visible": [
+        "tests/t13/readme.test.mjs::AC-16: в mcp/README.md нет реальных значений",
+        "tests/t13/readme.test.mjs::AC-16: в mcp/.env.example нет реальных значений",
+        "tests/t13/readme.test.mjs::AC-16: в mcp/compose.yml нет реальных значений",
+        "tests/t13/readme.test.mjs::AC-16: в mcp/Dockerfile нет реальных значений",
+        "tests/t13/workflow.test.mjs::AC-12, AC-16: в workflow нет ключей, токенов, UUID и адресов"
+      ],
+      "heldout": [],
+      "manual": "ревьюер: в mcp.yml нет e-mail (тестом не проверяется: выражение AC-16 совпадает с user@host:/путь.yml); service_role в README упомянут только как ненужный"
+    }
+  },
+  "red_run": [{ "command": "node --test tests/t13/*.test.mjs", "failed": 36, "passed": 0 }]
+}

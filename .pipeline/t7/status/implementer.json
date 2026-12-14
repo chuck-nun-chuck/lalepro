@@ -1,0 +1,4 @@
+{
+  "status": "DONE",
+  "summary": "Реализованы AC-1–AC-23 в mcp/auth.mjs. Приёмка node --test mcp/auth.test.mjs: 23 прошло, 0 упало. Все 8 команд полного набора gate2() для Windows прошли. Тесты и документация без правок."
+}

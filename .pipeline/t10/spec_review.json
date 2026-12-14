@@ -1,0 +1,16 @@
+{
+  "task_id": "t10",
+  "round": 2,
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "id": "F-7",
+      "severity": "blocking",
+      "rule_ref": "SPEC-02",
+      "evidence": "gate1_feedback.md, п. 2 требует «Форматирование строки лога — экспортируемая чистая функция в `mcp/server.mjs`». В §3 spec.md задано «`JSON.stringify({ time: new Date().toISOString(), method, tool, status, ms })`». AC-33 вызывает «`logLine({ method: 'tools/call', tool: 'start_session', status: 200, ms: 3 })`», AC-34 передаёт «`log: e => lines.push(logLine(e))`». По AC-27 в e ровно четыре поля, времени среди них нет. При чтении часов внутри logLine одинаковый вход в разные миллисекунды даёт разные строки. Чистая функция, которая форматирует переданное время, при таких вызовах не получит метку времени и не пройдёт проверку time в AC-33 и AC-34.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Сохранить четыре поля аргумента log по AC-27. В §3 и AC-34 передавать время в logLine из вызывающего кода. В AC-33 передать фиксированную метку UTC и проверить её точное сохранение и совпадение строк при повторном вызове с теми же данными."
+    }
+  ]
+}

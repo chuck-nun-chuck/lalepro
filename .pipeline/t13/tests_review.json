@@ -1,0 +1,88 @@
+{
+  "task_id": "t13",
+  "round": 2,
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking",
+      "rule_ref": "TEST-03",
+      "evidence": "tests/t13/compose.test.mjs::AC-6: в mcp/compose.yml нет ключа ports — стр. 29 «assert.doesNotMatch(line.replace(/\\s#.*$/, ''), /(^|[\\s{,-])[\"']?ports[\"']?\\s*:/);». Валидное расширение верхнего уровня «x-no-ports: &defaults {restart: unless-stopped}» можно использовать в обоих сервисах без публикации портов. В config у них нет ports. Тест захватывает дефис и суффикс «-ports:» в имени расширения и падает.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Сравнивать целое имя ключа. Наличие ports у сервисов уже проверяет диспетчер по config."
+    },
+    {
+      "id": "F2",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": ".pipeline/t13/heldout/heldout.test.mjs::AC-7: другой TAG и пустой TAG дают нужный образ — стр. 22 «assert.ok(interpolate(text, { ...env, TAG: 'sha-0f9e8d7' }).includes(`${image}sha-0f9e8d7`));», стр. 23 «assert.ok(interpolate(text, { ...env, TAG: '' }).includes(`${image}master`));». В записи «image: \"ghcr.io/chuck-nun-chuck/lalepro-mcp:\\\n      ${TAG:-master}\"» обратная косая черта перед переносом в двойных кавычках YAML убирает перенос и отступ. Compose получает нужный образ для обоих TAG. interpolate подставляет тег в исходный текст, оставляя между двоеточием и тегом обратную косую черту и перенос. Оба поиска по подстроке дают false.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Проверять значения после разбора YAML или перенести варианты TAG в проверку docker compose config."
+    },
+    {
+      "id": "F3",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": "tests/t13/image.test.mjs::AC-4: корневой .dockerignore не пускает .env в контекст сборки — стр. 18 «pattern = pattern.replace(/^(\\.?\\/)+/, '').replace(/\\/+$/, '');», стр. 55 «assert.equal(ignored(path), true, `${path} попадает в контекст сборки`);». Правило «**/./.env» после нормализации пути в Docker равнозначно «**/.env» и исключает как mcp/.env, так и .env. Функция ignored убирает ./ только в начале и требует буквальный сегмент /./ в пути. Уже для mcp/.env она вернёт false.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Учитывать нормализацию внутренних сегментов пути Docker или оставить оценку таких правил диспетчеру."
+    },
+    {
+      "id": "F4",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": "tests/t13/workflow.test.mjs::AC-12: триггеры push в master и pull_request с нужными paths — стр. 13 «const fences = /^([ \\t]*)(`{3,}|~{3,})[ \\t]*ya?ml\\b[^\\n]*\\n([\\s\\S]*?)^[ \\t]*\\2[`~]*[ \\t]*$/gm;», стр. 17 «assert.ok(block, 'в impl_log.md нет блока ```yaml с workflow');». До создания mcp.yml диспетчером корректный workflow с name: mcp, on: и jobs: в блоке из трёх обратных кавычек без указания языка в impl_log.md удовлетворяет разделу 3. Выражение fences требует метку yaml или yml. Блок не найден, поэтому падают все семь тестов workflow.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Для выбора блока с workflow учитывать также ограды без метки языка."
+    },
+    {
+      "id": "F5",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": "tests/t13/workflow.test.mjs::AC-11: тесты mcp и виджета через node --test — стр. 45 «assert.match(text, /\\bnode\\b[^\\n]*\\s--test\\b/, 'нет node --test');», стр. 46 «includes(text, 'mcp/*.test.mjs', 'mcp/widget/*.test.mjs');». YAML «run: >-\n  node\n  --test mcp/*.test.mjs mcp/widget/*.test.mjs» даёт ровно команду AC-11. В исходнике между node и --test есть перенос и отступ. Выражение допускает лишь один пробельный символ после конца первой строки. Другой корректный вариант в Bash «node --test mcp/{,widget/}*.test.mjs» раскрывается в те же два набора файлов, но не содержит двух буквальных путей.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Сверять команду и оба набора тестов по прогону CI, если текстовая форма неоднозначна."
+    },
+    {
+      "id": "F6",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": "tests/t13/workflow.test.mjs::AC-11, AC-12: образ из mcp/Dockerfile, docker run, /health и тестовое окружение — стр. 25 «for (const value of expected) assert.ok(text.includes(value), `нет «${value}»`);», стр. 54 «'mcp/Dockerfile',». Если workflow задаёт «env: {MCP_DIR: mcp}», а у docker/build-push-action@v6 указано «file: ${{ env.MCP_DIR }}/Dockerfile» с контекстом «.» и load: true, на PR собирается нужный образ. При использовании той же переменной на push в тексте нигде нет буквального mcp/Dockerfile. Проверка includes падает, даже когда docker run и запрос /health выполнены по AC-11.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Учитывать подстановку пути или проверить вычисленный путь в CI и при ревью."
+    },
+    {
+      "id": "F7",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": "tests/t13/workflow.test.mjs::AC-12: только разрешённые секреты — стр. 65 «[...expression.matchAll(/\\bsecrets(?:\\.|\\[\\s*['\"])(\\w+)/gi)].map((m) => m[1].toUpperCase()),», стр. 70 «for (const name of required) assert.ok(used.includes(name), `нет секрета ${name}`);». В env задания выкладки допустима строка «DEPLOY_HOST: '${{ secrets[''DEPLOY_HOST''] }}'». После разбора одинарных кавычек YAML Actions получает «${{ secrets['DEPLOY_HOST'] }}» и читает разрешённый обязательный секрет. В исходнике после первой кавычки стоит вторая, поэтому регулярное выражение пропускает обращение и тест сообщает об отсутствии DEPLOY_HOST. Так же может остаться незамеченным лишний секрет.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Проверять обращения после декодирования YAML или явно поручить ревьюеру сверку имён секретов для таких выражений."
+    },
+    {
+      "id": "F8",
+      "severity": "blocking",
+      "rule_ref": "TEST-03",
+      "evidence": "tests/t13/workflow.test.mjs::AC-12: внешние Actions — только версии из раздела 3 спецификации — стр. 94 «/(?:^|[\\s{,-])[\"']?uses[\"']?[ \\t]*:[ \\t]*(?:&\\S+[ \\t]+)?[\"']?(docker:\\/\\/[^\\s\"',}]+|[\\w.-]+\\/[\\w./-]*@[\\w./-]+)/gm,», стр. 104 «assert.deepEqual(used.filter((name) => !allowed.includes(name)), []);». Шаг «- uses: actions/checkout@v4 # раньше было uses: actions/checkout@v3» запускает только разрешённую v4. Функция uncomment удаляет лишь отдельные строки комментариев. В used попадёт и v3 из пояснения, из-за чего тест отклонит правильный workflow. Обратный случай тоже возможен. В шаге «- uses:\n    actions/checkout@v3» YAML задаёт запрещённую v3. После двоеточия выражение принимает только пробелы и табуляцию, поэтому такая версия не попадает в used.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Проверять значения поля uses без комментариев и постороннего текста либо перенести сверку версий в manual."
+    },
+    {
+      "id": "F9",
+      "severity": "blocking",
+      "rule_ref": "TEST-02",
+      "evidence": "tests/t13/workflow.test.mjs::AC-13: GHCR, compose.yml и TAG в /opt/lalepro, pull, up -d, ожидание healthy — стр. 109 «includes(text, 'ghcr.io', '/opt/lalepro', 'compose.yml', 'TAG=');», стр. 112 «['up -d', /\\bup\\b[^\\n]*(\\s-d\\b|--detach\\b|--wait\\b)/],». В шаге SSH «run: >-\n  ssh \"$target\" 'cd /opt/lalepro && docker compose pull && docker compose up\n  -d --wait --wait-timeout 60'» YAML складывает строки в одну команду. Выполняется up -d с ожиданием готовности, но выражение не переходит со строки up к -d. Отдельно проверка TAG= отклонит запись тега через «sed -i '/^TAG[[:space:]]*=/d' .env» и «printf '%s=%s\\n' TAG \"$tag\" >> .env», если в остальном workflow нет буквального TAG=. При tag=sha-abc1234 в .env получится требуемое TAG=sha-abc1234 с сохранением остальных переменных.",
+      "status": "confirmed",
+      "confidence": 0.99,
+      "suggestion": "Проверять команду после свёртки строк YAML и результат записи TAG либо оставить их ревьюеру и владельцу по AC-13."
+    }
+  ]
+}

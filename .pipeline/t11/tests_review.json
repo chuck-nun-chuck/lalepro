@@ -1,0 +1,25 @@
+{
+  "task_id": "t11",
+  "round": 2,
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "id": "T11-05",
+      "severity": "blocking",
+      "rule_ref": "TEST-03",
+      "evidence": "mcp/server.test.mjs::t11 AC-14: readWidget — один HTML со встроенным flow.js и без внешних адресов (строки 637–638). «assert.doesNotMatch(live, /(?<![\\w.$-])(?:src|href)\\s*=\\s*[\"']?(?:https?:|\\/\\/)/i);». В live остаётся тело встроенного скрипта. В обработчике message допустима проверка источника из AC-M10 «const src = // окно отправителя\n  event.source;\nif (src !== window.parent) return;». При встраивании flow.js по разделу 3 и отсутствии внешних адресов тест всё равно отклонит виджет. Регулярное выражение совпадает с «src = //», где src — локальная переменная, а // открывает комментарий.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "Проверять значения src и href только у соответствующих атрибутов в открывающих тегах. Исключить из поиска текст скриптов, стилей, комментариев и значения других атрибутов."
+    },
+    {
+      "id": "T11-06",
+      "severity": "non_blocking",
+      "rule_ref": "TEST-01",
+      "evidence": "mcp/server.test.mjs::t11 AC-14: readWidget — один HTML со встроенным flow.js и без внешних адресов (строка 644). Шаблон «/[\\s\"'/]src\\s*=/i» требует знак равенства. Дополнительный тег <script src></script> имеет атрибут src с пустым значением и нарушает AC-14, но обе проверки src его пропускают.",
+      "status": "confirmed",
+      "confidence": 1,
+      "suggestion": "У тегов script проверять наличие имени атрибута src независимо от наличия значения."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "ac": {
+    "AC-1": {
+      "visible": ["mcp/store.test.mjs::AC-1 loadSnapshot: два запроса по точным URL"],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-1 AC-2 AC-3 heldout: два чтения подряд с разными токенами и версиями каталога"]
+    },
+    "AC-2": {
+      "visible": ["mcp/store.test.mjs::AC-2 loadSnapshot: GET, заголовки, cache, redirect, signal; токен только в authorization"],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-1 AC-2 AC-3 heldout: два чтения подряд с разными токенами и версиями каталога"]
+    },
+    "AC-3": {
+      "visible": ["mcp/store.test.mjs::AC-3 loadSnapshot: возвращает снимок, cards — весь document"],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-1 AC-2 AC-3 heldout: два чтения подряд с разными токенами и версиями каталога"]
+    },
+    "AC-4": {
+      "visible": ["mcp/store.test.mjs::AC-4 loadSnapshot: пустой lp_learning -> NO_PROFILE без второго запроса"],
+      "heldout": []
+    },
+    "AC-5": {
+      "visible": ["mcp/store.test.mjs::AC-5 loadSnapshot: нет каталога нужной версии -> CATALOG_NOT_FOUND"],
+      "heldout": []
+    },
+    "AC-6": {
+      "visible": ["mcp/store.test.mjs::AC-6 commit: один POST на RPC с точным телом и заголовками"],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-6 AC-8 AC-9 AC-10 AC-12 AC-13 AC-15 heldout: другое занятие и пограничные статусы"]
+    },
+    "AC-7": {
+      "visible": ["mcp/store.test.mjs::AC-7 commit: без cap или с cap: undefined в теле p_cap: null"],
+      "heldout": []
+    },
+    "AC-8": {
+      "visible": ["mcp/store.test.mjs::AC-8 commit: возвращает тело ответа RPC"],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-6 AC-8 AC-9 AC-10 AC-12 AC-13 AC-15 heldout: другое занятие и пограничные статусы"]
+    },
+    "AC-9": {
+      "visible": [
+        "mcp/store.test.mjs::AC-9 loadSnapshot: код из message ответа не 2xx",
+        "mcp/store.test.mjs::AC-9 commit: код из message ответа не 2xx"
+      ],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-6 AC-8 AC-9 AC-10 AC-12 AC-13 AC-15 heldout: другое занятие и пограничные статусы"]
+    },
+    "AC-10": {
+      "visible": [
+        "mcp/store.test.mjs::AC-10 loadSnapshot: код из message важнее статуса 5xx",
+        "mcp/store.test.mjs::AC-10 commit: код из message важнее статуса 5xx"
+      ],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-6 AC-8 AC-9 AC-10 AC-12 AC-13 AC-15 heldout: другое занятие и пограничные статусы"]
+    },
+    "AC-11": {
+      "visible": ["mcp/store.test.mjs::AC-11 commit: остальные коды commit_session"],
+      "heldout": []
+    },
+    "AC-12": {
+      "visible": [
+        "mcp/store.test.mjs::AC-12 loadSnapshot: 401 и 403 без кода -> AUTH_REQUIRED",
+        "mcp/store.test.mjs::AC-12 commit: 401 и 403 без кода -> AUTH_REQUIRED"
+      ],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-6 AC-8 AC-9 AC-10 AC-12 AC-13 AC-15 heldout: другое занятие и пограничные статусы"]
+    },
+    "AC-13": {
+      "visible": [
+        "mcp/store.test.mjs::AC-13 loadSnapshot: сбой сети и 5xx -> UPSTREAM_UNAVAILABLE",
+        "mcp/store.test.mjs::AC-13 commit: сбой сети и 5xx -> UPSTREAM_UNAVAILABLE"
+      ],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-6 AC-8 AC-9 AC-10 AC-12 AC-13 AC-15 heldout: другое занятие и пограничные статусы"]
+    },
+    "AC-14": {
+      "visible": [
+        "mcp/store.test.mjs::AC-14 loadSnapshot: зависли заголовки -> UPSTREAM_UNAVAILABLE ровно через 15 с",
+        "mcp/store.test.mjs::AC-14 loadSnapshot: зависло тело -> UPSTREAM_UNAVAILABLE ровно через 15 с",
+        "mcp/store.test.mjs::AC-14 commit: зависли заголовки -> UPSTREAM_UNAVAILABLE ровно через 15 с",
+        "mcp/store.test.mjs::AC-14 commit: зависло тело -> UPSTREAM_UNAVAILABLE ровно через 15 с"
+      ],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-14 heldout: у второго запроса loadSnapshot свои 15 с"]
+    },
+    "AC-15": {
+      "visible": ["mcp/store.test.mjs::AC-15 commit: 400/404 с message не из списка -> UPSTREAM_ERROR"],
+      "heldout": [".pipeline/t8/heldout/store_heldout.test.mjs::AC-6 AC-8 AC-9 AC-10 AC-12 AC-13 AC-15 heldout: другое занятие и пограничные статусы"]
+    },
+    "AC-16": {
+      "visible": [
+        "mcp/store.test.mjs::AC-16 commit: ответ 2xx неверной формы -> UPSTREAM_UNAVAILABLE",
+        "mcp/store.test.mjs::AC-16 loadSnapshot: первый ответ неверной формы -> UPSTREAM_UNAVAILABLE",
+        "mcp/store.test.mjs::AC-16 loadSnapshot: второй ответ не массив -> UPSTREAM_UNAVAILABLE"
+      ],
+      "heldout": []
+    },
+    "AC-17": {
+      "visible": [
+        "mcp/store.test.mjs::AC-17 loadSnapshot: токен в исключении fetch не попадает в ошибку",
+        "mcp/store.test.mjs::AC-17 loadSnapshot: токен в message ответа 401 не попадает в ошибку",
+        "mcp/store.test.mjs::AC-17 commit: токен в исключении fetch не попадает в ошибку",
+        "mcp/store.test.mjs::AC-17 commit: токен в message ответа 401 не попадает в ошибку"
+      ],
+      "heldout": []
+    }
+  },
+  "notes": "AC-17 для случаев AC-4, AC-5, AC-9…AC-16 проверяется общим помощником checkStoreError в каждом из их тестов. Попытка 2 (tests_review раунд 1): F-1 — мок fetch копирует параметры и заголовки в момент вызова (видимые и heldout); F-2 — AC-8 проверяет два последовательных commit на одном store; F-3 — проверка токена в остальных заголовках перенесена в checkRequestOptions (GET и POST). Имена тестов не менялись.",
+  "red_run": [{ "command": "node --test mcp/store.test.mjs", "failed": 1, "passed": 0 }]
+}

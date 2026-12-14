@@ -11,6 +11,9 @@ def sha(data):
 
 def verify(path, commit, version):
     expected = {"_headers","app.js","backup.js","catalog.js","core.js","engine.js","features.js","index.html","recovery.js","release.json","style.css","sw.js","SHA256SUMS"}
+    # The OAuth consent page is released but never precached by the service worker.
+    oauth = {"oauth-consent.html","oauth-guards.js","oauth-consent.js"}
+    expected |= oauth
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
         assert len(names) == len(expected) and set(names) == expected
@@ -33,7 +36,7 @@ def verify(path, commit, version):
     assert all(sha(data[n]) == h for n,h in sums.items())
     worker = data["sw.js"].decode()
     hashes = json.loads(re.search(r"const HASHES=(\{[^\n]*?\}), PREFIX=",worker).group(1))
-    assert set(hashes) == expected - {"_headers","release.json","SHA256SUMS","sw.js"}
+    assert set(hashes) == expected - oauth - {"_headers","release.json","SHA256SUMS","sw.js"}
     assert all(sha(data[n]) == h for n,h in hashes.items())
     assert f'BUILD="{m["build"]}"' in worker and f'VERSION="{version}"' in worker
     assert b'DB="lalepro-learning-personal-v055"' in data["app.js"]

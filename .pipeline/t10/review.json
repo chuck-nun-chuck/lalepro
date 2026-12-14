@@ -1,0 +1,52 @@
+{
+  "task_id": "t10",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    {"ac": "AC-1", "implemented_at": "mcp/server.mjs:159", "tested_by": "mcp/server.test.mjs::AC-1: GET /health отвечает без токена и зависимостей"},
+    {"ac": "AC-2", "implemented_at": "mcp/server.mjs:101-106,160,195", "tested_by": "mcp/server.test.mjs::AC-2: метаданные защищённого ресурса по обоим путям"},
+    {"ac": "AC-3", "implemented_at": "mcp/server.mjs:162-163", "tested_by": "mcp/server.test.mjs::AC-3: 405 для не-POST /mcp и 404 для прочих путей без проверки токена"},
+    {"ac": "AC-4", "implemented_at": "mcp/server.mjs:107,165-167", "tested_by": "mcp/server.test.mjs::AC-4: без валидного токена любой POST /mcp получает 401"},
+    {"ac": "AC-5", "implemented_at": "mcp/server.mjs:165-166,189,122", "tested_by": "mcp/server.test.mjs::AC-5: токен проверяется один раз и уходит в инструмент без префикса Bearer"},
+    {"ac": "AC-6", "implemented_at": "mcp/server.mjs:165-172 (verify до readBody(request.body))", "tested_by": "mcp/server.test.mjs::AC-6: без токена тело не читается"},
+    {"ac": "AC-7", "implemented_at": "mcp/server.mjs:132-139", "tested_by": "mcp/server.test.mjs::AC-7: initialize возвращает запрошенную поддерживаемую версию"},
+    {"ac": "AC-8", "implemented_at": "mcp/server.mjs:133-135", "tested_by": "mcp/server.test.mjs::AC-8: неизвестная версия и initialize без params дают 2025-11-25"},
+    {"ac": "AC-9", "implemented_at": "mcp/server.mjs:140-141", "tested_by": "mcp/server.test.mjs::AC-9: ping"},
+    {"ac": "AC-10", "implemented_at": "mcp/server.mjs:181-184", "tested_by": "mcp/server.test.mjs::AC-10: уведомления получают 202 с пустым телом"},
+    {"ac": "AC-11", "implemented_at": "mcp/server.mjs:174-180,185-187", "tested_by": "mcp/server.test.mjs::AC-11: ошибки разбора и неверные запросы"},
+    {"ac": "AC-12", "implemented_at": "mcp/server.mjs:152-153", "tested_by": "mcp/server.test.mjs::AC-12: неподдерживаемый метод"},
+    {"ac": "AC-13", "implemented_at": "mcp/server.mjs:70-90", "tested_by": "mcp/server.test.mjs::AC-13: тело ровно 262 144 байт принимается"},
+    {"ac": "AC-14", "implemented_at": "mcp/server.mjs:79-83,173; mcp/main.mjs:8-21,56", "tested_by": "mcp/server.test.mjs::AC-14: тело больше 262 144 байт получает 413"},
+    {"ac": "AC-15", "implemented_at": "mcp/server.mjs:18-54,142-143", "tested_by": "mcp/server.test.mjs::AC-15: tools/list отдаёт ровно три инструмента с описаниями"},
+    {"ac": "AC-16", "implemented_at": "mcp/server.mjs:28-29", "tested_by": "mcp/server.test.mjs::AC-16: start_session связан с виджетом"},
+    {"ac": "AC-17", "implemented_at": "mcp/server.mjs:42,51", "tested_by": "mcp/server.test.mjs::AC-17: подсказки finish_session и get_learning_report"},
+    {"ac": "AC-18", "implemented_at": "mcp/server.mjs:24-27,36-40,50", "tested_by": "mcp/server.test.mjs::AC-18: схемы входа инструментов"},
+    {"ac": "AC-19", "implemented_at": "mcp/server.mjs:110-123", "tested_by": "mcp/server.test.mjs::AC-19: tools/call вызывает нужный метод и оборачивает результат"},
+    {"ac": "AC-20", "implemented_at": "mcp/server.mjs:65-68,124-126", "tested_by": "mcp/server.test.mjs::AC-20: ToolError становится результатом isError"},
+    {"ac": "AC-21", "implemented_at": "mcp/server.mjs:125", "tested_by": "mcp/server.test.mjs::AC-21: прочие исключения становятся INTERNAL без текста исключения"},
+    {"ac": "AC-22", "implemented_at": "mcp/server.mjs:110-111", "tested_by": "mcp/server.test.mjs::AC-22: неизвестное имя инструмента — -32602"},
+    {"ac": "AC-23", "implemented_at": "mcp/server.mjs:115-119", "tested_by": "mcp/server.test.mjs::AC-23: неверные arguments не доходят до инструмента"},
+    {"ac": "AC-24", "implemented_at": "mcp/server.mjs:146-151", "tested_by": "mcp/server.test.mjs::AC-24: ресурс виджета в resources/list и resources/read"},
+    {"ac": "AC-25", "implemented_at": "mcp/server.mjs:149-150", "tested_by": "mcp/server.test.mjs::AC-25: чужой ресурс — -32002, без params — -32602"},
+    {"ac": "AC-26", "implemented_at": "mcp/server.mjs:96-98", "tested_by": "mcp/server.test.mjs::AC-26: заглушка readWidget — HTML без внешних ссылок"},
+    {"ac": "AC-27", "implemented_at": "mcp/server.mjs:192-207,130,114,61-63,65-68,182", "tested_by": "mcp/server.test.mjs::AC-27: запись лога — * (14 тестов)"},
+    {"ac": "AC-28", "implemented_at": "mcp/server.mjs:196-205 (method/tool только из фиксированных списков, нет вывода в консоль)", "tested_by": "mcp/server.test.mjs::AC-28: в логе нет токена, sub и тел; другого вывода нет"},
+    {"ac": "AC-29", "implemented_at": "mcp/main.mjs:29-34 (адреса из окружения)", "tested_by": "mcp/server.test.mjs::AC-29: адреса не зашиты в исходники"},
+    {"ac": "AC-30", "implemented_at": "mcp/main.mjs:23-27", "tested_by": "mcp/main.test.mjs::AC-30: * (6 тестов)"},
+    {"ac": "AC-31", "implemented_at": "mcp/main.mjs:29-63", "tested_by": "mcp/main.test.mjs::AC-31: сервер поднимается и отвечает"},
+    {"ac": "AC-32", "implemented_at": "mcp/main.mjs:40; mcp/server.mjs:92-94", "tested_by": "mcp/main.test.mjs::AC-32: в stdout ровно две строки лога без секретов"},
+    {"ac": "AC-33", "implemented_at": "mcp/server.mjs:92-94", "tested_by": "mcp/server.test.mjs::AC-33: logLine — одна строка JSON без вывода"},
+    {"ac": "AC-34", "implemented_at": "mcp/server.mjs:192-207", "tested_by": "mcp/server.test.mjs::AC-34: ровно одна безопасная строка лога на каждый запрос"}
+  ],
+  "findings": [
+    {
+      "id": "R-1",
+      "severity": "non_blocking",
+      "rule_ref": "GEN-01",
+      "evidence": ".pipeline/t10/diff.patch собран от устаревшей базы: кроме mcp/main.mjs, mcp/server.mjs и тестов, в нём есть mcp/tools.mjs, mcp/tools.test.mjs, personal/oauth/*, personal/learning/build.mjs, qa/v065-release.py, tests/t12/test_release.py. `git diff --stat 20fad42 HEAD` (база — merge t9) показывает в коде только mcp/main.mjs, mcp/main.test.mjs, mcp/server.mjs, mcp/server.test.mjs, а коммит исполнителя (`git diff --stat da9ab5e 2ec699c`) — только main.mjs и server.mjs. В ветке выхода за рамки нет, ошибка в артефакте",
+      "status": "confirmed",
+      "confidence": 0.9,
+      "suggestion": "Диспетчеру: строить diff.patch от merge-base с целевой веткой (feat/mcp), чтобы следующие стадии не видели чужих правок."
+    }
+  ]
+}

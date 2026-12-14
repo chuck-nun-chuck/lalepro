@@ -1,0 +1,109 @@
+{
+  "ac": {
+    "AC-1": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-1: flow.js — скрипт без модулей, объявляет createFlow без объектов браузера"],
+      "heldout": []
+    },
+    "AC-2": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-2: начальное состояние"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-2, AC-3, AC-10, AC-12: все поля карточки, копии и посторонние вызовы"]
+    },
+    "AC-3": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-3: rate до reveal игнорируется, reveal открывает ту же карточку"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-2, AC-3, AC-10, AC-12: все поля карточки, копии и посторонние вызовы"]
+    },
+    "AC-4": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-4: повтор hard и unknown в порядке cards"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-4…AC-7: пять карточек, лимит обрезает повтор по порядку плана"]
+    },
+    "AC-5": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-5: события обоих проходов и конец занятия"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-4…AC-7: пять карточек, лимит обрезает повтор по порядку плана"]
+    },
+    "AC-6": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-6: summary считает только первый проход"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-4…AC-7: пять карточек, лимит обрезает повтор по порядку плана"]
+    },
+    "AC-7": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-7: attempt_cap ограничивает повтор"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-4…AC-7: пять карточек, лимит обрезает повтор по порядку плана"]
+    },
+    "AC-8": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-8: двойное нажатие даёт одно событие"],
+      "heldout": []
+    },
+    "AC-9": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-9: повтор единственной карточки и вызовы после конца"],
+      "heldout": []
+    },
+    "AC-10": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-10: неизвестная оценка игнорируется"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-2, AC-3, AC-10, AC-12: все поля карточки, копии и посторонние вызовы"]
+    },
+    "AC-11": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-11: пустой план"],
+      "heldout": []
+    },
+    "AC-12": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-12: events() возвращает копию"],
+      "heldout": [".pipeline/t11/heldout/flow.heldout.test.mjs::heldout AC-2, AC-3, AC-10, AC-12: все поля карточки, копии и посторонние вызовы"]
+    },
+    "AC-13": {
+      "visible": ["mcp/widget/flow.test.mjs::AC-13: events() на плане фикстуры проходят engine.apply"],
+      "heldout": []
+    },
+    "AC-14": {
+      "visible": ["mcp/server.test.mjs::t11 AC-14: readWidget — один HTML со встроенным flow.js и без внешних адресов"],
+      "heldout": [".pipeline/t11/heldout/server.heldout.test.mjs::heldout AC-14: readWidget — session.html, где тег flow.js заменён текстом скрипта без изменений"]
+    },
+    "AC-15": {
+      "visible": ["mcp/server.test.mjs::t11 AC-15: readWidget читает файлы относительно модуля, а не рабочей папки"],
+      "heldout": []
+    },
+    "AC-16": {
+      "visible": ["mcp/server.test.mjs::t11 AC-16: resources/read отдаёт настоящий виджет"],
+      "heldout": []
+    },
+    "AC-17": {
+      "visible": ["mcp/server.test.mjs::t11 AC-17: finish_session доступен виджету"],
+      "heldout": []
+    },
+    "AC-18": {
+      "visible": ["mcp/server.test.mjs::t11 AC-18: start_session разрешает вызовы из виджета"],
+      "heldout": []
+    },
+    "AC-19": {
+      "visible": ["mcp/server.test.mjs::t11 AC-19: securitySchemes у всех трёх инструментов"],
+      "heldout": []
+    },
+    "AC-M1": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M2": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M3": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M4": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M5": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M6": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M7": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M8": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M9": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M10": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M11": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M12": { "visible": [], "heldout": [], "manual": "страница-хост, spec.md раздел 8" },
+    "AC-M13": { "visible": [], "heldout": [], "manual": "страница-хост, DevTools, spec.md раздел 8" }
+  },
+  "red_run": [
+    { "command": "node --test mcp/widget/flow.test.mjs", "failed": 13, "passed": 0 },
+    { "command": "node --test mcp/server.test.mjs", "failed": 6, "passed": 45 }
+  ],
+  "heldout_placement": {
+    ".pipeline/t11/heldout/flow.heldout.test.mjs": "mcp/widget/",
+    ".pipeline/t11/heldout/server.heldout.test.mjs": "mcp/"
+  },
+  "notes": [
+    "Уже проходящих новых тестов нет. 45 прошедших в server.test.mjs — тесты t10, их ожидания не менялись.",
+    "AC-15 и AC-16 на заглушке readWidget прошли бы, поэтому дополнительно проверяют, что в результате есть flow.js (следует из AC-14).",
+    "Heldout до реализации на своих местах не запускались: проверено только, что файлы разбираются (временный import из видимых тестов, затем убран).",
+    "Раунд 2, T11-01: в AC-14 script и src/href ищутся вне HTML-комментариев; сравнение встроенного flow.js — по исходному HTML.",
+    "Раунд 2, T11-02: heldout не требует, чтобы запись в копию current() удалась (Reflect.set), и проверяет, что два вызова дают разные объекты.",
+    "Раунд 2, T11-03 и T11-04: createFlow в flow.test.mjs и heldout получает копию плана. Красный прогон повторён, числа те же."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "role": "spec-critic",
+  "task": "t9",
+  "rc": 0,
+  "at": "20261214T090547",
+  "output": ".pipeline/t9/runs/spec-critic-20261214T090547.jsonl",
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\n  \"status\": \"DONE\",\n  \"summary\": \"PASS. Стадия 2b, раунд 2. Проверены TEST-01–TEST-07 и AC-1–AC-26. Манифест соответствует 34 открытым и 16 скрытым тестам. F-1 и F-2 закрыты. В AC-23 запрет на ключи действует только в structuredContent. В AC-25 проверены все четыре варианта вызова из AC-24. Новых замечаний нет. Отчёт в .pipeline/t9/tests_review.json.\"\n}",
+  "error": null,
+  "resets": null
+}

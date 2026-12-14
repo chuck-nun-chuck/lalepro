@@ -1,0 +1,4 @@
+{
+  "status": "SPEC_CONFLICT",
+  "summary": "AC-1–AC-13 реализованы и сверены чтением. Все 7 команд gate2() для Windows прошли. Прогоны AC-14 и AC-15 в PostgreSQL остаются за диспетчером. AC-16 невыполним на стадии implementer: pipeline-guard запрещает запись в .github/**. Проверка AC-16 — GitHub Actions на PR. Текст workflow подготовлен в impl_log.md."
+}

@@ -1,0 +1,14 @@
+{
+  "role": "spec-author",
+  "task": "t8",
+  "rc": 0,
+  "at": "20261213T213551",
+  "output": ".pipeline/t8/runs/spec-author-20261213T213551.json",
+  "engine": "claude",
+  "model": "opus",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": "{\"status\":\"DONE\",\"summary\":\"Spec t8 обновлена по гейту 1: 17 AC. Решения раздела 6 и оба открытых вопроса приняты (NO_PROFILE для агента без доступа, новые коды CATALOG_NOT_FOUND и UPSTREAM_ERROR передаются в t9). F-1: таймер 15 с действует до конца чтения тела, AC-14 дополнен случаем зависшего тела → UPSTREAM_UNAVAILABLE. Открытых вопросов нет.\"}",
+  "error": null,
+  "resets": null
+}

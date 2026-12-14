@@ -1,0 +1,4 @@
+{
+  "status": "DONE",
+  "summary": "Реализованы AC-1–AC-26 в mcp/tools.mjs. node --test mcp/tools.test.mjs прошла 34 из 34, совмещённый приёмочный прогон с engine-host и store прошёл 71 из 71. Команды gate2() для Windows прошли 8 из 8, в том числе весь набор MCP — 94 из 94. Блокирующих проблем нет."
+}

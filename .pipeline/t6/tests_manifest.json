@@ -1,0 +1,39 @@
+{
+  "ac": {
+    "AC-1": {
+      "visible": ["mcp/engine-host.test.mjs::AC-1: loadEngine отдаёт семь функций"],
+      "heldout": [".pipeline/t6/heldout/engine-host.heldout.test.mjs::AC-1, AC-3: корень по умолчанию не зависит от рабочей папки"]
+    },
+    "AC-2": {
+      "visible": ["mcp/engine-host.test.mjs::AC-2: plan на фикстуре даёт шесть новых карточек es-ru"],
+      "heldout": []
+    },
+    "AC-3": {
+      "visible": ["mcp/engine-host.test.mjs::AC-3: plan принимает cards_per_session = 5"],
+      "heldout": [".pipeline/t6/heldout/engine-host.heldout.test.mjs::AC-1, AC-3: корень по умолчанию не зависит от рабочей папки"]
+    },
+    "AC-4": {
+      "visible": ["mcp/engine-host.test.mjs::AC-4: apply записывает занятие и не меняет исходный прогресс"],
+      "heldout": [".pipeline/t6/heldout/engine-host.heldout.test.mjs::AC-4, AC-5, AC-6: записанное занятие видно движку и аналитике"]
+    },
+    "AC-5": {
+      "visible": ["mcp/engine-host.test.mjs::AC-5: ошибка движка Stale progress доходит до вызывающего"],
+      "heldout": [".pipeline/t6/heldout/engine-host.heldout.test.mjs::AC-4, AC-5, AC-6: записанное занятие видно движку и аналитике"]
+    },
+    "AC-6": {
+      "visible": ["mcp/engine-host.test.mjs::AC-6: аналитика и validate работают на фикстуре"],
+      "heldout": [".pipeline/t6/heldout/engine-host.heldout.test.mjs::AC-4, AC-5, AC-6: записанное занятие видно движку и аналитике"]
+    },
+    "AC-7": {
+      "visible": ["mcp/engine-host.test.mjs::AC-7: engine.js читается из переданного root"],
+      "heldout": [".pipeline/t6/heldout/engine-host.heldout.test.mjs::AC-7, AC-8: features.js читается из root при каждом вызове, без глобалов"]
+    },
+    "AC-8": {
+      "visible": ["mcp/engine-host.test.mjs::AC-8: контекст не получает объектов браузера и Node"],
+      "heldout": [".pipeline/t6/heldout/engine-host.heldout.test.mjs::AC-7, AC-8: features.js читается из root при каждом вызове, без глобалов"]
+    }
+  },
+  "red_run": [
+    {"command": "node --test mcp/engine-host.test.mjs", "failed": 8, "passed": 0}
+  ]
+}
