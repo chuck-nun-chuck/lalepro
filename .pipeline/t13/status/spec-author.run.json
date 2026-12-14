@@ -1,0 +1,14 @@
+{
+  "role": "spec-author",
+  "task": "t13",
+  "rc": 0,
+  "at": "20261214T142757",
+  "output": ".pipeline/t13/runs/spec-author-20261214T142757.json",
+  "engine": "claude",
+  "model": "opus",
+  "violations": [],
+  "warnings": [],
+  "agentStatus": null,
+  "error": null,
+  "resets": null
+}
