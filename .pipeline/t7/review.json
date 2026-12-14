@@ -1,0 +1,41 @@
+{
+  "task_id": "t7",
+  "round": 1,
+  "verdict": "PASS",
+  "coverage": [
+    {"ac": "AC-1", "implemented_at": "mcp/auth.mjs:43-95 (createVerifier/verify), mcp/auth.mjs:52 (URL JWKS), mcp/auth.mjs:89 (возврат { sub, clientId })", "tested_by": "mcp/auth.test.mjs::AC-1 верный токен ES256"},
+    {"ac": "AC-2", "implemented_at": "mcp/auth.mjs:18, mcp/auth.mjs:39 (RS256 → RSASSA-PKCS1-v1_5)", "tested_by": "mcp/auth.test.mjs::AC-2 верный токен RS256"},
+    {"ac": "AC-3", "implemented_at": "mcp/auth.mjs:66 (typeof !== string / regex)", "tested_by": "mcp/auth.test.mjs::AC-3 заголовка нет"},
+    {"ac": "AC-4", "implemented_at": "mcp/auth.mjs:2 (regex ^Bearer три сегмента), mcp/auth.mjs:66", "tested_by": "mcp/auth.test.mjs::AC-4 схема не Bearer или не три сегмента"},
+    {"ac": "AC-5", "implemented_at": "mcp/auth.mjs:86-88 (importKey + crypto.subtle.verify)", "tested_by": "mcp/auth.test.mjs::AC-5 чужая подпись"},
+    {"ac": "AC-6", "implemented_at": "mcp/auth.mjs:2 (пустой сегмент не проходит regex), mcp/auth.mjs:18 (alg только ES256/RS256)", "tested_by": "mcp/auth.test.mjs::AC-6 alg none"},
+    {"ac": "AC-7", "implemented_at": "mcp/auth.mjs:18", "tested_by": "mcp/auth.test.mjs::AC-7 HS256 с публичным ключом как секретом"},
+    {"ac": "AC-8", "implemented_at": "mcp/auth.mjs:34-41 (keyAlgorithm: alg ключа = alg токена, kty по алгоритму)", "tested_by": "mcp/auth.test.mjs::AC-8 подмена алгоритма: RS256 с EC-ключом"},
+    {"ac": "AC-9", "implemented_at": "mcp/auth.mjs:24 (claims.iss === issuer)", "tested_by": "mcp/auth.test.mjs::AC-9 чужой iss"},
+    {"ac": "AC-10", "implemented_at": "mcp/auth.mjs:24 (claims.aud === \"authenticated\", массив отклоняется)", "tested_by": "mcp/auth.test.mjs::AC-10 aud не равен строке authenticated"},
+    {"ac": "AC-11", "implemented_at": "mcp/auth.mjs:28 (client_id — непустая строка)", "tested_by": "mcp/auth.test.mjs::AC-11 нет непустого строкового client_id"},
+    {"ac": "AC-12", "implemented_at": "mcp/auth.mjs:25 (role === \"authenticated\")", "tested_by": "mcp/auth.test.mjs::AC-12 role не authenticated"},
+    {"ac": "AC-13", "implemented_at": "mcp/auth.mjs:25 (is_anonymous === false)", "tested_by": "mcp/auth.test.mjs::AC-13 is_anonymous не false"},
+    {"ac": "AC-14", "implemented_at": "mcp/auth.mjs:29-30 (exp > time, iat <= time + 30, безопасные целые)", "tested_by": "mcp/auth.test.mjs::AC-14 exp и iat"},
+    {"ac": "AC-15", "implemented_at": "mcp/auth.mjs:26-27 (sub, session_id — UUID), mcp/auth.mjs:31 (nbf)", "tested_by": "mcp/auth.test.mjs::AC-15 sub, session_id, nbf"},
+    {"ac": "AC-16", "implemented_at": "mcp/auth.mjs:76-80 (перечитывание при свежем кеше без kid)", "tested_by": "mcp/auth.test.mjs::AC-16 неизвестный kid при тёплом кеше: одно перечитывание"},
+    {"ac": "AC-17", "implemented_at": "mcp/auth.mjs:76-80 (перечитывание только если кеш был fresh)", "tested_by": "mcp/auth.test.mjs::AC-17 неизвестный kid при пустом кеше: одно чтение"},
+    {"ac": "AC-18", "implemented_at": "mcp/auth.mjs:60 (кеш обновляется после перечитывания), mcp/auth.mjs:76-80", "tested_by": "mcp/auth.test.mjs::AC-18 смена ключей"},
+    {"ac": "AC-19", "implemented_at": "mcp/auth.mjs:47 (jwksTtlSec = 600), mcp/auth.mjs:76 (time - readAt < jwksTtlSec)", "tested_by": "mcp/auth.test.mjs::AC-19 TTL по умолчанию 600 с"},
+    {"ac": "AC-20", "implemented_at": "mcp/auth.mjs:47, mcp/auth.mjs:76", "tested_by": "mcp/auth.test.mjs::AC-20 заданный jwksTtlSec"},
+    {"ac": "AC-21", "implemented_at": "mcp/auth.mjs:51-62 (кеш пишется только после успешного чтения), mcp/auth.mjs:90-92 (catch → null)", "tested_by": "mcp/auth.test.mjs::AC-21 JWKS недоступен: null и неудача не кешируется"},
+    {"ac": "AC-22", "implemented_at": "mcp/auth.mjs:66 (длина ≤ 16384, regex, typeof), mcp/auth.mjs:4 (fatal UTF-8), mcp/auth.mjs:11-15 (только объект), mcp/auth.mjs:90-92", "tested_by": "mcp/auth.test.mjs::AC-22 мусор на входе"},
+    {"ac": "AC-23", "implemented_at": "mcp/auth.mjs (нет обращений к console; весь verify в try/catch, mcp/auth.mjs:65-92)", "tested_by": "mcp/auth.test.mjs::AC-23 verify ничего не пишет в console и не отклоняет промисы"}
+  ],
+  "findings": [
+    {
+      "id": "N-1",
+      "severity": "non_blocking",
+      "rule_ref": "GEN-01",
+      "evidence": "mcp/auth.mjs:35 `(jwk.alg !== undefined && jwk.alg !== alg) || (jwk.use !== undefined && jwk.use !== \"sig\")` — в основе AL.2 проверка по истинности (`k.alg&&k.alg!==head.alg`). Ключ JWKS с `alg: \"\"` или `use: null` основа примет, новый модуль отклонит. Это строже, D-1 («если указаны») допускает оба прочтения; Supabase такие значения не отдаёт.",
+      "status": "suspected",
+      "confidence": 0.3,
+      "suggestion": "Оставить как есть: расхождение в безопасную сторону. Отмечено только для сведения."
+    }
+  ]
+}
