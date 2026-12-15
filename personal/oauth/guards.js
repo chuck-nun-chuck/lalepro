@@ -5,12 +5,20 @@ const ALLOWED_CALLBACKS = Object.freeze([
   "https://claude.ai/api/mcp/auth_callback",
   "https://claude.com/api/mcp/auth_callback",
 ]);
+// ChatGPT gives each connector its own callback unless the authorization server
+// supports RFC 9207 issuer identification, which Supabase does not advertise.
+const CHATGPT_CONNECTOR_CALLBACK = /^https:\/\/chatgpt\.com\/connector\/oauth\/[A-Za-z0-9_-]{1,128}$/;
 const AUTH_ID = /^[A-Za-z0-9_-]{32}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function authId(search) {
   const ids = new URLSearchParams(search).getAll("authorization_id");
   return ids.length === 1 && AUTH_ID.test(ids[0]) ? ids[0] : null;
+}
+
+function callbackAllowed(uri) {
+  return typeof uri === "string" &&
+    (ALLOWED_CALLBACKS.includes(uri) || CHATGPT_CONNECTOR_CALLBACK.test(uri));
 }
 
 function allowedScope(scope) {
@@ -26,12 +34,12 @@ function isUuid(value) {
 
 function checkDetails(details, id, user) {
   return typeof id === "string" && AUTH_ID.test(id) && details?.authorization_id === id &&
-    isUuid(details.client?.id) && ALLOWED_CALLBACKS.includes(details.redirect_uri) &&
+    isUuid(details.client?.id) && callbackAllowed(details.redirect_uri) &&
     allowedScope(details.scope) && isUuid(user) && details.user?.id === user;
 }
 
 function safeRedirect(raw, callback) {
-  if (!ALLOWED_CALLBACKS.includes(callback) || typeof raw !== "string" || raw.includes("#")) return null;
+  if (!callbackAllowed(callback) || typeof raw !== "string" || raw.includes("#")) return null;
   try {
     const url = new URL(raw);
     const expected = new URL(callback);
@@ -52,11 +60,16 @@ function safeRedirect(raw, callback) {
 
 function existingConsentRedirect(details) {
   if (!details || Object.keys(details).length !== 1 || !Object.hasOwn(details, "redirect_url")) return null;
-  for (const callback of ALLOWED_CALLBACKS) {
-    const target = safeRedirect(details.redirect_url, callback);
-    if (target && new URL(target).searchParams.has("code")) return target;
+  if (typeof details.redirect_url !== "string") return null;
+  let callback;
+  try {
+    const url = new URL(details.redirect_url);
+    callback = url.origin + url.pathname;
+  } catch {
+    return null;
   }
-  return null;
+  const target = safeRedirect(details.redirect_url, callback);
+  return target && new URL(target).searchParams.has("code") ? target : null;
 }
 
 function emailAllowed(email) {

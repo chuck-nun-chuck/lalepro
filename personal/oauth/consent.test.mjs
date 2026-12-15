@@ -23,6 +23,9 @@ const CB = [
   "https://claude.ai/api/mcp/auth_callback",
   "https://claude.com/api/mcp/auth_callback",
 ];
+// ChatGPT без RFC 9207 у сервера авторизации даёт каждому коннектору свой адрес возврата.
+// Идентификатор синтетический.
+const GPT = "https://chatgpt.com/connector/oauth/Ab_9-xYz01";
 const EMAIL = "owner@example.test";
 const OLD_FILES = [
   "_headers", "app.js", "backup.js", "catalog.js", "core.js", "engine.js", "features.js",
@@ -107,8 +110,8 @@ function assertHasOauthFiles(out) {
 test("AC-1 guards.js загружается в пустом контексте", () => {
   const G = load();
   for (const name of [
-    "authId", "allowedScope", "checkDetails", "safeRedirect", "existingConsentRedirect",
-    "emailAllowed", "sessionAllowed",
+    "authId", "allowedScope", "callbackAllowed", "checkDetails", "safeRedirect",
+    "existingConsentRedirect", "emailAllowed", "sessionAllowed",
   ]) {
     assert.equal(typeof G[name], "function", name);
   }
@@ -355,4 +358,66 @@ test("AC-20 QA-сборка без OAuth-файлов", (t) => {
     assert.ok(!sums.includes(name), "SHA256SUMS: " + name);
     assert.ok(!release.includes(name), "release.json: " + name);
   }
+});
+
+test("AC-21 callbackAllowed: точные адреса и адрес коннектора ChatGPT", () => {
+  const { G, js } = guards();
+  for (const cb of [...CB, GPT, "https://chatgpt.com/connector/oauth/Zz9Yy8Xx7Ww6"]) {
+    assert.equal(G.callbackAllowed(cb), true, cb);
+  }
+  for (const cb of [
+    "https://chatgpt.com/connector/oauth/",
+    "https://chatgpt.com/connector/oauth",
+    GPT + "/",
+    GPT + "/extra",
+    GPT + "?x=1",
+    GPT + "#x",
+    "https://chatgpt.com/connector/oauth/a.b",
+    "https://chatgpt.com/connector/oauth/..",
+    "https://chatgpt.com/connector/oauth/a%2Fb",
+    "https://chatgpt.com/connector/oauth/" + "a".repeat(129),
+    "http://chatgpt.com/connector/oauth/Ab_9-xYz01",
+    "https://CHATGPT.com/connector/oauth/Ab_9-xYz01",
+    "https://chatgpt.com.evil.test/connector/oauth/Ab_9-xYz01",
+    "https://evil.chatgpt.com/connector/oauth/Ab_9-xYz01",
+    "https://chatgpt.com:8443/connector/oauth/Ab_9-xYz01",
+    "https://user@chatgpt.com/connector/oauth/Ab_9-xYz01",
+    "https://evil.test/connector/oauth/Ab_9-xYz01",
+    " " + GPT,
+    GPT + "\n",
+    undefined,
+    ["https://claude.ai/api/mcp/auth_callback"],
+  ]) {
+    assert.equal(G.callbackAllowed(js(cb)), false, JSON.stringify(cb));
+  }
+});
+
+test("AC-22 адрес коннектора ChatGPT проходит весь путь согласия", () => {
+  const { G, js } = guards();
+  assert.equal(G.checkDetails(js(details(GPT)), ID, B), true);
+  const valid = GPT + "?code=test&state=state";
+  assert.equal(G.safeRedirect(valid, GPT), valid);
+  assert.equal(G.existingConsentRedirect(js({ redirect_url: valid })), valid);
+  for (const raw of [
+    GPT + "/extra?code=x&state=y",
+    GPT + "?code=x",
+    GPT + "?code=test&state=state#secret",
+    "https://chatgpt.com/connector/oauth/Other1?code=x&state=y",
+  ]) {
+    assert.equal(G.safeRedirect(raw, GPT), null, raw);
+  }
+  for (const d of [
+    { redirect_url: "https://chatgpt.com/connector/oauth/a.b?code=x&state=y" },
+    { redirect_url: "https://chatgpt.com.evil.test/connector/oauth/Ab_9-xYz01?code=x&state=y" },
+    { redirect_url: GPT + "?error=denied&state=y" },
+    { redirect_url: "https://user@chatgpt.com/connector/oauth/Ab_9-xYz01?code=x&state=y" },
+  ]) {
+    assert.equal(G.existingConsentRedirect(js(d)), null, JSON.stringify(d));
+  }
+});
+
+test("AC-23 consent.js проверяет адрес возврата через callbackAllowed", () => {
+  const source = read("personal/oauth/consent.js");
+  assert.match(source, /!callbackAllowed\(redirectUri\)/);
+  assert.doesNotMatch(source, /ALLOWED_CALLBACKS\.includes/);
 });
