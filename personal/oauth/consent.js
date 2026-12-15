@@ -97,7 +97,7 @@
       token = session.access_token;
       const details = await request(authorizationPath);
       const redirectUri = details?.redirect_uri;
-      if (typeof redirectUri === "string" && !ALLOWED_CALLBACKS.includes(redirectUri)) {
+      if (typeof redirectUri === "string" && !callbackAllowed(redirectUri)) {
         reset();
         login.hidden = true;
         status.textContent = rejection("CALLBACK_DENIED") + " Адрес возврата не разрешён: " + redirectUri;
